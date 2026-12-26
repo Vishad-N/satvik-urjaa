@@ -2,7 +2,7 @@
    SATVIK URJA — Shared Sacred Catalog & Reels/Videos Data
    ========================================================== */
 
-window.PRODUCTS = [
+window.PRODUCTS = (window.CATALOG && window.CATALOG.products) || [
   {
     id: 'ek-mukhi-rudraksha',
     name: 'Siddha 1-Mukhi Kaju Rudraksha',
@@ -327,7 +327,7 @@ window.PRODUCTS = [
   }
 ];
 
-window.REELS = [
+window.REELS = (window.CATALOG && window.CATALOG.reels) || [
   {
     id: 'reel-1',
     title: 'असली नेपाल रुद्राक्ष की पहचान कैसे करें? (X-Ray Test)',
@@ -390,7 +390,7 @@ window.REELS = [
   }
 ];
 
-window.VIDEOS = [
+window.VIDEOS = (window.CATALOG && window.CATALOG.videos) || [
   {
     id: 'vid-1',
     title: 'Kashi Prana Pratishtha: हमारे रत्न और रुद्राक्ष कैसे सिद्ध होते हैं?',
@@ -432,17 +432,17 @@ window.VIDEOS = [
    ========================================================== */
 (function () {
   try {
-    const customProds = localStorage.getItem('satvikurja_admin_products');
+    const customProds = !window.CATALOG && localStorage.getItem('satvikurja_admin_products');
     if (customProds) {
       const parsed = JSON.parse(customProds);
       if (Array.isArray(parsed) && parsed.length) window.PRODUCTS = parsed;
     }
-    const customReels = localStorage.getItem('satvikurja_admin_reels');
+    const customReels = !window.CATALOG && localStorage.getItem('satvikurja_admin_reels');
     if (customReels) {
       const parsed = JSON.parse(customReels);
       if (Array.isArray(parsed) && parsed.length) window.REELS = parsed;
     }
-    const customVideos = localStorage.getItem('satvikurja_admin_videos');
+    const customVideos = !window.CATALOG && localStorage.getItem('satvikurja_admin_videos');
     if (customVideos) {
       const parsed = JSON.parse(customVideos);
       if (Array.isArray(parsed) && parsed.length) window.VIDEOS = parsed;

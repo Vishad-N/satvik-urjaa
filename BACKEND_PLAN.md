@@ -27,7 +27,7 @@ Browser -> Vercel (HTML, CSS, JS)
              +-> Razorpay (payments, refunds)
              +-> Resend (email)
              +-> S3 (product photos, database backups)
-Razorpay webhook -> https://api.<domain>/v1/webhooks/razorpay
+Razorpay webhook -> https://api.<domain>/api/v1/webhooks/razorpay
 ```
 
 - **One Node.js service (Fastify, current LTS).** The existing checkout code is Node.js and can be moved over.
@@ -71,6 +71,8 @@ Razorpay webhook -> https://api.<domain>/v1/webhooks/razorpay
 
 Money is stored in paise as whole numbers.
 
+Each phase adds only the tables it uses. Phase 1 has `products`, `product_variants`, `media_items` and `site_content`. Option prices and stock are added once decided (section 11).
+
 **Order status:** `created -> paid -> energizing -> dispatched -> delivered`, plus `cancelled` and `refunded`. The admin panel's "Pending Sankalp" is `paid`. Only a verified payment can set `paid`.
 
 ## 5. API
@@ -79,13 +81,13 @@ Money is stored in paise as whole numbers.
 
 | Endpoint | Purpose |
 |---|---|
-| `GET /v1/catalog.js` | Products, reels, videos and published edits in the format the pages already read (`window.PRODUCTS`, `window.SITE_CONTENT`) |
-| `POST /v1/orders` | Checks products, options and stock; prices on the server; saves; creates the Razorpay order |
-| `POST /v1/orders/verify` | Checks the payment signature after checkout |
-| `GET /v1/orders/:token` | Order tracking by a private link sent in the confirmation email |
-| `POST /v1/webhooks/razorpay` | Signature-checked. The final word on payment and refund status |
-| `POST /v1/leads` | All three lead forms |
-| `GET, POST /v1/products/:id/reviews` | Approved reviews; submit one for approval |
+| `GET /api/v1/catalog.js` | Products, reels, videos and published edits in the format the pages already read (`window.CATALOG`) |
+| `POST /api/v1/orders` | Checks products, options and stock; prices on the server; saves; creates the Razorpay order |
+| `POST /api/v1/orders/verify` | Checks the payment signature after checkout |
+| `GET /api/v1/orders/:token` | Order tracking by a private link sent in the confirmation email |
+| `POST /api/v1/webhooks/razorpay` | Signature-checked. The final word on payment and refund status |
+| `POST /api/v1/leads` | All three lead forms |
+| `GET, POST /api/v1/products/:id/reviews` | Approved reviews; submit one for approval |
 | `GET /health` | Monitoring |
 
 **Admin (login required)**
@@ -132,7 +134,7 @@ Roles: **owner** (everything, including refunds and users) and **staff** (orders
 
 | Phase | Work | Done when |
 |---|---|---|
-| 1. Foundation | Git repo, API skeleton, database schema, import of the current catalogue, tests, local setup | Site runs locally from the database |
+| 1. Foundation (done) | Git repo, API skeleton, database schema, import of the current catalogue, tests, local setup | Site runs locally from the database |
 | 2. Orders and leads | Orders, payment check, webhook, email queue, leads | Razorpay test payment appears as `paid` once, even when the webhook repeats or the browser is closed |
 | 3. Admin | Login, orders, leads, products, content publishing, photo upload | An edit on one computer appears on another after Publish |
 | 4. Reviews and tracking | Reviews with approval, order tracking link | Submitted script code shows as plain text |
