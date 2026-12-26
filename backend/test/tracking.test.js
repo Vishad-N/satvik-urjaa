@@ -72,7 +72,7 @@ test('unknown, malformed and cancelled orders get the same answer', async () => 
 });
 
 test('tracking is limited per client', async () => {
-  const headers = { 'x-vercel-forwarded-for': 'one-tracker' };
+  const headers = { 'cloudfront-viewer-address': '198.51.100.3:443' };
   let last;
   for (let i = 0; i < 61; i++) last = await shop.post('/api/v1/orders/track', { token: 'x' }, headers);
   assert.equal(last.statusCode, 429);

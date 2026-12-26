@@ -43,6 +43,9 @@ export function fakeRazorpay() {
   return fake;
 }
 
+// A different IPv6 network each time, so tests do not share a rate limit.
+export const randomAddress = () => `2001:db8:${randomBytes(2).toString('hex')}:${randomBytes(2).toString('hex')}::1:443`;
+
 export const sign = (secret, data) => createHmac('sha256', secret).update(data).digest('hex');
 
 export async function openShop(options = {}) {
@@ -62,7 +65,7 @@ export async function openShop(options = {}) {
   // Every request gets its own client address unless a test sets one.
   const post = (url, payload, headers = {}) => app.inject({
     method: 'POST', url, payload,
-    headers: { 'content-type': 'application/json', 'x-vercel-forwarded-for': randomBytes(6).toString('hex'), ...headers },
+    headers: { 'content-type': 'application/json', 'cloudfront-viewer-address': randomAddress(), ...headers },
   });
 
   const rows = async (sql, params) => (await pool.query(sql, params)).rows;

@@ -1,0 +1,8 @@
+#!/bin/bash
+# sudo satvik-create-admin you@example.com "Your Name"   (--role staff, --reset)
+# shellcheck source=/dev/null
+. /opt/satvik/bin/common.sh
+[ "$(id -u)" = 0 ] || { echo 'Run with sudo.'; exit 1; }
+[ -e "$APP_ROOT/current" ] || { echo 'Deploy the shop first.'; exit 1; }
+cd "$APP_ROOT/current/backend" || exit 1
+exec runuser -u satvik -- node-22 scripts/create-admin.js "$@"

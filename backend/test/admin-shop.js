@@ -1,11 +1,10 @@
 // The shop with admin users who are already logged in.
-import { randomBytes } from 'node:crypto';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { createUser } from '../src/admin/users.js';
 import { createDiskStore } from '../src/media-store.js';
-import { openShop } from './shop.js';
+import { openShop, randomAddress } from './shop.js';
 
 // Far cheaper than the real cost, so the tests stay quick.
 export const COST = { N: 1024, r: 8, p: 1 };
@@ -20,7 +19,7 @@ export async function openAdmin(options = {}) {
   function call(method, url, { as, body, headers = {} } = {}) {
     const all = {
       'x-su-admin': '1',
-      'x-vercel-forwarded-for': randomBytes(6).toString('hex'),
+      'cloudfront-viewer-address': randomAddress(),
       ...(as && { cookie: as.cookie }),
       ...(body !== undefined && !Buffer.isBuffer(body) && { 'content-type': 'application/json' }),
       ...headers,

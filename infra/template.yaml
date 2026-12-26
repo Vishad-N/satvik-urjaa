@@ -1,0 +1,640 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Satvik Urja webshop. CloudFront serves the pages from a private S3 bucket and
+  sends /api/* over a VPC origin to one EC2 instance (Node + PostgreSQL), which
+  takes no connections from the internet.
+
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@2
+  com.aws.cloudformation.Context:
+    arch: CloudFront -> (S3 via OAC | /api/* via VPC origin -> EC2:4000 -> PostgreSQL unix socket)
+    must:
+      - one Region for all resources (only the optional ACM cert is us-east-1)
+      - no inbound rule except tcp 4000 from the CloudFront service security group
+    ref:
+      - at: infra/README.md
+        has: commands, restore, removal
+
+Parameters:
+  ImageId:
+    Type: AWS::EC2::Image::Id
+    Description: AL2023 arm64 AMI, pinned by aws.mjs. A new value replaces the server.
+  InstanceType:
+    Type: String
+    Default: t4g.small
+    AllowedValues: [t4g.micro, t4g.small, t4g.medium]
+  AlertEmail:
+    Type: String
+    Description: Receives the alarms (confirm the subscription email).
+    AllowedPattern: '[^@ ]+@[^@ ]+\.[^@ ]+'
+  OriginSecurityGroupId:
+    Type: String
+    Default: ''
+    Description: CloudFront-VPCOrigins-Service-SG of this VPC. aws.mjs fills it in.
+    AllowedPattern: '(sg-[0-9a-f]+)?'
+  DomainName:
+    Type: String
+    Default: ''
+    Description: Bare domain such as example.com; www is added. Empty until one is bought.
+    AllowedPattern: '([a-z0-9-]+(\.[a-z0-9-]+)+)?'
+  CertificateArn:
+    Type: String
+    Default: ''
+    Description: ACM certificate in us-east-1 covering the domain and www.
+    AllowedPattern: '(arn:aws:acm:us-east-1:[0-9]{12}:certificate/[0-9a-f-]+)?'
+
+Conditions:
+  HasOriginSg: !Not [!Equals [!Ref OriginSecurityGroupId, '']]
+  UseDomain: !And
+    - !Not [!Equals [!Ref DomainName, '']]
+    - !Not [!Equals [!Ref CertificateArn, '']]
+
+Resources:
+  # ---------- network ----------
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.20.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - {Key: Name, Value: !Ref AWS::StackName}
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+  GatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref Vpc
+      InternetGatewayId: !Ref InternetGateway
+  PublicSubnet:
+    Type: AWS::EC2::Subnet
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: public IP gives outbound internet (Razorpay, Resend, packages); NAT gateway would cost more than the server
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.20.1.0/24
+      AvailabilityZone: !Select [0, !GetAZs '']
+      MapPublicIpOnLaunch: true
+      Tags:
+        - {Key: Name, Value: !Sub '${AWS::StackName}-public'}
+  RouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+  InternetRoute:
+    Type: AWS::EC2::Route
+    DependsOn: GatewayAttachment
+    Properties:
+      RouteTableId: !Ref RouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref InternetGateway
+  SubnetRoute:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PublicSubnet
+      RouteTableId: !Ref RouteTable
+  ServerSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: no SSH (Session Manager), no web ports; the one rule is a separate resource so adding it never touches the server
+        must:
+          - never allow 0.0.0.0/0 or the CloudFront prefix list (any AWS customer's distribution could reach the public IP)
+    Properties:
+      GroupDescription: Shop server. Inbound from our CloudFront VPC origin only.
+      VpcId: !Ref Vpc
+  CloudFrontIngress:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasOriginSg
+    Properties:
+      GroupId: !Ref ServerSecurityGroup
+      IpProtocol: tcp
+      FromPort: 4000
+      ToPort: 4000
+      SourceSecurityGroupId: !Ref OriginSecurityGroupId
+      Description: CloudFront VPC origin to the API
+
+  # ---------- server ----------
+  InstanceRole:
+    Type: AWS::IAM::Role
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Session Manager & Run Command + only this shop's files, settings, metrics
+        must:
+          - no s3:DeleteObject (a broken-into server cannot erase backups; versioning keeps overwritten ones)
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: ec2.amazonaws.com}
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub 'arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore'
+      Policies:
+        - PolicyName: shop
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource:
+                  - !Sub '${DataBucket.Arn}/releases/*'
+                  - !Sub '${DataBucket.Arn}/database/*'
+                  - !Sub '${DataBucket.Arn}/media/*'
+              - Effect: Allow
+                Action: [s3:PutObject, s3:AbortMultipartUpload]
+                Resource:
+                  - !Sub '${DataBucket.Arn}/database/*'
+                  - !Sub '${DataBucket.Arn}/media/*'
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt DataBucket.Arn
+              # SecureString values use the default aws/ssm key, whose key policy
+              # already allows decryption through Parameter Store.
+              - Effect: Allow
+                Action: ssm:GetParametersByPath
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/satvik-urja'
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/satvik-urja/*'
+              - Effect: Allow
+                Action: cloudwatch:PutMetricData
+                Resource: '*'
+                Condition:
+                  StringEquals: {cloudwatch:namespace: SatvikUrja}
+  InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref InstanceRole]
+  Server:
+    Type: AWS::EC2::Instance
+    DependsOn: [InternetRoute, SubnetRoute]
+    DeletionPolicy: RetainExceptOnCreate
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: holds the database & pictures; set up by infra/server/setup.sh over Run Command (rerunnable), so no UserData
+        must:
+          - never replace (data is on its disk); ImageId stays as first created
+          - CPU credits standard (bursts must not add cost)
+          - IMDSv2 required, hop limit 1
+        mutable: change-with-constraints
+    Properties:
+      ImageId: !Ref ImageId
+      InstanceType: !Ref InstanceType
+      IamInstanceProfile: !Ref InstanceProfile
+      SubnetId: !Ref PublicSubnet
+      SecurityGroupIds: [!Ref ServerSecurityGroup]
+      DisableApiTermination: true
+      Monitoring: false
+      CreditSpecification:
+        CPUCredits: standard
+      MetadataOptions:
+        HttpTokens: required
+        HttpPutResponseHopLimit: 1
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs: {VolumeSize: 20, VolumeType: gp3, Encrypted: true}
+      Tags:
+        - {Key: Name, Value: !Ref AWS::StackName}
+
+  # ---------- buckets ----------
+  SiteBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: RetainExceptOnCreate
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: website files; private, read by CloudFront only
+        must: [keep public access blocked]
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      VersioningConfiguration: {Status: Enabled}
+      LifecycleConfiguration:
+        Rules:
+          - Id: old-versions
+            Status: Enabled
+            NoncurrentVersionExpiration: {NoncurrentDays: 30}
+            AbortIncompleteMultipartUpload: {DaysAfterInitiation: 7}
+  SiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref SiteBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          # ListBucket makes a missing page a 404 instead of a 403.
+          - Effect: Allow
+            Principal: {Service: cloudfront.amazonaws.com}
+            Action: [s3:GetObject, s3:ListBucket]
+            Resource: [!GetAtt SiteBucket.Arn, !Sub '${SiteBucket.Arn}/*']
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
+          - Effect: Deny
+            Principal: '*'
+            Action: s3:*
+            Resource: [!GetAtt SiteBucket.Arn, !Sub '${SiteBucket.Arn}/*']
+            Condition:
+              Bool: {aws:SecureTransport: 'false'}
+  DataBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: RetainExceptOnCreate
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: releases/ database/ media/; survives the server
+        must:
+          - media/ never expires (the database refers to those files)
+          - versioning on
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      VersioningConfiguration: {Status: Enabled}
+      LifecycleConfiguration:
+        Rules:
+          - Id: backups
+            Status: Enabled
+            Prefix: database/
+            ExpirationInDays: 30
+          - Id: releases
+            Status: Enabled
+            Prefix: releases/
+            ExpirationInDays: 30
+          - Id: old-versions
+            Status: Enabled
+            NoncurrentVersionExpiration: {NoncurrentDays: 30}
+            AbortIncompleteMultipartUpload: {DaysAfterInitiation: 7}
+  DataBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref DataBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Deny
+            Principal: '*'
+            Action: s3:*
+            Resource: [!GetAtt DataBucket.Arn, !Sub '${DataBucket.Arn}/*']
+            Condition:
+              Bool: {aws:SecureTransport: 'false'}
+
+  # ---------- CloudFront ----------
+  VpcOrigin:
+    Type: AWS::CloudFront::VpcOrigin
+    DependsOn: GatewayAttachment
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: reaches the server on its private address; HTTP stays on AWS's network, so no certificate on the server
+    Properties:
+      VpcOriginEndpointConfig:
+        Name: !Sub '${AWS::StackName}-api'
+        Arn: !Sub 'arn:${AWS::Partition}:ec2:${AWS::Region}:${AWS::AccountId}:instance/${Server}'
+        HTTPPort: 4000
+        OriginProtocolPolicy: http-only
+  SiteAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${AWS::StackName}-${AWS::Region}-site'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+  ApiCachePolicy:
+    Type: AWS::CloudFront::CachePolicy
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: catalogue & pictures cached as long as the API says
+        must:
+          - no cookies or headers in the key
+          - query t stays in the key (checkout & admin use ?t= to get a fresh catalogue)
+    Properties:
+      CachePolicyConfig:
+        Name: !Sub '${AWS::StackName}-${AWS::Region}-api'
+        MinTTL: 0
+        DefaultTTL: 0
+        MaxTTL: 31536000
+        ParametersInCacheKeyAndForwardedToOrigin:
+          CookiesConfig: {CookieBehavior: none}
+          HeadersConfig: {HeaderBehavior: none}
+          QueryStringsConfig:
+            QueryStringBehavior: whitelist
+            QueryStrings: [t]
+          EnableAcceptEncodingGzip: true
+          EnableAcceptEncodingBrotli: true
+  CachedApiRequestPolicy:
+    Type: AWS::CloudFront::OriginRequestPolicy
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: visitor address reaches the API without entering the cache key
+    Properties:
+      OriginRequestPolicyConfig:
+        Name: !Sub '${AWS::StackName}-${AWS::Region}-cached-api'
+        CookiesConfig: {CookieBehavior: none}
+        HeadersConfig:
+          HeaderBehavior: whitelist
+          Headers: [CloudFront-Viewer-Address]
+        QueryStringsConfig: {QueryStringBehavior: none}
+  ApiRequestPolicy:
+    Type: AWS::CloudFront::OriginRequestPolicy
+    Metadata:
+      com.aws.cloudformation.Context:
+        must:
+          - keep CloudFront-Viewer-Address (rate limits use it)
+    Properties:
+      OriginRequestPolicyConfig:
+        Name: !Sub '${AWS::StackName}-${AWS::Region}-api'
+        CookiesConfig: {CookieBehavior: all}
+        HeadersConfig:
+          HeaderBehavior: allViewerAndWhitelistCloudFront
+          Headers: [CloudFront-Viewer-Address]
+        QueryStringsConfig: {QueryStringBehavior: all}
+  # The three page policies repeat vercel.json. A preview address (no domain
+  # yet) tells search engines not to list any page.
+  SiteHeaders:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Metadata:
+      com.aws.cloudformation.Context:
+        must:
+          - X-Frame-Options stays SAMEORIGIN (the admin frames the shop's pages)
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub '${AWS::StackName}-${AWS::Region}-site'
+        SecurityHeadersConfig:
+          StrictTransportSecurity: {AccessControlMaxAgeSec: 31536000, Override: true}
+          ContentTypeOptions: {Override: true}
+          FrameOptions: {FrameOption: SAMEORIGIN, Override: true}
+          ReferrerPolicy: {ReferrerPolicy: strict-origin-when-cross-origin, Override: true}
+        CustomHeadersConfig: !If
+          - UseDomain
+          - !Ref AWS::NoValue
+          - Items:
+              - {Header: X-Robots-Tag, Value: noindex, Override: true}
+  AdminHeaders:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub '${AWS::StackName}-${AWS::Region}-admin'
+        SecurityHeadersConfig:
+          StrictTransportSecurity: {AccessControlMaxAgeSec: 31536000, Override: true}
+          ContentTypeOptions: {Override: true}
+          FrameOptions: {FrameOption: SAMEORIGIN, Override: true}
+          ReferrerPolicy: {ReferrerPolicy: same-origin, Override: true}
+          ContentSecurityPolicy: {ContentSecurityPolicy: "frame-ancestors 'none'", Override: true}
+        CustomHeadersConfig:
+          Items:
+            - {Header: X-Robots-Tag, Value: noindex, Override: true}
+  TrackHeaders:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub '${AWS::StackName}-${AWS::Region}-track'
+        SecurityHeadersConfig:
+          StrictTransportSecurity: {AccessControlMaxAgeSec: 31536000, Override: true}
+          ContentTypeOptions: {Override: true}
+          FrameOptions: {FrameOption: SAMEORIGIN, Override: true}
+          ReferrerPolicy: {ReferrerPolicy: no-referrer, Override: true}
+        CustomHeadersConfig:
+          Items:
+            - {Header: X-Robots-Tag, Value: noindex, Override: true}
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: one address for pages & API, so admin cookies need no cross-site setup
+        must:
+          - no custom error responses (would replace the API's own 4xx)
+          - no response headers policy on /api/* (the API sends its own)
+          - behaviour order matters (cached API paths before /api/*)
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: !Ref AWS::StackName
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: PriceClass_200
+        DefaultRootObject: index.html
+        Aliases: !If
+          - UseDomain
+          - [!Ref DomainName, !Sub 'www.${DomainName}']
+          - !Ref AWS::NoValue
+        ViewerCertificate: !If
+          - UseDomain
+          - AcmCertificateArn: !Ref CertificateArn
+            SslSupportMethod: sni-only
+            MinimumProtocolVersion: TLSv1.2_2021
+          - CloudFrontDefaultCertificate: true
+        Origins:
+          - Id: site
+            DomainName: !GetAtt SiteBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt SiteAccessControl.Id
+            S3OriginConfig: {OriginAccessIdentity: ''}
+          - Id: api
+            DomainName: !GetAtt Server.PrivateDnsName
+            VpcOriginConfig:
+              VpcOriginId: !GetAtt VpcOrigin.Id
+        CacheBehaviors:
+          - PathPattern: /api/v1/catalog.js
+            TargetOriginId: api
+            ViewerProtocolPolicy: redirect-to-https
+            Compress: true
+            CachePolicyId: !Ref ApiCachePolicy
+            OriginRequestPolicyId: !Ref CachedApiRequestPolicy
+          - PathPattern: /api/v1/media/*
+            TargetOriginId: api
+            ViewerProtocolPolicy: redirect-to-https
+            Compress: true
+            CachePolicyId: !Ref ApiCachePolicy
+            OriginRequestPolicyId: !Ref CachedApiRequestPolicy
+          - PathPattern: /api/*
+            TargetOriginId: api
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+            Compress: true
+            # Managed-CachingDisabled
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+            OriginRequestPolicyId: !Ref ApiRequestPolicy
+          - PathPattern: /admin.html
+            TargetOriginId: site
+            ViewerProtocolPolicy: redirect-to-https
+            Compress: true
+            # Managed-CachingOptimized (follows the file's Cache-Control)
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+            ResponseHeadersPolicyId: !Ref AdminHeaders
+          - PathPattern: /track.html
+            TargetOriginId: site
+            ViewerProtocolPolicy: redirect-to-https
+            Compress: true
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+            ResponseHeadersPolicyId: !Ref TrackHeaders
+        DefaultCacheBehavior:
+          TargetOriginId: site
+          ViewerProtocolPolicy: redirect-to-https
+          Compress: true
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          ResponseHeadersPolicyId: !Ref SiteHeaders
+
+  # ---------- alarms ----------
+  # Six alarms and four custom metrics, within CloudWatch's first ten of each.
+  # The custom metrics come from our own timers, so no CloudWatch agent.
+  AlertTopic:
+    Type: AWS::SNS::Topic
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: not KMS encrypted on purpose (alarms cannot publish with the aws/sns key; own key costs money); messages hold no personal data
+    Properties:
+      DisplayName: Satvik Urja alerts
+  AlertSubscription:
+    Type: AWS::SNS::Subscription
+    Properties:
+      TopicArn: !Ref AlertTopic
+      Protocol: email
+      Endpoint: !Ref AlertEmail
+  AlertTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics: [!Ref AlertTopic]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: cloudwatch.amazonaws.com}
+            Action: sns:Publish
+            Resource: !Ref AlertTopic
+            Condition:
+              StringEquals: {aws:SourceAccount: !Ref AWS::AccountId}
+          - Effect: Deny
+            Principal: '*'
+            Action: sns:Publish
+            Resource: !Ref AlertTopic
+            Condition:
+              Bool: {aws:SecureTransport: 'false'}
+  StatusAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub '${AWS::StackName}-server-check-failed'
+      Namespace: AWS/EC2
+      MetricName: StatusCheckFailed
+      Dimensions: [{Name: InstanceId, Value: !Ref Server}]
+      Statistic: Maximum
+      Period: 60
+      EvaluationPeriods: 3
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      AlarmActions: [!Ref AlertTopic]
+      OKActions: [!Ref AlertTopic]
+  HealthAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: silence also alarms (server off, timer dead); measured on the server, so a CloudFront fault is not seen
+    Properties:
+      AlarmName: !Sub '${AWS::StackName}-site-not-healthy'
+      Namespace: SatvikUrja
+      MetricName: Healthy
+      Statistic: Minimum
+      Period: 60
+      EvaluationPeriods: 5
+      Threshold: 1
+      ComparisonOperator: LessThanThreshold
+      TreatMissingData: breaching
+      AlarmActions: [!Ref AlertTopic]
+      OKActions: [!Ref AlertTopic]
+  BackupAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: FILL turns quiet hours into 0, so old good points cannot delay the alarm
+    Properties:
+      AlarmName: !Sub '${AWS::StackName}-no-backup-24h'
+      Metrics:
+        - Id: ok
+          ReturnData: false
+          MetricStat:
+            Metric: {Namespace: SatvikUrja, MetricName: BackupOk}
+            Period: 3600
+            Stat: Sum
+        - Id: filled
+          Expression: FILL(ok, 0)
+          ReturnData: true
+      EvaluationPeriods: 24
+      Threshold: 1
+      ComparisonOperator: LessThanThreshold
+      TreatMissingData: breaching
+      AlarmActions: [!Ref AlertTopic]
+      OKActions: [!Ref AlertTopic]
+  DiskAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub '${AWS::StackName}-disk-over-80'
+      Namespace: SatvikUrja
+      MetricName: DiskUsedPercent
+      Statistic: Maximum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 80
+      ComparisonOperator: GreaterThanThreshold
+      AlarmActions: [!Ref AlertTopic]
+  MemoryAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub '${AWS::StackName}-memory-over-90'
+      Namespace: SatvikUrja
+      MetricName: MemoryUsedPercent
+      Statistic: Average
+      Period: 300
+      EvaluationPeriods: 3
+      Threshold: 90
+      ComparisonOperator: GreaterThanThreshold
+      AlarmActions: [!Ref AlertTopic]
+  CreditAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub '${AWS::StackName}-cpu-credits-low'
+      Namespace: AWS/EC2
+      MetricName: CPUCreditBalance
+      Dimensions: [{Name: InstanceId, Value: !Ref Server}]
+      Statistic: Minimum
+      Period: 300
+      EvaluationPeriods: 3
+      Threshold: 20
+      ComparisonOperator: LessThanThreshold
+      AlarmActions: [!Ref AlertTopic]
+
+Outputs:
+  InstanceId:
+    Description: The shop server.
+    Value: !Ref Server
+  VpcId:
+    Description: The shop's network.
+    Value: !Ref Vpc
+  SiteBucket:
+    Description: Website files.
+    Value: !Ref SiteBucket
+  DataBucket:
+    Description: Releases, database backups, pictures.
+    Value: !Ref DataBucket
+  DistributionId:
+    Description: CloudFront distribution.
+    Value: !Ref Distribution
+  SiteUrl:
+    Description: The website's address.
+    Value: !If
+      - UseDomain
+      - !Sub 'https://${DomainName}'
+      - !Sub 'https://${Distribution.DomainName}'

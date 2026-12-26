@@ -1,0 +1,4 @@
+# Run on Linux: keep their line endings.
+infra/server/** text eol=lf
+infra/test/container/** text eol=lf
+infra/test/container.sh text eol=lf

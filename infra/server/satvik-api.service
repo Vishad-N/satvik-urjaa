@@ -1,0 +1,41 @@
+[Unit]
+Description=Satvik Urja shop API
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+# Keep trying: Parameter Store or the database may be away for a while.
+StartLimitIntervalSec=0
+
+[Service]
+User=satvik
+Group=satvik
+WorkingDirectory=/opt/satvik/current/backend
+Environment=NODE_ENV=production HOST=0.0.0.0 PORT=4000
+Environment=MEDIA_DIR=/var/lib/satvik/media
+Environment=DATABASE_URL=postgres://satvik@localhost/satvik_urja?host=/var/run/postgresql
+# "+" runs this one as root. The file is read again before ExecStart.
+ExecStartPre=+/opt/satvik/bin/load-env.sh
+EnvironmentFile=-/run/satvik-api/api.env
+ExecStart=/usr/bin/node-22 src/server.js
+Restart=always
+RestartSec=5
+# The app gives itself 15 seconds to finish open requests.
+TimeoutStopSec=25
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/satvik/media
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+LockPersonality=true
+CapabilityBoundingSet=
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

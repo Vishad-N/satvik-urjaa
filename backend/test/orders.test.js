@@ -199,13 +199,13 @@ test('verify leaves an order it cannot confirm to the webhook', async () => {
 });
 
 test('each limited route answers 429 per forwarded client', async () => {
-  const from = { 'x-vercel-forwarded-for': '203.0.113.9' };
+  const from = { 'cloudfront-viewer-address': '203.0.113.9:443' };
   for (const [url, max] of [['/api/v1/orders', 20], ['/api/v1/leads', 10], ['/api/v1/orders/verify', 30]]) {
     for (let i = 0; i < max; i++) assert.notEqual((await shop.post(url, {}, from)).statusCode, 429, url);
     const res = await shop.post(url, {}, from);
     assert.equal(res.statusCode, 429, url);
     assert.match(res.json().error, /Too many requests/);
-    assert.notEqual((await shop.post(url, {}, { 'x-vercel-forwarded-for': '203.0.113.10' })).statusCode, 429);
+    assert.notEqual((await shop.post(url, {}, { 'cloudfront-viewer-address': '203.0.113.10:443' })).statusCode, 429);
   }
   for (let i = 0; i < 40; i++) assert.equal((await shop.app.inject({ url: '/api/v1/health', headers: from })).statusCode, 200);
 });

@@ -1,0 +1,8 @@
+[Unit]
+Description=Satvik Urja database and picture backup
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/satvik/bin/backup.sh

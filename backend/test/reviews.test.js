@@ -78,7 +78,7 @@ test('too long or missing text is refused, not cut', async () => {
 });
 
 test('new reviews are limited per client', async () => {
-  const headers = { 'x-vercel-forwarded-for': 'one-writer' };
+  const headers = { 'cloudfront-viewer-address': '198.51.100.2:443' };
   const codes = [];
   for (let i = 0; i < 6; i++) codes.push((await submit(shop.product.id, {}, headers)).statusCode);
   assert.deepEqual(codes, [200, 200, 200, 200, 200, 429]);

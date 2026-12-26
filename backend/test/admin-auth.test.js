@@ -130,7 +130,7 @@ test('ten wrong passwords lock logins, with the same answer as any other failure
 });
 
 test('logins are also limited per client', async () => {
-  const headers = { 'x-vercel-forwarded-for': 'one-client' };
+  const headers = { 'cloudfront-viewer-address': '198.51.100.1:443' };
   let last;
   for (let i = 0; i < 11; i++) last = (await shop.login('nobody@example.com', PASSWORD, { headers })).res;
   assert.equal(last.statusCode, 429);

@@ -1,3 +1,4 @@
+import { isIP, isIPv6 } from 'node:net';
 import etag from '@fastify/etag';
 import rateLimit from '@fastify/rate-limit';
 import Fastify from 'fastify';
@@ -12,9 +13,27 @@ import { reviewRoutes } from './reviews.js';
 import { trackingRoutes } from './tracking.js';
 import { webhookRoutes } from './webhook.js';
 
-// The site reaches the API through Vercel's proxy, so request.ip would be the
-// same for every buyer. The header can be faked; that is accepted.
-const clientKey = (request) => String(request.headers['x-vercel-forwarded-for'] || request.ip).slice(0, 100);
+// One home connection holds a whole IPv6 /64, so it is limited as one client.
+function limitKey(address) {
+  const mapped = /^::ffff:([\d.]+)$/i.exec(address);
+  if (mapped) return mapped[1];
+  if (!isIPv6(address)) return address;
+  const [head, tail] = address.split('%')[0].split('::');
+  const left = head ? head.split(':') : [];
+  const right = tail ? tail.split(':') : [];
+  const zeros = tail === undefined ? [] : Array(8 - left.length - right.length).fill('0');
+  const network = [...left, ...zeros, ...right].slice(0, 4);
+  return `${network.map((group) => parseInt(group, 16).toString(16)).join(':')}::/64`;
+}
+
+// The site is behind CloudFront, so request.ip is CloudFront's own address.
+// CloudFront puts the visitor's in this header, as address:port. It can be
+// trusted because the server accepts connections from CloudFront only.
+export function clientKey(request) {
+  const viewer = String(request.headers['cloudfront-viewer-address'] || '')
+    .replace(/:\d+$/, '').replace(/^\[(.*)\]$/, '$1');
+  return limitKey(isIP(viewer) ? viewer : request.ip);
+}
 
 // A query string can hold a search for a name or phone number, so it is not logged.
 const logRequest = (request) => ({
@@ -31,7 +50,8 @@ export async function buildApp({
   const app = Fastify({
     logger: logger && { ...(logger === true ? {} : logger), serializers: { req: logRequest } },
     bodyLimit: 64 * 1024,
-    trustProxy: 'loopback',
+    // trustProxy stays off: X-Forwarded-For can be made up, and request.ip goes
+    // into the logs, where visitors' addresses do not belong.
   });
   app.setErrorHandler(errorHandler);
   // Fastify's own "not found" handler logs the whole URL.

@@ -11,7 +11,8 @@ const draft = { revision: 0, versions: [], live: null, chain: Promise.resolve(),
 // What visitors see now, to tell whether the draft differs.
 async function loadLive() {
   try {
-    const res = await fetch('/api/v1/catalog.js', { cache: 'no-store' });
+    // ?t= gets past the CDN's cached copy, so a publish shows at once.
+    const res = await fetch('/api/v1/catalog.js?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error();
     const text = await res.text();
     const { siteContent } = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));

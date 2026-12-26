@@ -1,0 +1,29 @@
+#!/bin/bash
+# Stands in for the aws command: S3 is a folder, the rest are files.
+set -euo pipefail
+args=()
+while [ $# -gt 0 ]; do
+  case $1 in
+    --exclude) shift 2 ;;
+    --only-show-errors) shift ;;
+    *) args+=("$1"); shift ;;
+  esac
+done
+set -- "${args[@]}"
+local_path() { echo "${1/#s3:\/\//\/fake\/s3\/}"; }
+case "$1 $2" in
+  's3 cp')
+    src=$(local_path "$3"); dst=$(local_path "$4")
+    mkdir -p "$(dirname "$dst")"; cp "$src" "$dst" ;;
+  's3 sync')
+    src=$(local_path "$3"); dst=$(local_path "$4")
+    mkdir -p "$src" "$dst"
+    find "$src" -maxdepth 1 -type f ! -name '*.tmp' -exec cp -n {} "$dst/" \; ;;
+  's3 ls')
+    for f in "$(local_path "$3")"*; do [ -f "$f" ] && echo "2026-01-01 00:00:00 1 $(basename "$f")"; done ;;
+  'ssm get-parameters-by-path')
+    [ ! -e /fake/ssm-down ] || exit 255
+    cat /fake/ssm.json ;;
+  'cloudwatch put-metric-data') echo "$*" >> /fake/metrics.log ;;
+  *) echo "fake aws: unknown command $*" >&2; exit 2 ;;
+esac
