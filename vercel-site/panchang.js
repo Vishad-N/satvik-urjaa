@@ -137,7 +137,7 @@
       weekday,
       sunrise,
       sunset,
-      tithi: { name: tithi.index === 14 ? 'Purnima' : tithi.index === 29 ? 'Amavasya' : TITHIS[tithi.index % 15], end: tithi.end },
+      tithi: { name: tithi.index === 14 ? 'Purnima' : tithi.index === 29 ? 'Amavasya' : TITHIS[tithi.index % 15], end: tithi.end, angle: elongation(sky(sunrise)) },
       paksha: tithi.index < 15 ? 'Shukla Paksha' : 'Krishna Paksha',
       nakshatra: { name: NAKSHATRAS[nakshatra.index], end: nakshatra.end },
       yoga: { name: YOGAS[yoga.index], end: yoga.end },

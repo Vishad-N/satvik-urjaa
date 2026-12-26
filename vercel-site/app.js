@@ -804,63 +804,6 @@ if (faqListEl) {
 }
 
 
-// Today's Panchang for Varanasi, calculated in panchang.js. All times are Indian time.
-(function dailyPanchang() {
-  if (!document.getElementById('livePanchangDate')) return;
-  const DAY_LORDS = ['Surya (Sun)', 'Chandra (Moon)', 'Mangal (Mars)', 'Budh (Mercury)', 'Guru (Jupiter)', 'Shukra (Venus)', 'Shani (Saturn)'];
-  const put = (id, text) => { document.getElementById(id).textContent = text; };
-  const india = (ms, options) => new Date(ms).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', ...options });
-  // Half a minute more, because the time format cuts seconds off
-  const clock = (ms) => india(ms + 30000, { hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase();
-  const range = ([from, to]) => `${clock(from)} – ${clock(to)}`;
-  let today;
-
-  function fill() {
-    today = window.panchang(Date.now());
-    const midnight = today.day + 86400000 - 5.5 * 3600000;
-    const until = (ms) => `until ${clock(ms)}${ms + 30000 >= midnight ? ' tomorrow' : ''}`;
-    put('livePanchangDate', india(Date.now(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
-    put('pVikram', today.month.vikram);
-    put('pShaka', today.month.shaka);
-    put('pTithi', today.tithi.name);
-    put('pTithiEnd', until(today.tithi.end));
-    put('pPaksha', today.paksha);
-    put('pNakshatra', today.nakshatra.name);
-    put('pNakshatraEnd', until(today.nakshatra.end));
-    put('pYog', today.yoga.name);
-    put('pYogEnd', until(today.yoga.end));
-    put('pPurnimanta', today.month.purnimanta);
-    put('pAmanta', today.month.amanta);
-    put('pDayLord', DAY_LORDS[today.weekday]);
-    put('pKaran', today.karana.name);
-    put('pSunrise', clock(today.sunrise));
-    put('pSunset', clock(today.sunset));
-    put('pAbhijit', today.abhijit ? range(today.abhijit) : 'Avoid on Wed');
-    put('pRahu', range(today.rahu));
-  }
-
-  // The day as an arc: the sun where it is now, with Abhijit and Rahu Kaal marked on it
-  function draw() {
-    const { sunrise, sunset } = today;
-    const point = (t) => {
-      const a = Math.PI * Math.min(1, Math.max(0, (t - sunrise) / (sunset - sunrise)));
-      return `${(320 - 300 * Math.cos(a)).toFixed(1)} ${(170 - 150 * Math.sin(a)).toFixed(1)}`;
-    };
-    const path = ([from, to]) => `M${Array.from({ length: 13 }, (_, i) => point(from + ((to - from) * i) / 12)).join('L')}`;
-    document.getElementById('dayAbhijit').setAttribute('d', today.abhijit ? path(today.abhijit) : '');
-    document.getElementById('dayRahu').setAttribute('d', path(today.rahu));
-    const now = Date.now();
-    const sun = document.getElementById('daySun');
-    sun.setAttribute('transform', `translate(${point(now)})`);
-    sun.classList.toggle('down', now < sunrise || now > sunset);
-  }
-
-  const update = () => { fill(); draw(); };
-  update();
-  setInterval(update, 60000);
-})();
-
-
 // Daily Horoscope (आज का राशिफल) Interactive Controller
 (function initDailyHoroscope() {
   const row = document.getElementById('horoRashiRow');

@@ -539,39 +539,8 @@ body{background:var(--iv)}
 /* ---------- home: Panchang, free consultation, moon signs ---------- */
 .panchang-3col-section{padding:72px 0 24px}
 .panchang-2col-grid{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px}
-.panchang-modern-card,.astro-talk-card{border:0!important;border-radius:28px!important;overflow:hidden}
-.panchang-modern-card{background:radial-gradient(70% 70% at 50% 62%,#4A3316 0%,rgba(74, 51, 22,0) 74%),#17130E!important;color:#FFFFFF;padding:32px 36px 30px;box-shadow:0 40px 80px -36px rgba(28, 22, 10,.6)!important}
-.panchang-modern-head{background:none!important;padding:0;align-items:flex-start}
-.panchang-modern-head h3{font-size:clamp(1.7rem,2.6vw,2.3rem);line-height:1.1;letter-spacing:-.03em!important;margin-bottom:8px}
-.panchang-modern-sub{display:flex;flex-wrap:wrap;gap:2px 16px;color:#DDD6C9;font-size:.95rem;margin:0}
-
-.btn-panchang-pill{padding:11px 20px;font-size:.9rem;background:rgba(255, 255, 255,.08);border-color:rgba(255, 255, 255,.28);transition:background .2s ease,transform .16s cubic-bezier(.23,1,.32,1)}
-.btn-panchang-pill:hover{background:rgba(255, 255, 255,.18)}.btn-panchang-pill:active{transform:scale(.97)}
-.panchang-modern-card a:focus-visible,.astro-talk-card a:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
-
-.day-arc{position:relative;width:100%;max-width:700px;margin:6px auto 0}
-.day-arc svg{display:block;width:100%;height:auto;overflow:visible}
-.day-arc path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.day-arc .day-sky{fill:rgba(244, 219, 24,.05)}
-.day-line{stroke:rgba(255, 255, 255,.26);stroke-width:1.5}
-.day-abhijit{stroke:#F4DB18;stroke-width:7}
-.day-rahu{stroke:#E8805F;stroke-width:7}
-.day-sun circle{fill:rgba(244, 219, 24,.24)}.day-sun circle+circle{fill:#FFF3A0}
-.day-sun.down{opacity:.45}
-.day-tithi{position:absolute;inset:auto 0 22%;text-align:center}
-.panchang-modern-card .day-tithi small,.panchang-modern-card .panchang-4col-cell small{display:block;color:#C9C0B0!important;font-size:.86rem;font-weight:500;letter-spacing:0;text-transform:none;margin-bottom:4px}
-.day-tithi strong{display:block;font-size:clamp(1.7rem,3.4vw,2.7rem);line-height:1.05;letter-spacing:-.03em;margin-bottom:6px}
-.day-tithi>span{color:#DDD6C9;font-size:.95rem}
-.day-ends{display:flex;justify-content:space-between;color:#C9C0B0;font-size:.9rem}
-.day-ends b{color:#FFFFFF;font-variant-numeric:tabular-nums;text-transform:uppercase}
-.day-key{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin:16px 0 24px;color:#DDD6C9;font-size:.93rem}
-.day-key span::before{content:"";display:inline-block;width:18px;height:5px;border-radius:5px;margin-right:9px;vertical-align:.18em;background:#F4DB18}
-.day-key .key-rahu::before{background:#E8805F}
-.day-key b{color:#FFFFFF;font-weight:600;font-variant-numeric:tabular-nums;text-transform:uppercase}
-.panchang-4col-grid{flex:none;gap:20px;margin-top:auto;padding-top:22px;border-top:1px solid rgba(255, 255, 255,.16)}
-.panchang-4col-cell{padding:0;border:0;min-width:0}
-.panchang-4col-cell strong{color:#FFFFFF;font-size:1.1rem;line-height:1.25}
-.panchang-4col-cell span{color:#C9C0B0;font-size:.86rem}
+.astro-talk-card{border:0!important;border-radius:28px!important;overflow:hidden}
+.astro-talk-card a:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
 
 .astro-talk-card{position:relative;display:flex;align-items:flex-end;padding:16px;min-height:560px;background:#17130E!important;box-shadow:0 40px 80px -36px rgba(28, 22, 10,.6)!important}
 .astro-arch-img-wrap{position:absolute;inset:0;max-width:none;margin:0;border:0;border-radius:0;aspect-ratio:auto}
@@ -619,13 +588,7 @@ body{background:var(--iv)}
  .horo-meters{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;padding:28px 32px 32px}
 }
 @media(max-width:640px){
- .panchang-modern-card,.astro-talk-card,.horo-card-body{border-radius:22px!important}
- .panchang-modern-card{padding:24px 20px}
- .panchang-modern-head{gap:16px}
- .day-arc{margin-top:22px}
- .day-tithi{bottom:25%}.panchang-modern-card .day-tithi small{margin-bottom:0;font-size:.8rem}.day-tithi strong{font-size:1.5rem;margin-bottom:2px}.day-tithi>span{font-size:.82rem}
- .day-key{flex-direction:column;align-items:center}
- .panchang-4col-grid{gap:20px 16px}
+ .astro-talk-card,.horo-card-body{border-radius:22px!important}
  .astro-talk-card{min-height:540px;padding:12px}
  .astro-talk-info{padding:20px}
  .horoscope-section{padding:48px 0 40px}
@@ -733,3 +696,100 @@ body{background:var(--iv)}
  .consult-form{max-width:none}
 }
 @media(max-width:480px){.consult-form{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- home: the Panchang as a calendar (panchang-calendar.js) ---------- */
+.pcal{--line:#E3E4E8;--ink:#1C1C1C;--soft:#5F6166;--hour:46px;display:flex;flex-direction:column;min-width:0;padding:26px 28px 24px;border:1px solid var(--line);border-radius:28px;background:#FFFFFF;color:var(--ink);box-shadow:0 34px 70px -44px rgba(28,22,10,.45)}
+.pcal button{font-family:inherit;color:var(--ink);cursor:pointer}
+.pcal :is(button,.pcal-scroll):focus-visible{outline:2px solid #1C1C1C;outline-offset:2px}
+.pcal-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.pcal-name h3{margin:0;font-size:clamp(1.5rem,2.1vw,1.9rem);line-height:1.15;letter-spacing:-.03em!important}
+.pcal-name p{margin:3px 0 0;color:var(--soft);font-size:.92rem}
+.pcal-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pcal-tools>strong{min-width:9.4em;padding:0 8px;font-size:1.06rem;font-weight:600}
+.pcal-pill,.pcal-views{height:42px;border:1px solid #8B8D93;border-radius:999px;background:#FFFFFF;font-size:.9rem;font-weight:600}
+.pcal-pill{padding:0 18px;margin-right:4px}
+.pcal-step{width:42px;height:42px;border:0;border-radius:50%;background:none;font-size:1.6rem;line-height:1;padding:0 0 4px}
+.pcal-views{display:flex;overflow:hidden}
+.pcal-views button{border:0;padding:0 17px;background:none;font-size:.9rem;font-weight:600}
+.pcal-views button[aria-pressed=true]{background:#1C1C1C;color:#FFFFFF}
+.pcal-views button:focus-visible{outline-offset:-4px;outline-color:#F4DB18}
+
+.pcal-body{display:flex;flex-direction:column;flex:1;min-height:430px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pcal-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:9px 0 7px;color:var(--soft);font-size:.82rem;font-weight:600;text-align:center}
+.pcal-grid{display:grid;flex:1;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(66px,1fr);gap:1px;padding-top:1px;background:var(--line)}
+.pcal-cell{display:flex;flex-direction:column;gap:4px;min-width:0;padding:6px 7px;border:0;background:#FFFFFF;text-align:left;transition:background-color .15s ease}
+.pcal-top{display:flex;align-items:center;justify-content:space-between}
+.pcal-top b{display:grid;place-items:center;min-width:28px;height:28px;border-radius:50%;font-size:.92rem;font-weight:600;font-variant-numeric:tabular-nums}
+.pcal-moon{width:17px;height:17px;flex:none}
+.pcal-moon circle{fill:#3B3D44}
+.pcal-moon path{fill:#FBE98A}
+.pcal-tithi{overflow:hidden;padding:2px 7px;border-radius:6px;background:#F1F2F5;font-size:.78rem;font-weight:500;line-height:1.5;white-space:nowrap;text-overflow:ellipsis}
+.pcal-tithi.full{background:#F4DB18;font-weight:700}
+.pcal-tithi.new{background:#2B2D33;color:#FFFFFF;font-weight:700}
+.pcal-tithi.fast{background:#FBEFA3;font-weight:700}
+.pcal-cell.out{background:#FAFAFB}
+.pcal-cell.out :is(b,.pcal-tithi){color:#6A6C71}
+.pcal-cell.out .pcal-tithi{background:none}
+.pcal-cell.out .pcal-moon{opacity:.5}
+.pcal-cell.today b{background:#F4DB18;color:#1C1C1C;font-weight:800}
+.pcal-cell[aria-pressed=true]{position:relative}
+.pcal-cell[aria-pressed=true]::after{content:"";position:absolute;inset:2px;border:2px solid #1C1C1C;border-radius:14px;pointer-events:none}
+.pcal .pcal-cell:focus-visible{outline-offset:-5px}
+
+.pcal-day{flex:none;height:430px}
+.pcal-heads{display:grid;grid-template-columns:64px repeat(2,minmax(0,1fr));padding:9px 0 8px;border-bottom:1px solid var(--line);color:var(--soft);font-size:.84rem;font-weight:600}
+.pcal-heads span:first-child{grid-column:2}
+.pcal-heads span{padding-left:8px}
+.pcal-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.pcal .pcal-scroll:focus-visible{outline-offset:-3px}
+.pcal-hours{position:relative;display:grid;grid-template-columns:64px repeat(2,minmax(0,1fr));height:calc(24*var(--hour));background:repeating-linear-gradient(180deg,transparent 0 calc(var(--hour) - 1px),var(--line) calc(var(--hour) - 1px) var(--hour))}
+.pcal-gutter{position:relative;background:#FFFFFF}
+.pcal-gutter span{position:absolute;right:10px;transform:translateY(-50%);color:var(--soft);font-size:.75rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcal-col{position:relative;min-width:0;border-left:1px solid var(--line)}
+.pcal-event{position:absolute;left:6px;right:8px;overflow:hidden;padding:4px 10px;border-radius:8px;font-size:.82rem;line-height:20px;font-variant-numeric:tabular-nums}
+.pcal-event b{font-weight:700}
+.pcal-event i{font-style:normal}
+.pcal-event.abhijit{background:linear-gradient(180deg,#F9E54A,#EFD411)}
+.pcal-event.rahu{background:linear-gradient(180deg,#F5B09A,#EE9A80)}
+.pcal-event.end{background:#ECEDF1}
+.pcal-event.sun{padding-inline:4px;color:#5F6166}
+.pcal-now{position:absolute;left:64px;right:0;height:2px;background:#C8321F;pointer-events:none}
+.pcal-now::before{content:"";position:absolute;left:-6px;top:-5px;width:12px;height:12px;border-radius:50%;background:inherit}
+
+.pcal-info{margin-top:18px}
+.pcal-info-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 20px;margin-bottom:12px}
+.pcal-info-top h4{margin:0;font-size:1.08rem;font-weight:700}
+.pcal-info-top span{color:var(--soft);font-size:.88rem}
+.pcal-info dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 20px;margin:0}
+.pcal-info dt{color:var(--soft);font-size:.82rem}
+.pcal-info :is(.abhijit,.rahu) dt::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px;background:#F4DB18}
+.pcal-info .rahu dt::before{background:#EE9A80}
+.pcal-info dd{margin:0}
+.pcal-info strong{display:block;font-size:1rem;font-weight:700;line-height:1.35;font-variant-numeric:tabular-nums}
+.pcal-info dd span{color:var(--soft);font-size:.82rem;font-variant-numeric:tabular-nums}
+@media(hover:hover) and (pointer:fine){
+ .pcal-cell:hover{background:#F6F7F9}
+ .pcal-pill:hover,.pcal-step:hover,.pcal-views button:not([aria-pressed=true]):hover{background:#F0F1F4}
+}
+@media(max-width:640px){
+ .pcal{padding:20px 14px 18px;border-radius:22px}
+ .pcal-tools{width:100%}
+ .pcal-tools>strong{order:-1;width:100%;padding:0 2px 4px}
+ .pcal-views{margin-left:auto}
+ .pcal-body{min-height:0;border-radius:14px}
+ .pcal-day{height:440px}
+ .pcal-grid{grid-auto-rows:minmax(58px,1fr)}
+ .pcal-cell{align-items:center;gap:3px;padding:4px 1px}
+ .pcal-top b{font-size:.88rem}
+ .pcal-top{flex-direction:column;gap:3px}
+ .pcal-cell .pcal-tithi{display:none}
+ .pcal-cell:has(.full,.new,.fast) .pcal-tithi{display:block;width:16px;height:4px;padding:0;color:transparent!important;border-radius:4px}
+ .pcal-cell .pcal-tithi.fast{background:#D9BE00}
+ .pcal-heads,.pcal-hours{grid-template-columns:52px repeat(2,minmax(0,1fr))}
+ .pcal-now{left:52px}
+ .pcal-event{left:3px;right:3px;padding:4px 6px;font-size:.74rem;white-space:nowrap;text-overflow:ellipsis}
+ .pcal-event.end i{display:none}
+ .pcal-event.rahu{white-space:normal}
+ .pcal-info dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1001px) and (max-width:1240px){.pcal-cell{padding:6px 3px}.pcal-tithi{padding:2px 3px;font-size:.72rem}}
