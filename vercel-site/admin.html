@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="assets/satvik-urja-logo.jpg" />
+  <title>Satvik Urja Admin Panel | सात्विक ऊर्जा प्रबंधन</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --maroon: #181818;
+      --maroon-deep: #121212;
+      --saffron: #F4DB18;
+      --saffron-deep: #D9BE00;
+      --gold: #F4DB18;
+      --gold-light: #FAE45A;
+      --ivory: #FFFFFF;
+      --parchment: #F6F6F7;
+      --text-dark: #1C1C1C;
+      --text-muted: #5A5A5A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+      background: var(--ivory);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+    #app { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+    .admin-sidebar {
+      background: linear-gradient(180deg, #141414 0%, #1E1E1E 100%);
+      color: #FFFFFF;
+      border-right: 2px solid var(--gold);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(244, 219, 24, 0.3);
+    }
+    .admin-nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .admin-tab-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #C4C4C4;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .admin-tab-btn:hover,
+    .admin-tab-btn.active {
+      background: linear-gradient(135deg, rgba(244, 219, 24, 0.28), rgba(244, 219, 24, 0.16));
+      color: var(--gold-light);
+      border-color: rgba(244, 219, 24, 0.4);
+    }
+    .admin-side-foot {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(244, 219, 24, 0.25);
+    }
+    .btn-live-site {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, #F4DB18, #D9BE00);
+      color: #1C1C1C;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .btn-reset {
+      background: rgba(255, 255, 255, 0.08);
+      color: #F4DB18;
+      border: 1px solid rgba(244, 219, 24, 0.35);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .admin-main { padding: 28px 34px 60px; min-width: 0; }
+    .admin-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 26px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(244, 219, 24, 0.3);
+    }
+    .admin-topbar h1 { font-size: 1.65rem; color: var(--maroon); }
+    .pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      background: #F6F6F7;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .pill-warn { background: #FFF3CD; color: #7A5300; }
+    .pill-ok { background: #E8F5E9; color: #2E7D32; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 28px; }
+    .kpi-card, .panel-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(244, 219, 24, 0.35);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(24, 24, 24, 0.06);
+    }
+    .kpi-card span { display: block; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    .kpi-card strong { font-size: 1.75rem; color: var(--maroon); overflow-wrap: anywhere; }
+    .panel-card { padding: 22px; margin-bottom: 24px; min-width: 0; }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .row-end { align-items: flex-end; }
+    .btn-saffron {
+      background: linear-gradient(135deg, #F4DB18, #D9BE00);
+      color: #1C1C1C;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-sm-outline, .btn-sm-danger {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(24, 24, 24, 0.22);
+      background: #FFFFFF;
+      color: inherit;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-sm-danger { border-color: #F3B4B4; color: #C62828; }
+    button:disabled { opacity: 0.45; cursor: default; }
+    button[aria-busy="true"] { cursor: progress; }
+    button[aria-busy="true"]::after { content: " …"; }
+    .table-wrap { overflow-x: auto; }
+    table.admin-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    table.admin-table th,
+    table.admin-table td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(244, 219, 24, 0.22);
+      vertical-align: middle;
+    }
+    table.admin-table th { background: var(--parchment); color: var(--maroon); font-weight: 700; }
+    .tbl-img { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; }
+    .muted { color: var(--text-muted); font-size: 0.8rem; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    .field-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; min-width: 0; }
+    .field-group label { font-size: 0.78rem; font-weight: 700; color: var(--maroon); }
+    .field-group input, .field-group select, .field-group textarea, .inline-input {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(24, 24, 24, 0.22);
+      font-family: inherit;
+      font-size: 0.86rem;
+      max-width: 100%;
+      background: #FFFFFF;
+    }
+    .preview-img { max-height: 70px; max-width: 120px; border-radius: 6px; }
+    .lead { border: 1px solid #D5D5D5; border-radius: 10px; padding: 12px; margin-bottom: 10px; overflow-wrap: anywhere; }
+    .lead textarea { width: 100%; }
+    .admin-section { display: none; }
+    .admin-section.active { display: block; }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      max-width: min(420px, calc(100vw - 32px));
+      background: var(--maroon);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; pointer-events: auto; }
+    .toast.error { background: #8E1B1B; color: #FFFFFF; border-color: #F3B4B4; }
+    .auth { max-width: 380px; margin: 8vh auto; padding: 0 16px; }
+    .ed-frame { display: block; margin: 0 auto; width: 100%; height: 78vh; border: 2px solid #F4DB18; border-radius: 12px; background: #FFFFFF; }
+    .ed-help { font-size: 0.85rem; color: #5A5A5A; margin-bottom: 12px; line-height: 1.6; }
+    @media (max-width: 960px) {
+      #app { grid-template-columns: minmax(0, 1fr); }
+      .admin-sidebar { height: auto; position: static; padding: 14px; gap: 12px; }
+      .admin-nav { flex-direction: row; overflow-x: auto; }
+      .admin-tab-btn { width: auto; white-space: nowrap; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .admin-main { padding: 18px 14px 80px; }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid, .form-grid-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+  <link rel="stylesheet" href="palette.css" />
+</head>
+<body>
+  <p class="auth" id="boot">Loading…</p>
+
+  <main class="auth" id="loginView" hidden>
+    <form class="panel-card" data-form="login">
+      <h1 style="font-size:1.3rem; margin-bottom:16px;">Satvik Urja Admin Login</h1>
+      <div class="field-group"><label for="liEmail">Email</label><input type="email" id="liEmail" name="email" autocomplete="username" required /></div>
+      <div class="field-group"><label for="liPassword">Password</label><input type="password" id="liPassword" name="password" autocomplete="current-password" required /></div>
+      <button class="btn-saffron">Log in</button>
+    </form>
+  </main>
+
+  <main class="auth" id="changeView" hidden>
+    <form class="panel-card" data-form="password">
+      <h1 style="font-size:1.3rem; margin-bottom:8px;">Change your password</h1>
+      <p class="ed-help">Please replace your temporary password before you continue. Use at least 12 characters.</p>
+      <input type="email" name="username" autocomplete="username" readonly hidden />
+      <div class="field-group"><label for="fpCurrent">Temporary password</label><input type="password" id="fpCurrent" name="current" autocomplete="current-password" required /></div>
+      <div class="field-group"><label for="fpNext">New password</label><input type="password" id="fpNext" name="next" autocomplete="new-password" minlength="12" maxlength="200" required /></div>
+      <div class="field-group"><label for="fpRepeat">Repeat new password</label><input type="password" id="fpRepeat" name="repeat" autocomplete="new-password" minlength="12" maxlength="200" required /></div>
+      <div class="row"><button class="btn-saffron">Save password</button><button type="button" class="btn-sm-outline" data-act="logout">Log out</button></div>
+    </form>
+  </main>
+
+  <div id="app" hidden>
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <img src="assets/satvik-urja-logo.jpg" alt="Satvik Urja Logo" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:1.5px solid #FAE45A;" />
+        <div>
+          <strong style="display:block; letter-spacing:0.06em; color:#F4DB18;">SATVIK URJA</strong>
+          <span style="font-size:0.72rem; color:#F4DB18;">Store Admin Panel</span>
+        </div>
+      </div>
+
+      <nav class="admin-nav">
+        <button type="button" class="admin-tab-btn" data-act="tab" data-tab="dashboard" data-title="Dashboard Overview">📊 Dashboard</button>
+        <button type="button" class="admin-tab-btn" data-owner data-act="tab" data-tab="menus" data-title="Navigation Menu Builder">🧭 Menu Builder</button>
+        <button type="button" class="admin-tab-btn" data-owner data-act="tab" data-tab="products" data-title="Products Manager">📦 Products Manager</button>
+        <button type="button" class="admin-tab-btn" data-owner data-act="tab" data-tab="pdp" data-title="A-to-Z Product Page Studio">📄 Product Page Studio</button>
+        <button type="button" class="admin-tab-btn" data-owner data-act="tab" data-tab="banners" data-title="Banners, Hero &amp; Offers">🎨 Banners &amp; Offers</button>
+        <button type="button" class="admin-tab-btn" data-owner data-act="tab" data-tab="reels" data-title="Watch &amp; Buy Reels Manager">🎬 Watch &amp; Buy Reels</button>
+        <button type="button" class="admin-tab-btn" data-owner data-act="tab" data-tab="videos" data-title="Videos Manager">🎥 Videos</button>
+        <button type="button" class="admin-tab-btn" data-act="tab" data-tab="orders" data-title="Orders &amp; Kashi Energization">🛒 Orders</button>
+        <button type="button" class="admin-tab-btn" data-act="tab" data-tab="leads" data-title="Leads &amp; Consults">📞 Leads</button>
+        <button type="button" class="admin-tab-btn" data-owner data-act="tab" data-tab="preview" data-title="Live Storefront Preview">👁️ Site Preview</button>
+        <button type="button" class="admin-tab-btn" data-owner data-act="tab" data-tab="siteedit" data-title="Poori Website Edit">✏️ Poori Website Edit</button>
+        <button type="button" class="admin-tab-btn" data-owner data-act="tab" data-tab="publish" data-title="Badlav sabko dikhayein">🚀 Sabko dikhayein</button>
+        <button type="button" class="admin-tab-btn" data-owner data-act="tab" data-tab="users" data-title="Users">👥 Users</button>
+        <button type="button" class="admin-tab-btn" data-act="tab" data-tab="account" data-title="My Account">🔑 My account</button>
+      </nav>
+
+      <div class="admin-side-foot">
+        <a href="index.html" target="_blank" class="btn-live-site">Open Live Storefront &nearr;</a>
+        <button type="button" class="btn-reset" data-owner data-act="export">Export Store Backup (.json)</button>
+        <button type="button" class="btn-reset" data-act="logout">Log out</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h1 id="adminPageTitle">Dashboard Overview</h1>
+          <p class="muted" id="whoAmI"></p>
+        </div>
+        <span class="pill pill-warn" id="draftBadge" data-owner hidden>Draft has unpublished changes</span>
+      </div>
+
+      <section class="admin-section" id="tab-dashboard">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="panel-card">
+          <div class="panel-head"><h3>Orders by status</h3><button type="button" class="btn-sm-outline" data-act="tab" data-tab="dashboard">↻ Refresh</button></div>
+          <div class="row" id="statusCounts"></div>
+        </div>
+        <div class="panel-card" data-owner>
+          <div class="panel-head"><h3>Quick Store Actions</h3></div>
+          <div class="row">
+            <button type="button" class="btn-saffron" data-act="tab" data-tab="menus">🧭 Customize Navigation Menus</button>
+            <button type="button" class="btn-sm-outline" data-act="new-item" data-kind="product">+ Add New Product</button>
+            <button type="button" class="btn-sm-outline" data-act="tab" data-tab="banners">Edit Hero &amp; Offers</button>
+            <button type="button" class="btn-sm-outline" data-act="tab" data-tab="reels">Manage Watch &amp; Buy Reels</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-section" id="tab-orders">
+        <div class="panel-card" id="orderList">
+          <div class="panel-head"><h3>Orders &amp; Kashi Energization Queue</h3></div>
+          <form class="row row-end" data-form="order-filter" autocomplete="off">
+            <div class="field-group"><label for="ofStatus">Status</label><select id="ofStatus" name="status" data-change="order-filter"></select></div>
+            <div class="field-group"><label for="ofSearch">Search name, phone or receipt</label><input type="search" id="ofSearch" name="q" maxlength="100" /></div>
+            <div class="field-group"><button class="btn-sm-outline">Search</button></div>
+          </form>
+          <div class="table-wrap"><table class="admin-table" id="ordersTable"></table></div>
+          <p style="margin-top:12px;"><button type="button" class="btn-sm-outline" id="ordersMore" data-act="orders-more" hidden>Load more</button></p>
+        </div>
+        <div class="panel-card" id="orderDetail" hidden></div>
+        <div class="panel-card" id="csvCard">
+          <div class="panel-head"><h3>Download paid orders (CSV)</h3></div>
+          <form class="row row-end" data-form="csv">
+            <div class="field-group"><label for="csvFrom">From (India date)</label><input type="date" id="csvFrom" name="from" /></div>
+            <div class="field-group"><label for="csvTo">To</label><input type="date" id="csvTo" name="to" /></div>
+            <div class="field-group"><button class="btn-saffron">Download CSV</button></div>
+          </form>
+        </div>
+      </section>
+
+      <section class="admin-section" id="tab-leads">
+        <div class="panel-card">
+          <div class="panel-head"><h3>Leads</h3></div>
+          <div class="row row-end">
+            <div class="field-group"><label for="lfStatus">Status</label><select id="lfStatus" data-change="lead-filter"><option value="">All</option><option value="new">New</option><option value="contacted">Contacted</option></select></div>
+            <div class="field-group"><label for="lfType">Type</label><select id="lfType" data-change="lead-filter"><option value="">All</option><option value="consultation">Consultation</option><option value="newsletter">Newsletter</option><option value="kundli">Kundli</option></select></div>
+          </div>
+          <div id="leadsList"></div>
+          <p><button type="button" class="btn-sm-outline" id="leadsMore" data-act="leads-more" hidden>Load more</button></p>
+        </div>
+      </section>
+
+      <section class="admin-section" id="tab-products" data-owner>
+        <div class="panel-card" id="productEditor" hidden></div>
+        <div class="panel-card">
+          <div class="panel-head"><h3>All Store Products</h3><button type="button" class="btn-saffron" data-act="new-item" data-kind="product">+ Add Product</button></div>
+          <div class="table-wrap"><table class="admin-table" id="productTable"></table></div>
+        </div>
+      </section>
+
+      <section class="admin-section" id="tab-reels" data-owner>
+        <div class="panel-card" id="reelEditor" hidden></div>
+        <div class="panel-card">
+          <div class="panel-head"><h3>Watch &amp; Buy Reels</h3><button type="button" class="btn-saffron" data-act="new-item" data-kind="reel">+ Add Reel</button></div>
+          <div class="table-wrap"><table class="admin-table" id="reelTable"></table></div>
+        </div>
+      </section>
+
+      <section class="admin-section" id="tab-videos" data-owner>
+        <div class="panel-card" id="videoEditor" hidden></div>
+        <div class="panel-card">
+          <div class="panel-head"><h3>Videos</h3><button type="button" class="btn-saffron" data-act="new-item" data-kind="video">+ Add Video</button></div>
+          <div class="table-wrap"><table class="admin-table" id="videoTable"></table></div>
+        </div>
+      </section>
+
+      <section class="admin-section" id="tab-menus" data-owner>
+        <div class="panel-card">
+          <div class="panel-head"><h3>+ Add Menu Link (Top Header or Category Ribbon)</h3></div>
+          <form data-form="menu" autocomplete="off">
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="amTarget">Menu Location</label>
+                <select id="amTarget" name="target">
+                  <option value="topNav">Top Header Navigation</option>
+                  <option value="ribbon">10-Item Quick Category Ribbon</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="amLabel">Menu Label</label>
+                <input type="text" id="amLabel" name="label" required placeholder="e.g. Karungali or Panchang" />
+              </div>
+              <div class="field-group">
+                <label for="amHrefSelect">Target Page / Link</label>
+                <select id="amHrefSelect" name="page">
+                  <option value="rudraksha.html">Rudraksha Page (rudraksha.html)</option>
+                  <option value="category.html?cat=gemstone">Gemstones (category.html?cat=gemstone)</option>
+                  <option value="category.html?cat=bracelet">Bracelets (category.html?cat=bracelet)</option>
+                  <option value="category.html?cat=yantra">Yantras &amp; Vaastu (category.html?cat=yantra)</option>
+                  <option value="category.html?cat=puja">Gift Hampers (category.html?cat=puja)</option>
+                  <option value="finder.html">All-in-One Finder (finder.html)</option>
+                  <option value="numerology.html">Numerology Calculator (numerology.html)</option>
+                  <option value="rashi.html">Rashi Finder (rashi.html)</option>
+                  <option value="about.html">About Us &amp; Support (about.html)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="amCustomHref">Or Custom URL (Optional)</label>
+                <input type="text" id="amCustomHref" name="custom" placeholder="e.g. product.html?id=karungali-malai" />
+              </div>
+            </div>
+            <button class="btn-saffron">+ Add to Menu</button>
+          </form>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="panel-card">
+            <div class="panel-head"><h3>Top Header Menu Items</h3></div>
+            <div class="table-wrap"><table class="admin-table" id="topNavTable"></table></div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-head"><h3>Quick Category Ribbon Items</h3></div>
+            <div class="table-wrap"><table class="admin-table" id="ribbonNavTable"></table></div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head"><h3>Sub-Categories Inside Ribbon Menus (Rudraksha, Gemstones, etc.)</h3></div>
+          <form data-form="subcat" class="form-grid-2" autocomplete="off">
+            <div class="field-group"><label for="scParent">Parent Category</label><select id="scParent" name="parent" data-change="subcat-parent"></select></div>
+            <div class="field-group"><label for="scLabel">Sub-Category Name</label><input type="text" id="scLabel" name="label" required placeholder="e.g. 14 Mukhi Nepal Rudraksha" /></div>
+            <div class="field-group"><label for="scHref">Target Link</label><input type="text" id="scHref" name="href" required placeholder="e.g. product.html?id=ek-mukhi-rudraksha" /></div>
+            <div class="field-group" style="justify-content:flex-end;"><button class="btn-saffron">+ Add Sub-Category</button></div>
+          </form>
+          <div class="table-wrap"><table class="admin-table" id="subCatTable"></table></div>
+        </div>
+      </section>
+
+      <section class="admin-section" id="tab-pdp" data-owner>
+        <div class="panel-card">
+          <div class="panel-head"><h3>📄 A-to-Z Product Page Customizer</h3></div>
+          <form data-form="pdp" id="pdpForm" autocomplete="off">
+            <div class="field-group"><label for="pdpSelectProd">Select Product to Customize</label><select id="pdpSelectProd" data-change="pdp-product"></select></div>
+            <div class="form-grid-2">
+              <div class="field-group"><label for="pdpCertImage">ISO Lab Certificate Image (Optional)</label><input type="text" id="pdpCertImage" name="certImage" placeholder="Upload below, or paste an image address" /></div>
+              <div class="field-group"><label for="pdpCertFile">Upload Certificate Image</label><input type="file" id="pdpCertFile" accept="image/*" data-change="upload" data-target="pdpCertImage" /></div>
+              <div class="field-group"><label for="pdpCertNo">Certificate Number / Lab Name</label><input type="text" id="pdpCertNo" name="certNo" placeholder="e.g. IGL-KASHI-2026-9941" /></div>
+            </div>
+            <div class="field-group"><label for="pdpCustomDesc">Detailed Product Description</label><textarea id="pdpCustomDesc" name="desc" rows="3" placeholder="Write rich description, origin story &amp; spiritual significance..."></textarea></div>
+            <div class="form-grid-2">
+              <div class="field-group"><label for="pdpWhoWear">Who Should Wear This?</label><input type="text" id="pdpWhoWear" name="whoWear" placeholder="e.g. Students, Leaders, Spiritual Seekers..." /></div>
+              <div class="field-group"><label for="pdpCareRules">Care &amp; Do's/Don'ts</label><input type="text" id="pdpCareRules" name="careRules" placeholder="e.g. Remove before swimming; apply sandalwood oil monthly." /></div>
+            </div>
+            <hr style="margin:18px 0; border:none; border-top:1px solid rgba(244, 219, 24,0.3);" />
+            <h4 style="color:var(--maroon); margin-bottom:10px;">🖼️ Banner Inside Description / Bottom Banner</h4>
+            <div class="form-grid-2">
+              <div class="field-group"><label for="pdpDescBannerTitle">Description Banner Heading</label><input type="text" id="pdpDescBannerTitle" name="descBannerTitle" placeholder="e.g. Free Kashi Rudrabhishekam Included" /></div>
+              <div class="field-group"><label for="pdpDescBannerImg">Description Banner Image/Video URL (or Upload Below)</label><input type="text" id="pdpDescBannerImg" name="descBannerImg" placeholder="assets/temple-havan.jpg" /></div>
+            </div>
+            <div class="field-group"><label for="pdpDescBannerFile">Or Upload Description Banner Image</label><input type="file" id="pdpDescBannerFile" accept="image/*" data-change="upload" data-target="pdpDescBannerImg" /></div>
+            <button class="btn-saffron">Save Product Page Customization</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="admin-section" id="tab-banners" data-owner>
+        <div class="panel-card">
+          <div class="panel-head"><h3>Homepage &amp; Product Page Banners / Offers</h3></div>
+          <form data-form="banners" id="bannersForm" autocomplete="off">
+            <div class="field-group"><label for="setAnnouncement">Top Announcement Bar Text</label><input type="text" id="setAnnouncement" name="announcement" placeholder="100% Lab-Certified Nepal Rudraksha &amp; Vedic Gemstones..." /></div>
+            <div class="form-grid-2">
+              <div class="field-group"><label for="setHeroTitle">Hero Headline (HTML allowed)</label><input type="text" id="setHeroTitle" name="heroTitle" placeholder="Sacred Treasures, &lt;span class='text-gold-gradient'&gt;Energized for Destiny.&lt;/span&gt;" /></div>
+              <div class="field-group"><label for="setHeroSubtitle">Hero Subtitle</label><input type="text" id="setHeroSubtitle" name="heroSubtitle" placeholder="Discover India's finest lab-certified Nepal Rudraksha..." /></div>
+            </div>
+            <div class="field-group"><label for="setUrgency">Urgency Stock Strip Text (Product Page)</label><input type="text" id="setUrgency" name="urgencyText" placeholder="⏰ Last 63 Units Left • Dispatching Today from Kashi ⏰" /></div>
+
+            <hr style="margin:20px 0; border:none; border-top:1px solid rgba(244, 219, 24,0.3);" />
+            <h4 style="color:var(--maroon); margin-bottom:12px;">✨ Kashi Sanctum Signature Picks (Spotlight Section)</h4>
+            <div class="form-grid-2">
+              <div class="field-group"><label for="setSpotHeading">Spotlight Section Heading</label><input type="text" id="setSpotHeading" name="spotHeading" /></div>
+              <div class="field-group"><label for="setSpotBadge">Main Spotlight Badge</label><input type="text" id="setSpotBadge" name="spotBadge" /></div>
+              <div class="field-group"><label for="setSpotTitle">Main Spotlight Title</label><input type="text" id="setSpotTitle" name="spotTitle" /></div>
+              <div class="field-group"><label for="setSpotMainProd">Main Spotlight Product Link</label><select id="setSpotMainProd" name="spotMainProd"></select></div>
+              <div class="field-group"><label for="setSpotSide1">Side Pick #1</label><select id="setSpotSide1" name="spotSide1"></select></div>
+              <div class="field-group"><label for="setSpotSide2">Side Pick #2</label><select id="setSpotSide2" name="spotSide2"></select></div>
+              <div class="field-group"><label for="setSpotSide3">Side Pick #3</label><select id="setSpotSide3" name="spotSide3"></select></div>
+              <div class="field-group"><label for="setSpotDesc">Main Spotlight Subtitle</label><input type="text" id="setSpotDesc" name="spotDesc" /></div>
+            </div>
+
+            <hr style="margin:20px 0; border:none; border-top:1px solid rgba(244, 219, 24,0.3);" />
+            <h4 style="color:var(--maroon); margin-bottom:12px;">🎥 Banner Image / Video URLs (All Banners)</h4>
+            <div class="form-grid-2">
+              <div class="field-group"><label for="setHeroMedia">Hero Banner Media (Image or .mp4 Video URL)</label><input type="text" id="setHeroMedia" name="heroMedia" placeholder="assets/hero-rudraksha.jpg or video.mp4" /></div>
+              <div class="field-group"><label for="setConsultMedia">Kundli Consultation Banner ("Unsure Which Rudraksha...") Media</label><input type="text" id="setConsultMedia" name="consultMedia" placeholder="assets/yantra-gems.jpg or video.mp4" /></div>
+              <div class="field-group"><label for="setSpotMedia">Spotlight Main Banner Media (Image or .mp4 Video URL)</label><input type="text" id="setSpotMedia" name="spotMedia" placeholder="assets/yantra-gems.jpg or video.mp4" /></div>
+              <div class="field-group"><label for="setPdpBannerMedia">Product Page Bottom Banner Image</label><input type="text" id="setPdpBannerMedia" name="pdpBannerMedia" placeholder="assets/temple-havan.jpg" /></div>
+            </div>
+            <button class="btn-saffron">Save Banners, Spotlight &amp; Offers</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="admin-section" id="tab-siteedit" data-owner>
+        <p class="ed-help">Page chunein, phir website par jis cheez ko badalna hai us par click karein. Menu ya tab kholne ke liye upar-baayein wala hara button dabakar ghoomne ka mode lein. Badlav draft mein save hote hain; sabko dikhane ke liye "Sabko dikhayein" tab se publish karein.</p>
+        <div class="row" style="margin-bottom:12px;">
+          <label for="editPage" class="muted">Page</label>
+          <select id="editPage" class="inline-input" data-change="edit-page"></select>
+          <button type="button" class="btn-sm-outline" data-act="frame-width" data-frame="editFrame" data-width="100%">🖥 Computer</button>
+          <button type="button" class="btn-sm-outline" data-act="frame-width" data-frame="editFrame" data-width="390px">📱 Phone</button>
+          <button type="button" class="btn-sm-outline" data-act="edit-reload">↻ Dobara load</button>
+          <button type="button" class="btn-sm-danger" data-act="clear-edits">Sab text/photo badlav hatao</button>
+        </div>
+        <iframe id="editFrame" name="kxedit" class="ed-frame" title="Website editor"></iframe>
+      </section>
+
+      <section class="admin-section" id="tab-preview" data-owner>
+        <div class="panel-card">
+          <div class="panel-head">
+            <h3>👁️ Draft Preview</h3>
+            <div class="row">
+              <button type="button" class="btn-sm-outline" data-act="preview" data-url="index.html" data-width="100%">Home (Desktop)</button>
+              <button type="button" class="btn-sm-outline" data-act="preview" data-url="index.html" data-width="390px">Home (Mobile)</button>
+              <button type="button" class="btn-sm-outline" data-act="preview" data-url="product.html?id=ek-mukhi-rudraksha" data-width="100%">Product Page</button>
+              <button type="button" class="btn-saffron" data-act="preview-refresh">↻ Refresh Preview</button>
+            </div>
+          </div>
+          <iframe id="previewFrame" name="kxpreview" class="ed-frame" title="Draft preview"></iframe>
+        </div>
+      </section>
+
+      <section class="admin-section" id="tab-publish" data-owner>
+        <div class="panel-card">
+          <p class="ed-help">Menus, banners, product page aur website edit ke badlav pehle draft mein rehte hain. Sabko dikhane ke liye publish karein. (Products, reels aur videos save hote hi live ho jaate hain.)</p>
+          <p id="publishState" style="margin-bottom:12px; font-weight:700;"></p>
+          <button type="button" class="btn-saffron" data-act="publish">🚀 Publish</button>
+        </div>
+        <div class="panel-card">
+          <div class="panel-head"><h3>Published versions</h3></div>
+          <div class="table-wrap"><table class="admin-table" id="versionTable"></table></div>
+        </div>
+      </section>
+
+      <section class="admin-section" id="tab-users" data-owner>
+        <div class="panel-card">
+          <div class="panel-head"><h3>Add user</h3></div>
+          <form data-form="user-add" class="form-grid-2" autocomplete="off">
+            <div class="field-group"><label for="nuName">Name</label><input type="text" id="nuName" name="name" maxlength="80" required /></div>
+            <div class="field-group"><label for="nuEmail">Email</label><input type="email" id="nuEmail" name="email" maxlength="100" required /></div>
+            <div class="field-group"><label for="nuRole">Role</label><select id="nuRole" name="role"><option value="staff">Staff (orders and leads)</option><option value="owner">Owner (everything)</option></select></div>
+            <div class="field-group" style="justify-content:flex-end;"><button class="btn-saffron">+ Add user</button></div>
+          </form>
+          <div id="tempPassword" class="lead" hidden></div>
+        </div>
+        <div class="panel-card">
+          <div class="panel-head"><h3>Users</h3></div>
+          <div class="table-wrap"><table class="admin-table" id="userTable"></table></div>
+        </div>
+      </section>
+
+      <section class="admin-section" id="tab-account">
+        <div class="panel-card" style="max-width:420px;">
+          <div class="panel-head"><h3>Change password</h3></div>
+          <form data-form="password">
+            <input type="email" name="username" autocomplete="username" readonly hidden />
+            <div class="field-group"><label for="acCurrent">Current password</label><input type="password" id="acCurrent" name="current" autocomplete="current-password" required /></div>
+            <div class="field-group"><label for="acNext">New password (at least 12 characters)</label><input type="password" id="acNext" name="next" autocomplete="new-password" minlength="12" maxlength="200" required /></div>
+            <div class="field-group"><label for="acRepeat">Repeat new password</label><input type="password" id="acRepeat" name="repeat" autocomplete="new-password" minlength="12" maxlength="200" required /></div>
+            <button class="btn-saffron">Change password</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="adminToast" role="status" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+  <script src="admin-catalog.js"></script>
+  <script src="admin-editor.js"></script>
+</body>
+</html>

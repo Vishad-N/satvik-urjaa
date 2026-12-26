@@ -7,12 +7,12 @@
   let data = blank();
   try {
     // a newly published file replaces what this browser had
-    if (pub && read('satvikurja_published') !== String(pub.version)) {
+    if (!window.CATALOG && pub && read('satvikurja_published') !== String(pub.version)) {
       Object.entries(pub.store || {}).forEach(([k, v]) => localStorage.setItem(k, v));
       localStorage.setItem('satvikurja_published', String(pub.version));
     }
-    Object.assign(data, JSON.parse(read(KEY) || (pub && pub.store && pub.store[KEY]) || '{}'));
-  } catch (e) { if (pub && pub.store && pub.store[KEY]) Object.assign(data, JSON.parse(pub.store[KEY])); }
+    Object.assign(data, JSON.parse(window.siteStore(KEY) || (!window.CATALOG && pub && pub.store && pub.store[KEY]) || '{}'));
+  } catch (e) { if (!window.CATALOG && pub && pub.store && pub.store[KEY]) Object.assign(data, JSON.parse(pub.store[KEY])); }
 
   const page = location.pathname.split('/').pop() || 'index.html';
   if (page === 'admin.html') return;
@@ -65,15 +65,17 @@
       else if (m.type === 'characterData') text(m.target);
       else walk(m.target);
     })).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['src', 'href', 'placeholder'] });
-    if (window.name === 'kxedit') editor();
+    if (window.name === 'kxedit' && adminPage()) editor();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
   /* ---- click-to-edit, only inside the admin panel frame ---- */
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(data)); return true; }
-    catch (e) { alert('Jagah bhar gayi hai. Chhoti photo lagayein, ya photo assets folder mein rakh kar uska naam likhein.'); return false; }
+  // The admin page around this frame, if there is one. It keeps the draft.
+  function adminPage() {
+    try { return window.parent !== window && window.parent.adminDraft ? window.parent : null; } catch (e) { return null; }
   }
+  // The admin page reports a failed save itself.
+  function save() { adminPage()?.adminSaveDraft(KEY, JSON.stringify(data)); return true; }
   function selector(el) {
     const parts = [];
     while (el && el !== document.body) {
@@ -84,19 +86,6 @@
     return 'body>' + parts.join('>');
   }
   const mk = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-  function shrink(file) {
-    return new Promise((ok, no) => {
-      const img = new Image();
-      img.onload = () => {
-        const k = Math.min(1, 1100 / Math.max(img.width, img.height));
-        const c = mk('canvas', { width: img.width * k, height: img.height * k });
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        ok(c.toDataURL(file.type === 'image/png' ? 'image/png' : 'image/jpeg', 0.8));
-        URL.revokeObjectURL(img.src);
-      };
-      img.onerror = no; img.src = URL.createObjectURL(file);
-    });
-  }
   function editor() {
     let on = true, panel = null, marked = null;
     const css = mk('style', { textContent: `.kxe-ui,.kxe-ui *{box-sizing:border-box;font:400 13px/1.4 Roboto,sans-serif;color:#181818;-webkit-text-fill-color:currentColor;text-align:left;letter-spacing:0;text-transform:none}
@@ -149,7 +138,16 @@
         const input = mk('input', { value: now.startsWith('data:') ? '' : now, placeholder: 'assets/photo.jpg ya link' });
         const file = mk('input', { type: 'file', accept: 'image/*' });
         let picked = null;
-        file.onchange = async () => { picked = await shrink(file.files[0]); };
+        file.onchange = async () => {
+          const host = adminPage();
+          if (!file.files[0] || !host) return;
+          // Save waits until the photo is on the server.
+          const saveButton = panel.querySelector('.kxe-save');
+          picked = null; saveButton.disabled = true; saveButton.textContent = 'Photo upload ho rahi hai…';
+          try { picked = await host.adminUpload(await host.adminShrink(file.files[0])); }
+          catch (e) { alert(`Photo upload nahi hui: ${e.message}`); file.value = ''; }
+          finally { saveButton.disabled = false; saveButton.textContent = 'Save'; }
+        };
         panel.append(input); if (isImg) panel.append(file);
         jobs.push(() => { const v = picked || input.value.trim(); if (v && v !== now) set('src', original, v); });
       });

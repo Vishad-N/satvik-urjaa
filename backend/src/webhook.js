@@ -15,10 +15,14 @@ function parseEvent(raw) {
 
 const isPayment = (p) => Boolean(p?.id && p.order_id && Number.isInteger(p.amount) && p.status);
 
+const clearRefundRequest = (client, paymentId) =>
+  client.query('UPDATE payments SET refund_requested_at = NULL WHERE razorpay_payment_id = $1', [paymentId]);
+
 async function refund(client, payment, log) {
   const order = await lockOrder(client, payment.order_id);
   if (!order) return log.warn({ payment: payment.id }, 'refund for an order that is not in the database');
   await upsertPayment(client, order.id, payment);
+  await clearRefundRequest(client, payment.id);
   // Fully refunded only when no money taken for this order is still held.
   const { rows: [{ full }] } = await client.query(
     `SELECT coalesce(bool_and(refunded_paise >= amount_paise), false) AS full
@@ -38,6 +42,11 @@ async function handle(client, event, log) {
   } else if (event.event === 'refund.processed') {
     if (!isPayment(payment)) return log.warn('refund.processed without the expected fields');
     await refund(client, payment, log);
+  } else if (event.event === 'refund.failed') {
+    const paymentId = event.payload?.refund?.entity?.payment_id;
+    if (!paymentId) return log.warn('refund.failed without the expected fields');
+    await clearRefundRequest(client, String(paymentId));
+    log.warn({ payment: paymentId }, 'refund failed at Razorpay');
   } else {
     log.info({ event: event.event }, 'webhook event ignored');
   }

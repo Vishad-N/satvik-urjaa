@@ -236,7 +236,7 @@
               <div class="finder-rec-mini">
                 <img src="${p.image}" alt="${p.name}" />
                 <div class="finder-rec-mini-info">
-                  <small>${p.category.toUpperCase()} &bull; ${p.planet}</small>
+                  <small>${[p.category.toUpperCase(), p.planet].filter(Boolean).join(' &bull; ')}</small>
                   <strong>${p.name}</strong>
                   <span style="font-size:0.82rem; font-weight:700; color:#222222;">${formatINR(p.price)}</span>
                 </div>

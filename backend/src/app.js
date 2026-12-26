@@ -1,9 +1,11 @@
 import etag from '@fastify/etag';
 import rateLimit from '@fastify/rate-limit';
 import Fastify from 'fastify';
+import { adminRoutes } from './admin/index.js';
 import { catalogScript } from './catalog.js';
 import { errorHandler } from './errors.js';
 import { leadRoutes } from './leads.js';
+import { createDiskStore, publicMediaRoute } from './media-store.js';
 import { orderRoutes } from './orders.js';
 import { createRazorpay } from './razorpay.js';
 import { webhookRoutes } from './webhook.js';
@@ -12,9 +14,30 @@ import { webhookRoutes } from './webhook.js';
 // same for every buyer. The header can be faked; that is accepted.
 const clientKey = (request) => String(request.headers['x-vercel-forwarded-for'] || request.ip).slice(0, 100);
 
-export async function buildApp({ pool, staticDir, logger = true, config = {}, razorpay = createRazorpay(config) }) {
-  const app = Fastify({ logger, bodyLimit: 64 * 1024, trustProxy: 'loopback' });
+// A query string can hold a search for a name or phone number, so it is not logged.
+const logRequest = (request) => ({
+  method: request.method,
+  url: request.url.split('?')[0],
+  host: request.host,
+  remoteAddress: request.ip,
+});
+
+export async function buildApp({
+  pool, staticDir, logger = true, config = {}, razorpay = createRazorpay(config),
+  mediaStore = createDiskStore(config.mediaDir), scryptCost,
+}) {
+  const app = Fastify({
+    logger: logger && { ...(logger === true ? {} : logger), serializers: { req: logRequest } },
+    bodyLimit: 64 * 1024,
+    trustProxy: 'loopback',
+  });
   app.setErrorHandler(errorHandler);
+  // Fastify's own "not found" handler logs the whole URL.
+  app.setNotFoundHandler((request, reply) => reply.code(404).header('cache-control', 'no-store').send({ error: 'Not found.' }));
+  // Lets the tests check that every admin route is guarded.
+  const routes = [];
+  app.decorate('routeList', routes);
+  app.addHook('onRoute', ({ method, url }) => routes.push({ method, url }));
   // Applies only to the routes that ask for a limit.
   await app.register(rateLimit, { global: false, keyGenerator: clientKey });
 
@@ -50,6 +73,8 @@ export async function buildApp({ pool, staticDir, logger = true, config = {}, ra
   orderRoutes(app, { pool, config, razorpay });
   webhookRoutes(app, { pool, config });
   leadRoutes(app, { pool });
+  publicMediaRoute(app, { mediaStore });
+  await app.register(adminRoutes, { prefix: '/api/v1/admin', pool, config, razorpay, mediaStore, scryptCost });
 
   if (staticDir) {
     // Imported here because it is only a development dependency.

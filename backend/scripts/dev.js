@@ -8,12 +8,12 @@ import { createPool } from '../src/db.js';
 import { createEmailWorker } from '../src/email-worker.js';
 import { importCatalog } from '../src/import-catalog.js';
 import { migrate } from '../src/migrate.js';
-import { createCluster } from './embedded-pg.js';
+import { createCluster, DEV } from './embedded-pg.js';
 
 const root = path.join(import.meta.dirname, '..');
 const port = Number(process.env.PORT || 4000);
 const host = process.env.HOST || '127.0.0.1';
-const cluster = createCluster({ dir: path.join(root, '.pgdata'), port: 5544 });
+const cluster = createCluster(DEV);
 let startedPostgres = false;
 let pool;
 let app;
@@ -30,8 +30,9 @@ function serviceEnv() {
 async function start() {
   startedPostgres = await cluster.start();
   if (!startedPostgres) console.log('PostgreSQL was already running; it will be left running on exit.');
-  const databaseUrl = await cluster.ensureDatabase('satvik_urja');
-  const config = loadConfig({ ...serviceEnv(), DATABASE_URL: databaseUrl });
+  const databaseUrl = await cluster.ensureDatabase(DEV.database);
+  // The dev server is plain HTTP, where a Secure cookie would not be sent back.
+  const config = loadConfig({ ...serviceEnv(), DATABASE_URL: databaseUrl, COOKIE_SECURE: 'false' });
   pool = createPool(databaseUrl);
   await migrate(pool);
   const { rows } = await pool.query('SELECT count(*)::int AS n FROM products');

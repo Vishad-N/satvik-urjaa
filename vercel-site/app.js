@@ -239,7 +239,7 @@ function renderReels() {
             <div class="reel-play-btn" aria-label="Play Reel">&#9654;</div>
             <div class="reel-meta">
               <h4>${r.title}</h4>
-              <span>${r.views} views &bull; ${r.duration}</span>
+              <span>${[r.views && `${r.views} views`, r.duration].filter(Boolean).join(' &bull; ')}</span>
             </div>
           </div>
         </article>
@@ -293,10 +293,10 @@ window.openReelModal = function (reelId) {
     <div class="reel-player-modal">
       <div class="reel-stage">
         <img src="${reel.thumb}" alt="${reel.title}" class="reel-stage-img" />
-        <div class="reel-stage-badge">&#9654; PLAYING REEL &bull; ${reel.duration}</div>
+        <div class="reel-stage-badge">&#9654; PLAYING REEL${reel.duration ? ` &bull; ${reel.duration}` : ''}</div>
       </div>
       <div>
-        <span class="section-kicker">${reel.tag} &bull; ${reel.views} Views</span>
+        <span class="section-kicker">${[reel.tag, reel.views && `${reel.views} Views`].filter(Boolean).join(' &bull; ')}</span>
         <h2 style="margin-bottom:10px;">${reel.title}</h2>
         <p style="color:#5A5A5A; margin-bottom:18px;">${reel.summary}</p>
         ${
@@ -325,9 +325,9 @@ window.openVideoModal = function (videoId) {
     <div>
       <div class="video-stage">
         <img src="${vid.thumb}" alt="${vid.title}" />
-        <div class="reel-stage-badge">&#9654; PLAYING MASTERCLASS &bull; ${vid.duration}</div>
+        <div class="reel-stage-badge">&#9654; PLAYING MASTERCLASS${vid.duration ? ` &bull; ${vid.duration}` : ''}</div>
       </div>
-      <span class="section-kicker" style="margin-top:16px;">${vid.category} &bull; ${vid.speaker}</span>
+      <span class="section-kicker" style="margin-top:16px;">${[vid.category, vid.speaker].filter(Boolean).join(' &bull; ')}</span>
       <h2 style="margin-bottom:8px;">${vid.title}</h2>
       <p style="color:#5A5A5A; margin-bottom:14px;">${vid.summary}</p>
       <div class="video-chapters">

@@ -50,3 +50,6 @@ body{background:#FFFFFF;color:var(--pal-text)}
 .site-header .nav-link,.site-header .nav-link *{color:#1C1C1C !important}
 .site-header .nav-link:hover,.site-header .nav-link.active{box-shadow:inset 0 -3px 0 var(--pal-yellow)}
 .pdp-mini-banner.maroon-b .banner-go{color:var(--pal-yellow) !important;text-decoration-color:transparent}
+
+/* Items added in the admin may have no badge, planet, origin and so on: show nothing, not an empty pill */
+.product-badge:empty,.product-planet:empty,.product-origin:empty,.video-cat-badge:empty,.video-duration:empty,.video-speaker:empty,.reel-tag:empty,.kxs-tag:empty,.section-kicker:empty{display:none!important}

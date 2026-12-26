@@ -7,6 +7,9 @@ import os from 'node:os';
 import path from 'node:path';
 import pg from 'pg';
 
+// The database `npm run dev` uses.
+export const DEV = { dir: path.join(import.meta.dirname, '..', '.pgdata'), port: 5544, database: 'satvik_urja' };
+
 const PASSWORD = 'local-dev-only';
 const platform = { win32: 'windows', darwin: 'darwin', linux: 'linux' }[os.platform()];
 const { initdb, pg_ctl: pgCtl } = await import(`@embedded-postgres/${platform}-${os.arch()}`);

@@ -170,7 +170,7 @@ function renderPdpHero() {
       </div>
       ${siblingsHtml}
 
-      <div class="pdp-mantra-strip">
+      <div class="pdp-mantra-strip" ${product.mantra ? '' : 'style="display:none"'}>
         <div>
           <span class="mantra-label">Siddha Beej Mantra:</span>
           <strong class="mantra-text">${product.mantra}</strong>
@@ -178,7 +178,7 @@ function renderPdpHero() {
         <span class="siddha-tag">✓ Kashi Energized</span>
       </div>
 
-      <div class="pdp-option-block">
+      <div class="pdp-option-block" ${variants.length ? '' : 'style="display:none"'}>
         <label class="option-label">Select Variant / Setting:</label>
         <div class="variant-pills" id="variantPills">
           ${variants
@@ -224,23 +224,23 @@ function renderPdpHero() {
 
       <!-- Original 8-Item Interactive Product Accordion (Scrolls beside Sticky Image) -->
       <div class="pdp-accordion" id="pdpAccordion">
-        <div class="pdp-acc-item open">
+        <div class="pdp-acc-item open" ${(product.benefits || []).length ? '' : 'style="display:none"'}>
           <button type="button" class="pdp-acc-btn">Spiritual Benefits (वैदिक लाभ) <span>+</span></button>
           <div class="pdp-acc-body">
             <ul>${(product.benefits || []).map(b => `<li>• ${b}</li>`).join('')}</ul>
           </div>
         </div>
-        <div class="pdp-acc-item">
+        <div class="pdp-acc-item" ${product.vidhi ? '' : 'style="display:none"'}>
           <button type="button" class="pdp-acc-btn">How to Wear &amp; Energize? (धारण विधि) <span>+</span></button>
           <div class="pdp-acc-body"><p>${product.vidhi}</p></div>
         </div>
         <div class="pdp-acc-item">
           <button type="button" class="pdp-acc-btn">Best Day &amp; Mantra to Wear <span>+</span></button>
-          <div class="pdp-acc-body"><p>Best worn during Shukla Paksha morning after bathing. Chant <strong>${product.mantra}</strong> 108 times facing East/North-East.</p></div>
+          <div class="pdp-acc-body"><p>Best worn during Shukla Paksha morning after bathing.${product.mantra ? ` Chant <strong>${product.mantra}</strong> 108 times facing East/North-East.` : ''}</p></div>
         </div>
         <div class="pdp-acc-item">
           <button type="button" class="pdp-acc-btn">Product Specification &amp; Origin <span>+</span></button>
-          <div class="pdp-acc-body"><p><strong>Origin:</strong> ${product.origin} &bull; <strong>Ruling Graha:</strong> ${product.planet} &bull; <strong>Testing:</strong> 100% Natural, ISO/IGL Lab Verified.</p></div>
+          <div class="pdp-acc-body"><p>${product.origin ? `<strong>Origin:</strong> ${product.origin} &bull; ` : ''}${product.planet ? `<strong>Ruling Graha:</strong> ${product.planet} &bull; ` : ''}<strong>Testing:</strong> 100% Natural, ISO/IGL Lab Verified.</p></div>
         </div>
         <div class="pdp-acc-item">
           <button type="button" class="pdp-acc-btn">Royal Kashi Packaging <span>+</span></button>
@@ -353,8 +353,8 @@ function renderPdpDiscussion() {
     <div class="discussion-grid">
       <div class="discussion-card">
         <h3>1. कहाँ से आता है और प्रमाणिकता (Origin &amp; Sourcing)</h3>
-        <p><strong>Source:</strong> ${product.origin}</p>
-        <p><strong>Ruling Graha / Deity:</strong> ${product.planet}</p>
+        ${product.origin ? `<p><strong>Source:</strong> ${product.origin}</p>` : ''}
+        ${product.planet ? `<p><strong>Ruling Graha / Deity:</strong> ${product.planet}</p>` : ''}
         <p>Every piece is ethically sourced directly from verified Himalayan, Sri Lankan, or South Indian artisan Guilds—never synthetic, never dyed, and X-ray/gemology tested for 100% natural internal structure.</p>
       </div>
 
@@ -366,7 +366,7 @@ function renderPdpDiscussion() {
       <div class="discussion-card">
         <h3>3. धारण विधि एवं मंत्र (How to Wear &amp; Energize)</h3>
         <p>${product.vidhi}</p>
-        <div class="vidhi-mantra-box">
+        <div class="vidhi-mantra-box" ${product.mantra ? '' : 'style="display:none"'}>
           <span>Chant 108x:</span>
           <strong>${product.mantra}</strong>
         </div>
@@ -375,9 +375,9 @@ function renderPdpDiscussion() {
 
     <table class="pdp-specs-table">
       <tr><th>Product Name</th><td>${product.name}</td></tr>
-      <tr><th>Origin &amp; Authenticity</th><td>${product.origin} (100% Natural, ISO Lab Certified)</td></tr>
-      <tr><th>Ruling Planet / Deity</th><td>${product.planet}</td></tr>
-      <tr><th>Siddha Beej Mantra</th><td>${product.mantra}</td></tr>
+      ${product.origin ? `<tr><th>Origin &amp; Authenticity</th><td>${product.origin} (100% Natural, ISO Lab Certified)</td></tr>` : ''}
+      ${product.planet ? `<tr><th>Ruling Planet / Deity</th><td>${product.planet}</td></tr>` : ''}
+      ${product.mantra ? `<tr><th>Siddha Beej Mantra</th><td>${product.mantra}</td></tr>` : ''}
       <tr><th>Energization</th><td>Complimentary Kashi Rudrabhishekam &amp; Prana Pratishtha</td></tr>
     </table>
 
@@ -393,11 +393,11 @@ function renderPdpDiscussion() {
       <div class="pdp-original-blocks">
         <div class="pdp-orig-card">
           <h4>✨ Who Should Wear This? (कौन धारण करे)</h4>
-          <p>Specially recommended for devotees seeking ${product.planet} balance, mental clarity, career stability, and daily spiritual protection.</p>
+          <p>Specially recommended for devotees seeking ${product.planet ? `${product.planet} ` : ''}balance, mental clarity, career stability, and daily spiritual protection.</p>
         </div>
         <div class="pdp-orig-card">
           <h4>🕉️ Kashi 3-Step Siddhi Ritual</h4>
-          <p>1. X-Ray &amp; Lab Verification &rarr; 2. Panchamrit &amp; Gangajal Snan &rarr; 3. 108x <strong>${product.mantra}</strong> Sankalp before dispatch.</p>
+          <p>1. X-Ray &amp; Lab Verification &rarr; 2. Panchamrit &amp; Gangajal Snan &rarr; 3. ${product.mantra ? `108x <strong>${product.mantra}</strong> ` : ''}Sankalp before dispatch.</p>
         </div>
         <div class="pdp-orig-card">
           <h4>🌿 Do's &amp; Don'ts (धारण नियम)</h4>
@@ -420,10 +420,10 @@ function renderCustomDescContent() {
   const box = document.getElementById('pdpFullDescContent');
   if (!box) return;
   const savedKey = `satvikurja_desc_${product.id}`;
-  const customText = localStorage.getItem(savedKey);
-  const adminMap = JSON.parse(localStorage.getItem('satvikurja_admin_pdp_custom') || '{}');
+  const customText = window.CATALOG ? null : localStorage.getItem(savedKey);
+  const adminMap = JSON.parse(window.siteStore('satvikurja_admin_pdp_custom') || '{}');
   const ac = adminMap[product.id] || {};
-  const finalDesc = customText || ac.desc || `${product.desc} Sourced directly from ${product.origin}, this sacred treasure resonates with ${product.planet} energy. Ideal for daily spiritual practice, meditation, and removing planetary obstacles.`;
+  const finalDesc = customText || ac.desc || `${product.desc}${product.origin && product.planet ? ` Sourced directly from ${product.origin}, this sacred treasure resonates with ${product.planet} energy.` : product.origin ? ` Sourced directly from ${product.origin}.` : product.planet ? ` This sacred treasure resonates with ${product.planet} energy.` : ''} Ideal for daily spiritual practice, meditation, and removing planetary obstacles.`;
   const careText = ac.careRules || 'Remove before bathing with chemical soaps or swimming. Wipe gently with a clean soft cloth and apply a drop of pure sandalwood/sesame oil once a month to keep natural beads nourished.';
   const bannerHtml = (ac.descBannerTitle || ac.descBannerImg) ? `
     <div style="margin-top:16px; border-radius:12px; overflow:hidden; border:1px solid #F4DB18; background:#181818; color:#FFFFFF; display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:14px 18px;">
@@ -505,7 +505,7 @@ function renderPdpReels() {
             <div class="reel-play-btn">&#9654;</div>
             <div class="reel-meta">
               <h4>${r.title}</h4>
-              <span>${r.views} views &bull; ${r.duration}</span>
+              <span>${[r.views && `${r.views} views`, r.duration].filter(Boolean).join(' &bull; ')}</span>
             </div>
           </div>
         </article>
@@ -529,8 +529,8 @@ function renderPdpReviews() {
 
     <div class="reviews-layout">
       <div class="reviews-summary-card">
-        <div class="big-rating">${product.rating}<span>/5</span></div>
-        <div class="stars-row">★★★★★</div>
+        ${product.rating ? `<div class="big-rating">${product.rating}<span>/5</span></div>
+        <div class="stars-row">★★★★★</div>` : ''}
         <p>These are sample reviews for this preview. Real customer reviews will appear here after launch.</p>
 
         <hr class="divider-gold" />
@@ -729,7 +729,7 @@ function closeCart() {
 
 window.openLabCertModal = function () {
   const modalBody = document.getElementById('modalBody');
-  const adminMap = JSON.parse(localStorage.getItem('satvikurja_admin_pdp_custom') || '{}');
+  const adminMap = JSON.parse(window.siteStore('satvikurja_admin_pdp_custom') || '{}');
   const ac = adminMap[product.id] || {};
   const certNo = ac.certNo || `IGL-KASHI-2026-${product.id.slice(0, 4).toUpperCase()}89`;
   modalBody.innerHTML = `
@@ -742,10 +742,10 @@ window.openLabCertModal = function () {
       <table class="cert-table">
         <tr><td><strong>Certificate No.</strong></td><td>${certNo}</td></tr>
         <tr><td><strong>Sacred Item</strong></td><td>${product.name}</td></tr>
-        <tr><td><strong>Origin &amp; Grade</strong></td><td>${product.origin}</td></tr>
-        <tr><td><strong>Ruling Planet</strong></td><td>${product.planet}</td></tr>
+        ${product.origin ? `<tr><td><strong>Origin &amp; Grade</strong></td><td>${product.origin}</td></tr>` : ''}
+        ${product.planet ? `<tr><td><strong>Ruling Planet</strong></td><td>${product.planet}</td></tr>` : ''}
         <tr><td><strong>Testing Method</strong></td><td>X-Ray Compartment &amp; Refractive Index Verified (100% Natural)</td></tr>
-        <tr><td><strong>Vedic Energization</strong></td><td>Kashi Rudrabhishekam &amp; 108x ${product.mantra}</td></tr>
+        <tr><td><strong>Vedic Energization</strong></td><td>Kashi Rudrabhishekam${product.mantra ? ` &amp; 108x ${product.mantra}` : ''}</td></tr>
       </table>
       <span class="cert-seal">✓ ISO 9001:2015 VERIFIED &amp; KASHI SIDDHA</span>
     </div>
@@ -762,10 +762,10 @@ window.openReelModal = function (reelId) {
     <div class="reel-player-modal">
       <div class="reel-stage">
         <img src="${reel.thumb}" alt="${reel.title}" class="reel-stage-img" />
-        <div class="reel-stage-badge">▶ PLAYING REEL &bull; ${reel.duration}</div>
+        <div class="reel-stage-badge">▶ PLAYING REEL${reel.duration ? ` &bull; ${reel.duration}` : ''}</div>
       </div>
       <div>
-        <span class="section-kicker">${reel.tag} &bull; ${reel.views} Views</span>
+        <span class="section-kicker">${[reel.tag, reel.views && `${reel.views} Views`].filter(Boolean).join(' &bull; ')}</span>
         <h2 style="margin-bottom:10px;">${reel.title}</h2>
         <p style="color:#5A5A5A; margin-bottom:18px;">${reel.summary}</p>
         ${

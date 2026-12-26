@@ -11,13 +11,18 @@ export function createRazorpay({ razorpayKeyId, razorpayKeySecret }) {
       signal: AbortSignal.timeout(10_000),
     });
     const data = await res.json().catch(() => null);
-    if (!res.ok || !data) throw new Error(data?.error?.description || `Razorpay replied ${res.status}`);
+    if (!res.ok || !data) {
+      const err = new Error(data?.error?.description || `Razorpay replied ${res.status}`);
+      err.status = res.status;
+      throw err;
+    }
     return data;
   }
 
   return {
     createOrder: (order) => call('/orders', order),
     fetchPayment: (id) => call(`/payments/${encodeURIComponent(id)}`),
+    refundPayment: (id, amount) => call(`/payments/${encodeURIComponent(id)}/refund`, { amount }),
   };
 }
 

@@ -1,7 +1,7 @@
 import { createResendSender } from './email.js';
 import { safeError } from './errors.js';
 
-const MAX_ATTEMPTS = 20;
+export const MAX_ATTEMPTS = 20;
 const PER_RUN = 50;
 
 // The claim is committed before sending, so no lock is held during HTTP and a

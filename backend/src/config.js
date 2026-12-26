@@ -1,3 +1,6 @@
+import path from 'node:path';
+import { DEFAULT_MEDIA_DIR } from './media-store.js';
+
 export const SERVICE_SETTINGS = {
   razorpayKeyId: 'RAZORPAY_KEY_ID',
   razorpayKeySecret: 'RAZORPAY_KEY_SECRET',
@@ -19,6 +22,9 @@ export function loadConfig(env = process.env) {
     host: env.HOST || '127.0.0.1',
     ...services,
     notifyFrom: env.NOTIFY_FROM || 'Satvik Urja <onboarding@resend.dev>',
+    // The admin cookie is sent over HTTPS only, unless this is switched off.
+    cookieSecure: env.COOKIE_SECURE !== 'false',
+    mediaDir: env.MEDIA_DIR ? path.resolve(env.MEDIA_DIR) : DEFAULT_MEDIA_DIR,
   };
 }
 

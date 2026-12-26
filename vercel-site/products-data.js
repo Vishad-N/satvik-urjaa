@@ -447,7 +447,7 @@ window.VIDEOS = (window.CATALOG && window.CATALOG.videos) || [
       const parsed = JSON.parse(customVideos);
       if (Array.isArray(parsed) && parsed.length) window.VIDEOS = parsed;
     }
-    const settingsRaw = localStorage.getItem('satvikurja_admin_settings');
+    const settingsRaw = window.siteStore ? window.siteStore('satvikurja_admin_settings') : localStorage.getItem('satvikurja_admin_settings');
     window.SITE_SETTINGS = settingsRaw ? JSON.parse(settingsRaw) : {};
 
     // Apply live banner/offer text overrides on DOMContentLoaded
@@ -480,6 +480,17 @@ window.VIDEOS = (window.CATALOG && window.CATALOG.videos) || [
     });
   } catch (_) {}
 })();
+
+
+/* Items added in the admin may leave optional fields out; the pages expect them. */
+[
+  [window.PRODUCTS, ['origin', 'planet', 'badge', 'desc', 'mantra', 'vidhi'], 'benefits'],
+  [window.REELS, ['tag', 'views', 'duration', 'summary']],
+  [window.VIDEOS, ['category', 'speaker', 'duration', 'summary'], 'chapters'],
+].forEach(([items, texts, list]) => (items || []).forEach((item) => {
+  texts.forEach((k) => { if (item[k] == null) item[k] = ''; });
+  if (list && !item[list]) item[list] = [];
+}));
 
 
 /* Live Kashi Sanctum Signature Picks (Spotlight) Sync */

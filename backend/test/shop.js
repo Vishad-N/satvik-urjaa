@@ -23,6 +23,13 @@ export function fakeRazorpay() {
     orders: [],
     payments: new Map(),
     fail: null,
+    refunds: [],
+    refundFail: null,
+    async refundPayment(id, amount) {
+      fake.refunds.push({ id, amount });
+      if (fake.refundFail) throw fake.refundFail;
+      return { id: `rfnd_${randomBytes(7).toString('hex')}` };
+    },
     async createOrder(order) {
       if (fake.fail) throw fake.fail;
       fake.orders.push(order);

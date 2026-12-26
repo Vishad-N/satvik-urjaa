@@ -1,6 +1,6 @@
 # Satvik Urja backend
 
-The product catalogue, reels, videos and published page edits are served from PostgreSQL (phase 1). Orders, Razorpay payments, leads and the emails about them are handled here too (phase 2).
+The product catalogue, reels, videos and published page edits are served from PostgreSQL (phase 1). Orders, Razorpay payments, leads and the emails about them are handled here too (phase 2), and so is the admin API (phase 3).
 
 ## Setup
 
@@ -17,6 +17,7 @@ Open http://127.0.0.1:4000/. The first run creates a local PostgreSQL in `backen
 | Command | What it does |
 |---|---|
 | `npm run dev` | Local database, API and website |
+| `npm run create-admin -- <email> "<name>"` | Creates an admin user |
 | `npm test` | Tests, against a temporary database |
 | `npm start` | API only, for the server. Does not serve files or change the database |
 | `npm run migrate` | Creates or updates the tables |
@@ -27,6 +28,18 @@ Open http://127.0.0.1:4000/. The first run creates a local PostgreSQL in `backen
 
 On a server: set the environment variables, then `npm run migrate`, `npm run import` (first time only) and `npm start`.
 
+## Admin accounts
+
+    npm run create-admin -- you@example.com "Your Name"
+
+This creates an owner and prints a temporary password once. It must be changed at the first login. Add `--role staff` for someone who handles orders and leads only, `--reset` to give an existing user a new temporary password (which also unlocks the account and logs it out), and `--dev` to use the database of a running `npm run dev` instead of `DATABASE_URL`.
+
+Ten wrong passwords in a row lock the account for 15 minutes. A login ends after 12 hours without use, or after 7 days.
+
+## Uploaded pictures
+
+Pictures uploaded in the admin (JPEG, PNG or WebP, up to 5 MB) are saved in `MEDIA_DIR` and served from `/api/v1/media/`. **Back this folder up with the database.**
+
 ## Environment variables
 
 Read from the environment or from `backend/.env` (see `.env.example`). `npm run dev` always uses its own database; from `.env` it takes only the payment and email settings.
@@ -36,6 +49,8 @@ Read from the environment or from `backend/.env` (see `.env.example`). `npm run 
 | `DATABASE_URL` | required | PostgreSQL connection string |
 | `PORT` | 4000 | Port to listen on |
 | `HOST` | 127.0.0.1 | Address to listen on |
+| `COOKIE_SECURE` | true | `false` lets the admin cookie travel over plain HTTP. `npm run dev` sets this itself |
+| `MEDIA_DIR` | `backend/media` | Folder for uploaded pictures |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | none | Without them, orders and payment checks answer 503 |
 | `RAZORPAY_WEBHOOK_SECRET` | none | Without it, the webhook answers 503 |
 | `RESEND_API_KEY`, `NOTIFY_EMAIL` | none | Without them, emails stay queued |
@@ -54,9 +69,45 @@ The server starts without the payment and email settings and logs which are miss
 
 Orders, verify and leads are rate limited per client.
 
+- `GET /api/v1/media/:file`: an uploaded picture
+
+## Admin API
+
+Paths are under `/api/v1/admin`. Every request except `GET` needs the header `x-su-admin: 1`. The session is an HttpOnly cookie. Errors are `{error, code?}`; the codes are `login`, `change_password`, `forbidden`, `csrf` and `conflict`. Amounts are in rupees. Routes marked (S) are open to staff; the rest are for owners.
+
+| Route | Sends | Returns |
+|---|---|---|
+| `POST /login` | `{email, password}` | `{user}` |
+| `POST /logout` (S), `GET /me` (S) | | `{ok}`, `{user: {id, email, name, role, mustChangePassword}}` |
+| `POST /password` (S) | `{current, next}` | `{ok}` |
+| `GET /users`, `POST /users` | `{email, name, role}` | `{users}`, `{user, temporaryPassword}` |
+| `PATCH /users/:id` | `{name?, role?, active?}` | `{user}` |
+| `POST /users/:id/reset-password` | | `{temporaryPassword}` |
+| `GET /summary` (S) | | `{orders: {status: n}, paid_orders_30d, revenue_30d, new_leads, products, reels, videos, unsent_emails, failed_emails}` |
+| `GET /orders?status=&q=&before=` (S) | | `{orders, next}`; pass `next` as `before` for the next page |
+| `GET /orders/:id` (S) | | `{order}` with `items`, `payments`, `events` |
+| `PATCH /orders/:id` (S) | `{from, status, tracking_number?, courier?}` | `{order}` |
+| `POST /orders/:id/refund` | `{amount}` | `{ok}`, or 202 `{pending, error}` |
+| `GET /orders.csv?from=&to=` (S) | | CSV of paid orders, dates in India time |
+| `GET /leads?status=&type=&before=` (S) | | `{leads, next}` |
+| `PATCH /leads/:id` (S), `DELETE /leads/:id` | `{status?, notes?}` | `{lead}`, `{ok}` |
+| `GET /products`, `POST /products` | `{name, category, price, mrp, active, details, variants: [{name, active}]}` | `{products}`, `{product}` |
+| `PUT /products/:id` | the whole product with its `updated_at` | `{product}` |
+| `PUT /products/order` | `{ids}` (all of them) | `{ok}` |
+| `GET /media`, `POST /media` | `{type, title, productId, active, details}` | `{media}`, `{item}` |
+| `PUT /media/:id` | the whole item with its `updated_at` | `{item}` |
+| `PUT /media/order` | `{type, ids}` | `{ok}` |
+| `GET /content` | | `{draft: {store, revision, updated_at}, versions}` |
+| `PUT /content/draft` | `{store, revision}` | `{revision}` |
+| `POST /content/publish` | `{revision}` | `{version}` |
+| `POST /content/restore` | `{version, revision}` | `{revision}` |
+| `POST /uploads` | the picture itself as the body | `{url}` |
+
+A request without a body (logout, reset-password) must not send `content-type: application/json`.
+
 ## Razorpay dashboard
 
-- Add a webhook to `/api/v1/webhooks/razorpay` with the events `order.paid` and `refund.processed`, and its own secret (`RAZORPAY_WEBHOOK_SECRET`).
+- Add a webhook to `/api/v1/webhooks/razorpay` with the events `order.paid`, `refund.processed` and `refund.failed`, and its own secret (`RAZORPAY_WEBHOOK_SECRET`).
 - Switch automatic payment capture on. An order only counts as paid once the payment is captured.
 
 ## If the API is not there

@@ -11,6 +11,7 @@
     "migrate": "node --env-file-if-exists=.env src/migrate.js",
     "import": "node --env-file-if-exists=.env src/import-catalog.js",
     "dev": "node scripts/dev.js",
+    "create-admin": "node --env-file-if-exists=.env scripts/create-admin.js",
     "test": "node scripts/test.js"
   },
   "dependencies": {

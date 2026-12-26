@@ -114,7 +114,7 @@ Roles: **owner** (everything, including refunds and users) and **staff** (orders
 ## 7. Security
 
 - Prices, stock and totals decided only on the server
-- Passwords hashed with Argon2id; secure, HTTP-only, SameSite cookies; login attempts limited
+- Passwords hashed with scrypt (built into Node 22; Argon2id is not); secure, HTTP-only, SameSite cookies; login attempts limited
 - Rate limits and a honeypot field on leads, reviews and orders
 - Every input validated against a schema; parameterised SQL only
 - Admin changes to orders and content logged with who and when
@@ -136,7 +136,7 @@ Roles: **owner** (everything, including refunds and users) and **staff** (orders
 |---|---|---|
 | 1. Foundation (done) | Git repo, API skeleton, database schema, import of the current catalogue, tests, local setup | Site runs locally from the database |
 | 2. Orders and leads (done) | Orders, payment check, webhook, email queue, leads | Razorpay test payment appears as `paid` once, even when the webhook repeats or the browser is closed |
-| 3. Admin | Login, orders, leads, products, content publishing, photo upload | An edit on one computer appears on another after Publish |
+| 3. Admin (done) | Login, orders, leads, products, content publishing, photo upload | An edit on one computer appears on another after Publish |
 | 4. Reviews and tracking | Reviews with approval, order tracking link | Submitted script code shows as plain text |
 | 5. AWS | Instance, domain, HTTPS, S3, secrets, backups, alarms | A backup has been restored successfully |
 | 6. Launch | Test-mode run on the live setup, switch keys, one small real order and refund | Order, email and refund all recorded correctly |

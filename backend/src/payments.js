@@ -28,7 +28,7 @@ export async function upsertPayment(client, orderId, payment) {
 export async function setStatus(client, order, status, actor) {
   await client.query(
     `UPDATE orders SET status = $2, updated_at = now(),
-            paid_at = CASE WHEN $2 = 'paid' THEN now() ELSE paid_at END
+            paid_at = CASE WHEN $2 = 'paid' THEN coalesce(paid_at, now()) ELSE paid_at END
       WHERE id = $1`,
     [order.id, status],
   );

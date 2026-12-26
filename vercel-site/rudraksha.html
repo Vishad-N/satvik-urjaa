@@ -259,7 +259,7 @@
             <p>${pInfo.reason}</p>
             <div class="rashi-meta">
               <span class="rashi-tag">Best Mukhi: ${p1.name}</span>
-              <span class="rashi-tag">Mantra: ${p1.mantra}</span>
+              ${p1.mantra ? `<span class="rashi-tag">Mantra: ${p1.mantra}</span>` : ''}
             </div>
           </div>
           <div class="finder-rec-cards">

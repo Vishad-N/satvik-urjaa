@@ -5,7 +5,7 @@
 /* 0. ADMIN LIVE MENU SYNC (Runs FIRST so Mega-Menu & Sub-Dropdowns attach after) */
 (function () {
   try {
-    const raw = localStorage.getItem('satvikurja_admin_menus');
+    const raw = window.siteStore('satvikurja_admin_menus');
     if (!raw) return;
     const menus = JSON.parse(raw);
     const chevron = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>`;
@@ -267,7 +267,7 @@
   };
 
   try {
-    const customSub = localStorage.getItem('satvikurja_admin_subcats');
+    const customSub = window.siteStore('satvikurja_admin_subcats');
     if (customSub) Object.assign(RIBBON_DROPDOWNS, JSON.parse(customSub));
   } catch (_) {}
 

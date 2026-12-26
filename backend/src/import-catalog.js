@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { loadConfig } from './config.js';
+import { allowedContent } from './content-keys.js';
 import { createPool, inTransaction, isMain } from './db.js';
 
 const SITE_DIR = path.join(import.meta.dirname, '..', '..', 'vercel-site');
@@ -87,6 +88,11 @@ export async function importCatalog(pool, { replace = false, siteDir } = {}) {
         await client.query(
           'INSERT INTO site_content (version, store) VALUES ($1, $2) ON CONFLICT (version) DO NOTHING',
           [siteContent.version, siteContent.store ?? {}],
+        );
+        // An untouched draft starts from the published edits.
+        await client.query(
+          "UPDATE content_draft SET store = $1 WHERE id = 1 AND revision = 0 AND store = '{}'",
+          [allowedContent(siteContent.store)],
         );
       }
       return { products: products.length, reels: reels.length, videos: videos.length };
