@@ -147,33 +147,23 @@ function showToast(msg) {
   showToast._timer = setTimeout(() => toastEl.classList.remove('show'), 2600);
 }
 
+const CARD_LABELS = { rudraksha: 'Rudraksha', mala: 'Mala', bracelet: 'Bracelet', gemstone: 'Gemstone', yantra: 'Yantra', puja: 'Puja & Vastu' };
+
 function buildProductCardHtml(p) {
-  const saved = window.getWishlist ? window.getWishlist() : [];
-  const isSaved = saved.includes(p.id);
-  const disc = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+  const isSaved = Boolean(window.getWishlist?.().includes(p.id));
+  const off = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
   return `
-      <article class="product-card">
-        <a href="product.html?id=${p.id}" class="product-media">
-          <img src="${p.image}" alt="${p.name}" loading="lazy" />
-          <span class="product-badge">${p.badge}</span>
-          <span class="discount-pill">-${disc}%</span>
-          <button class="wishlist-btn ${isSaved ? 'saved' : ''}" data-wish="${p.id}" onclick="event.preventDefault(); event.stopPropagation(); toggleWishlist('${p.id}', this)" title="Save to Wishlist">${isSaved ? '♥' : '♡'}</button>
-          <span class="product-planet">${p.planet}</span>
-        </a>
-        <div class="product-body">
-          <span class="product-origin">${p.origin}</span>
-          <a href="product.html?id=${p.id}">
-            <h3 class="product-title">${p.name}</h3>
-          </a>
-          <p class="product-desc">${p.desc}</p>
-          <div class="product-price-row">
-            <span class="product-price">${formatINR(p.price)}</span>
-            <span class="product-mrp">${formatINR(p.mrp)}</span>
+      <article class="product-card pcard">
+        <a href="product.html?id=${p.id}" class="pcard-photo" tabindex="-1" aria-hidden="true"><img src="${p.image}" alt="" loading="lazy" /></a>
+        <button class="wishlist-btn ${isSaved ? 'saved' : ''}" data-wish="${p.id}" onclick="toggleWishlist('${p.id}', this)" title="Save to Wishlist" aria-label="Save ${p.name} to wishlist">${isSaved ? '♥' : '♡'}</button>
+        <div class="pcard-body">
+          <span class="pcard-type">${CARD_LABELS[p.category] ?? ''}</span>
+          <h3 class="pcard-name"><a href="product.html?id=${p.id}" title="${p.name}">${p.name}</a></h3>
+          <div class="pcard-price">
+            <strong>${formatINR(p.price)}</strong>
+            ${off ? `<span class="pcard-mrp"><span class="pcard-sr">MRP </span><s>${formatINR(p.mrp)}</s></span><span class="pcard-off">${off}% off</span>` : ''}
           </div>
-          <div class="product-actions">
-            <button class="btn-add-cart" onclick="buyNowItem('${p.id}')">Buy Now</button>
-            <a class="btn-quick-view" href="product.html?id=${p.id}">View Page</a>
-          </div>
+          <button class="btn-add-cart" onclick="addToCart('${p.id}')" aria-label="Add ${p.name} to cart">Add to Cart</button>
         </div>
       </article>
     `;
@@ -729,6 +719,7 @@ if (consultBtn) consultBtn.addEventListener('click', () => {
 });
 
 // Event Listeners
+if (filterTabs) filterTabs.querySelector('[data-filter="all"]').textContent = `All (${PRODUCTS.length})`;
 if (filterTabs) filterTabs.addEventListener('click', (e) => {
   const btn = e.target.closest('.filter-tab');
   if (!btn) return;
