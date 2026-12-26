@@ -711,3 +711,25 @@ body{background:var(--iv)}
   radial-gradient(80% 34% at 50% 24%,rgba(236,186,88,.34) 0%,rgba(190,136,50,.16) 45%,rgba(120,82,28,0) 100%),
   linear-gradient(176deg,#33271A 0%,#1A140D 52%,#0C0906 100%)}
 }
+
+/* ---------- About page: the same banner with a form, kept short enough for one laptop screen ---------- */
+.consult-banner.has-form{min-height:0}
+.has-form .consult-text{padding:44px 24px 44px 56px}
+.has-form .badge-gold{margin-bottom:10px}
+.has-form h2{font-size:clamp(1.75rem,2.7vw,2.5rem);margin-bottom:12px}
+.has-form .consult-text>p{font-size:1rem;line-height:1.55;max-width:600px;margin-bottom:22px;text-wrap:pretty}
+.consult-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;max-width:600px}
+.consult-form .wide{grid-column:1/-1}
+.consult-form label{display:grid;gap:6px;color:#EFE8DA;font-size:.9rem;font-weight:500}
+.consult-form input{width:100%;min-width:0;height:48px;margin:0;padding:0 16px;border:1px solid rgba(255,232,176,.5);border-radius:14px;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(255,232,176,.07));color:#FFFFFF;font:inherit;font-size:1rem;color-scheme:dark}
+.consult-form input:focus{outline:2px solid #F4DB18;outline-offset:1px;border-color:transparent}
+.consult-form .btn-saffron{margin-top:4px;padding:14px 28px}
+.has-form .consult-visual:has(.kundli){padding:36px 48px 36px 16px}
+.has-form .kundli{max-width:400px}
+@media(max-width:820px){
+ .has-form .consult-text{padding:26px 22px 30px}
+ .has-form .consult-visual:has(.kundli){padding:26px 22px 0;min-height:0}
+ .has-form .kundli{max-width:min(250px,66%)}
+ .consult-form{max-width:none}
+}
+@media(max-width:480px){.consult-form{grid-template-columns:minmax(0,1fr)}}
