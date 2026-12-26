@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="assets/satvik-urja-logo.jpg" />
+  <title>Satvik Urja Admin Panel | सात्विक ऊर्जा प्रबंधन</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --maroon: #181818;
+      --maroon-deep: #121212;
+      --saffron: #F4DB18;
+      --saffron-deep: #D9BE00;
+      --gold: #F4DB18;
+      --gold-light: #FAE45A;
+      --ivory: #FFFFFF;
+      --parchment: #F6F6F7;
+      --text-dark: #1C1C1C;
+      --text-muted: #5A5A5A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+      background: var(--ivory);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+    }
+    .admin-sidebar {
+      background: linear-gradient(180deg, #141414 0%, #1E1E1E 100%);
+      color: #FFFFFF;
+      border-right: 2px solid var(--gold);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(244, 219, 24, 0.3);
+    }
+    .admin-om {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--saffron), #D9BE00);
+      display: grid; place-items: center; font-size: 1.25rem;
+      border: 1px solid var(--gold-light);
+    }
+    .admin-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .admin-tab-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: #C4C4C4;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+    .admin-tab-btn:hover,
+    .admin-tab-btn.active {
+      background: linear-gradient(135deg, rgba(244, 219, 24, 0.28), rgba(244, 219, 24, 0.16));
+      color: var(--gold-light);
+      border: 1px solid rgba(244, 219, 24, 0.4);
+    }
+    .admin-side-foot {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(244, 219, 24, 0.25);
+    }
+    .btn-live-site {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, #F4DB18, #D9BE00);
+      color: #1C1C1C;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .btn-reset {
+      background: rgba(255, 255, 255, 0.08);
+      color: #F4DB18;
+      border: 1px solid rgba(244, 219, 24, 0.35);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .admin-main {
+      padding: 28px 34px 60px;
+      overflow-y: auto;
+    }
+    .admin-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 26px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(244, 219, 24, 0.3);
+    }
+    .admin-topbar h1 {
+      font-size: 1.65rem;
+      color: var(--maroon);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .kpi-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(244, 219, 24, 0.35);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(24, 24, 24, 0.06);
+    }
+    .kpi-card span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .kpi-card strong {
+      font-size: 1.75rem;
+      color: var(--maroon);
+    }
+    .panel-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(244, 219, 24, 0.35);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(24, 24, 24, 0.06);
+      margin-bottom: 24px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .btn-saffron {
+      background: linear-gradient(135deg, #F4DB18, #D9BE00);
+      color: #1C1C1C;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-sm-outline {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(24, 24, 24, 0.22);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sm-danger {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #F3B4B4;
+      background: #FFFFFF;
+      color: #C62828;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    table.admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    table.admin-table th,
+    table.admin-table td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(244, 219, 24, 0.22);
+      vertical-align: middle;
+    }
+    table.admin-table th {
+      background: var(--parchment);
+      color: var(--maroon);
+      font-weight: 700;
+    }
+    .tbl-img {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .field-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(24, 24, 24, 0.22);
+      font-family: inherit;
+      font-size: 0.86rem;
+    }
+    .admin-section { display: none; }
+    .admin-section.active { display: block; }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--maroon);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.3s ease;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 960px) {
+      body { grid-template-columns: 1fr; }
+      .admin-sidebar { height: auto; position: static; }
+      .kpi-grid, .form-grid-2 { grid-template-columns: 1fr 1fr; }
+      .admin-main { padding: 18px; }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid, .form-grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="palette.css" />
+</head>
+<body>
+  <aside class="admin-sidebar">
+    <div class="admin-brand">
+      <img src="assets/satvik-urja-logo.jpg" alt="Satvik Urja Logo" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:1.5px solid #FAE45A;" />
+      <div>
+        <strong style="display:block; letter-spacing:0.06em; color:#F4DB18;">SATVIK URJA</strong>
+        <span style="font-size:0.72rem; color:#F4DB18;">Store Admin Panel</span>
+      </div>
+    </div>
+
+    <nav class="admin-nav">
+      <button class="admin-tab-btn active" data-tab="dashboard">📊 Dashboard</button>
+      <button class="admin-tab-btn" data-tab="menus">🧭 Menu Builder</button>
+      <button class="admin-tab-btn" data-tab="products">📦 Products Manager</button>
+      <button class="admin-tab-btn" data-tab="pdp">📄 Product Page Studio</button>
+      <button class="admin-tab-btn" data-tab="banners">🎨 Banners &amp; Offers</button>
+      <button class="admin-tab-btn" data-tab="reels">🎬 Watch &amp; Buy Reels</button>
+      <button class="admin-tab-btn" data-tab="orders">🛒 Orders &amp; Consults</button>
+      <button class="admin-tab-btn" data-tab="preview">👁️ Live Site Preview</button>
+    </nav>
+
+    <div class="admin-side-foot">
+      <a href="index.html" target="_blank" class="btn-live-site">Open Live Storefront &nearr;</a>
+      <button class="btn-reset" id="exportBackupBtn">Export Store Backup (.json)</button>
+      <button class="btn-reset" id="resetDefaultsBtn">Reset All to Defaults</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div>
+        <h1 id="adminPageTitle">Dashboard Overview</h1>
+        <p style="font-size:0.84rem; color:var(--text-muted);">Changes saved here sync instantly with your live Satvik Urja website.</p>
+      </div>
+      <span style="font-size:0.8rem; background:#E8F5E9; color:#2E7D32; padding:6px 14px; border-radius:999px; font-weight:700;">● Live Local Sync Active</span>
+    </div>
+
+    <!-- 1. DASHBOARD -->
+    <section class="admin-section active" id="tab-dashboard">
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3>Quick Store Actions</h3>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn-saffron" onclick="switchAdminTab('menus')">🧭 Customize Navigation Menus</button>
+          <button class="btn-sm-outline" onclick="switchAdminTab('products'); openNewProductForm();">+ Add New Product</button>
+          <button class="btn-sm-outline" onclick="switchAdminTab('banners')">Edit Hero &amp; Payday Offer</button>
+          <button class="btn-sm-outline" onclick="switchAdminTab('reels')">Manage Watch &amp; Buy Reels</button>
+          <a href="product.html?id=ek-mukhi-rudraksha" target="_blank" class="btn-sm-outline" style="text-decoration:none; color:inherit;">Preview Product Page &nearr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1B. MENU BUILDER -->
+    <section class="admin-section" id="tab-menus">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3>+ Add Menu Link (Top Header or Category Ribbon)</h3>
+        </div>
+        <form id="adminMenuForm">
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label>Menu Location</label>
+              <select id="amTarget">
+                <option value="topNav">Top Header Navigation</option>
+                <option value="ribbon">10-Item Quick Category Ribbon</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Menu Label</label>
+              <input type="text" id="amLabel" required placeholder="e.g. Karungali or Panchang" />
+            </div>
+            <div class="field-group">
+              <label>Target Page / Link</label>
+              <select id="amHrefSelect">
+                <option value="rudraksha.html">Rudraksha Page (rudraksha.html)</option>
+                <option value="category.html?cat=gemstone">Gemstones (category.html?cat=gemstone)</option>
+                <option value="category.html?cat=bracelet">Bracelets (category.html?cat=bracelet)</option>
+                <option value="category.html?cat=yantra">Yantras &amp; Vaastu (category.html?cat=yantra)</option>
+                <option value="category.html?cat=puja">Gift Hampers (category.html?cat=puja)</option>
+                <option value="finder.html">All-in-One Finder (finder.html)</option>
+                <option value="numerology.html">Numerology Calculator (numerology.html)</option>
+                <option value="rashi.html">Rashi Finder (rashi.html)</option>
+                <option value="about.html">About Us &amp; Support (about.html)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Or Custom URL (Optional)</label>
+              <input type="text" id="amCustomHref" placeholder="e.g. product.html?id=karungali-malai" />
+            </div>
+          </div>
+          <button type="submit" class="btn-saffron">+ Add to Live Menu</button>
+        </form>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="panel-card">
+          <div class="panel-head"><h3>Top Header Menu Items</h3></div>
+          <table class="admin-table" id="topNavTable"></table>
+        </div>
+        <div class="panel-card">
+          <div class="panel-head"><h3>Quick Category Ribbon Items</h3></div>
+          <table class="admin-table" id="ribbonNavTable"></table>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head"><h3>Sub-Categories Inside Ribbon Menus (Rudraksha, Gemstones, etc.)</h3></div>
+        <form id="adminSubCatForm" class="form-grid-2" style="align-items:end; margin-bottom:16px;">
+          <div class="field-group">
+            <label>Parent Category</label>
+            <select id="scParent">
+              <option value="Rudraksha">Rudraksha</option>
+              <option value="Gemstones">Gemstones</option>
+              <option value="Bracelets">Bracelets</option>
+              <option value="Yantras">Yantras</option>
+              <option value="Vastu Remedies">Vastu Remedies</option>
+              <option value="Crystals & Stones">Crystals &amp; Stones</option>
+              <option value="Jewellery">Jewellery</option>
+              <option value="Spiritual Items">Spiritual Items</option>
+              <option value="Consultancy">Consultancy</option>
+              <option value="Calculators">Calculators</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Sub-Category Name</label>
+            <input type="text" id="scLabel" required placeholder="e.g. 14 Mukhi Nepal Rudraksha" />
+          </div>
+          <div class="field-group">
+            <label>Target Link</label>
+            <input type="text" id="scHref" required placeholder="e.g. product.html?id=ek-mukhi-rudraksha" />
+          </div>
+          <div class="field-group">
+            <button type="submit" class="btn-saffron">+ Add Sub-Category</button>
+          </div>
+        </form>
+        <table class="admin-table" id="subCatTable"></table>
+      </div>
+    </section>
+
+    <!-- 2. PRODUCTS MANAGER -->
+    <section class="admin-section" id="tab-products">
+      <div class="panel-card" id="productEditorCard" style="display:none;">
+        <div class="panel-head">
+          <h3 id="prodFormTitle">Add New Product</h3>
+          <button class="btn-sm-outline" onclick="closeProductForm()">Close</button>
+        </div>
+        <form id="adminProductForm">
+          <input type="hidden" id="apEditId" />
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label>Product Name</label>
+              <input type="text" id="apName" required placeholder="e.g. 9-Mukhi Durga Rudraksha" />
+            </div>
+            <div class="field-group">
+              <label>Category</label>
+              <select id="apCategory">
+                <option value="rudraksha">Rudraksha</option>
+                <option value="mala">Malas</option>
+                <option value="bracelet">Bracelets</option>
+                <option value="gemstone">Gemstones</option>
+                <option value="yantra">Yantras &amp; Vaastu</option>
+                <option value="puja">Puja &amp; Hampers</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Origin &amp; Certification</label>
+              <input type="text" id="apOrigin" required placeholder="Nepal Origin • Lab Certified" />
+            </div>
+            <div class="field-group">
+              <label>Ruling Planet / Deity</label>
+              <input type="text" id="apPlanet" required placeholder="e.g. Shani (Saturn)" />
+            </div>
+            <div class="field-group">
+              <label>Selling Price (₹)</label>
+              <input type="number" id="apPrice" required />
+            </div>
+            <div class="field-group">
+              <label>MRP (₹)</label>
+              <input type="number" id="apMrp" required />
+            </div>
+            <div class="field-group">
+              <label>Image Path / URL</label>
+              <select id="apImage">
+                <option value="assets/hero-rudraksha.jpg">Nepal Rudraksha Studio</option>
+                <option value="assets/karungali-mala.jpg">Karungali Malai Studio</option>
+                <option value="assets/sphatik-crystal.jpg">Himalayan Sphatik Studio</option>
+                <option value="assets/pyrite-bracelet.jpg">Pyrite &amp; Navratna Bracelets</option>
+                <option value="assets/pukhraj-neelam.jpg">Ceylon Pukhraj &amp; Neelam</option>
+                <option value="assets/yantra-gems.jpg">3D Meru Shri Yantra</option>
+                <option value="assets/mala-bracelet.jpg">Rudraksha Mala &amp; Bracelet</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Beej Mantra</label>
+              <input type="text" id="apMantra" required value="ॐ नमः शिवाय" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Product Description</label>
+            <textarea id="apDesc" rows="2" required></textarea>
+          </div>
+          <button type="submit" class="btn-saffron">Save Product to Live Store</button>
+        </form>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3>All Store Products</h3>
+          <button class="btn-saffron" onclick="openNewProductForm()">+ Add Product</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table" id="adminProductsTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BANNERS & OFFERS -->
+    <section class="admin-section" id="tab-banners">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3>Homepage &amp; Product Page Banners / Offers</h3>
+        </div>
+        <form id="adminBannersForm">
+          <div class="field-group">
+            <label>Top Announcement Bar Text</label>
+            <input type="text" id="setAnnouncement" placeholder="100% Lab-Certified Nepal Rudraksha & Vedic Gemstones..." />
+          </div>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label>Hero Headline (HTML allowed)</label>
+              <input type="text" id="setHeroTitle" placeholder="Sacred Treasures, <span class='text-gold-gradient'>Energized for Destiny.</span>" />
+            </div>
+            <div class="field-group">
+              <label>Hero Subtitle</label>
+              <input type="text" id="setHeroSubtitle" placeholder="Discover India's finest lab-certified Nepal Rudraksha..." />
+            </div>
+            <div class="field-group">
+              <label>Product Page Payday Offer Title</label>
+              <input type="text" id="setPaydayTitle" placeholder="Free 5 Mukhi Rudraksha worth ₹499 + ₹500 Cashback ✔" />
+            </div>
+            <div class="field-group">
+              <label>Payday Save Pill</label>
+              <input type="text" id="setPaydaySave" placeholder="Save ₹500" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Urgency Stock Strip Text (Product Page)</label>
+            <input type="text" id="setUrgency" placeholder="⏰ Last 63 Units Left • Dispatching Today from Kashi ⏰" />
+          </div>
+
+          <hr style="margin:20px 0; border:none; border-top:1px solid rgba(244, 219, 24,0.3);" />
+          <h4 style="color:var(--maroon); margin-bottom:12px;">✨ Kashi Sanctum Signature Picks (Spotlight Section)</h4>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label>Spotlight Section Heading</label>
+              <input type="text" id="setSpotHeading" placeholder="Kashi Sanctum Signature Picks" />
+            </div>
+            <div class="field-group">
+              <label>Main Spotlight Badge</label>
+              <input type="text" id="setSpotBadge" placeholder="Purnima Consecrated" />
+            </div>
+            <div class="field-group">
+              <label>Main Spotlight Title</label>
+              <input type="text" id="setSpotTitle" placeholder="3D Meru Shri Yantra (Panchdhatu)" />
+            </div>
+            <div class="field-group">
+              <label>Main Spotlight Product Link</label>
+              <select id="setSpotMainProd"></select>
+            </div>
+            <div class="field-group">
+              <label>Side Pick #1</label>
+              <select id="setSpotSide1"></select>
+            </div>
+            <div class="field-group">
+              <label>Side Pick #2</label>
+              <select id="setSpotSide2"></select>
+            </div>
+            <div class="field-group">
+              <label>Side Pick #3</label>
+              <select id="setSpotSide3"></select>
+            </div>
+            <div class="field-group">
+              <label>Main Spotlight Subtitle</label>
+              <input type="text" id="setSpotDesc" placeholder="Precision-cast sacred geometry for Vastu harmony..." />
+            </div>
+          </div>
+
+          <hr style="margin:20px 0; border:none; border-top:1px solid rgba(244, 219, 24,0.3);" />
+          <h4 style="color:var(--maroon); margin-bottom:12px;">🎥 Banner Image / Video URLs (All Banners)</h4>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label>Hero Banner Media (Image or .mp4 Video URL)</label>
+              <input type="text" id="setHeroMedia" placeholder="assets/hero-rudraksha.jpg or video.mp4" />
+            </div>
+            <div class="field-group">
+              <label>Kundli Consultation Banner ("Unsure Which Rudraksha...") Media</label>
+              <input type="text" id="setConsultMedia" placeholder="assets/yantra-gems.jpg or video.mp4" />
+            </div>
+            <div class="field-group">
+              <label>Spotlight Main Banner Media (Image or .mp4 Video URL)</label>
+              <input type="text" id="setSpotMedia" placeholder="assets/yantra-gems.jpg or video.mp4" />
+            </div>
+            <div class="field-group">
+              <label>Product Page Bottom Banner Media (Image or .mp4 Video URL)</label>
+              <input type="text" id="setPdpBannerMedia" placeholder="assets/temple-havan.jpg or video.mp4" />
+            </div>
+          </div>
+          <button type="submit" class="btn-saffron">Save Banners, Spotlight &amp; Offers Live</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. REELS MANAGER -->
+    <section class="admin-section" id="tab-reels">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3>Add New Watch &amp; Buy Reel</h3>
+        </div>
+        <form id="adminReelForm">
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label>Reel Title</label>
+              <input type="text" id="arTitle" required placeholder="e.g. 5-Mukhi Rudraksha Wearing Vidhi" />
+            </div>
+            <div class="field-group">
+              <label>Tag / Category</label>
+              <input type="text" id="arTag" required placeholder="e.g. Rudraksha Guide" />
+            </div>
+            <div class="field-group">
+              <label>Linked Product</label>
+              <select id="arProductId"></select>
+            </div>
+            <div class="field-group">
+              <label>Thumbnail Image</label>
+              <select id="arThumb">
+                <option value="assets/hero-rudraksha.jpg">Rudraksha Hero</option>
+                <option value="assets/karungali-mala.jpg">Karungali Malai</option>
+                <option value="assets/sphatik-crystal.jpg">Sphatik Mala</option>
+                <option value="assets/pyrite-bracelet.jpg">Pyrite Bracelet</option>
+                <option value="assets/pukhraj-neelam.jpg">Pukhraj &amp; Neelam</option>
+                <option value="assets/yantra-gems.jpg">Shri Yantra</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-saffron">Publish Reel to Homepage</button>
+        </form>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head"><h3>Active Watch &amp; Buy Reels</h3></div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table" id="adminReelsTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2B. A-TO-Z PRODUCT PAGE STUDIO (CERT UPLOAD, DESC & BANNERS) -->
+    <section class="admin-section" id="tab-pdp">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3>📄 A-to-Z Product Page Customizer</h3>
+        </div>
+        <form id="adminPdpForm">
+          <div class="field-group">
+            <label>Select Product to Customize</label>
+            <select id="pdpSelectProd"></select>
+          </div>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label>Upload ISO Lab Certificate Image (Optional)</label>
+              <input type="file" id="pdpCertFile" accept="image/*" />
+              <small id="pdpCertStatus" style="color:#2E7D32; font-size:0.74rem;"></small>
+            </div>
+            <div class="field-group">
+              <label>Certificate Number / Lab Name</label>
+              <input type="text" id="pdpCertNo" placeholder="e.g. IGL-KASHI-2026-9941" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Detailed Product Description</label>
+            <textarea id="pdpCustomDesc" rows="3" placeholder="Write rich description, origin story &amp; spiritual significance..."></textarea>
+          </div>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label>Who Should Wear This?</label>
+              <input type="text" id="pdpWhoWear" placeholder="e.g. Students, Leaders, Spiritual Seekers..." />
+            </div>
+            <div class="field-group">
+              <label>Care &amp; Do's/Don'ts</label>
+              <input type="text" id="pdpCareRules" placeholder="e.g. Remove before swimming; apply sandalwood oil monthly." />
+            </div>
+          </div>
+
+          <hr style="margin:18px 0; border:none; border-top:1px solid rgba(244, 219, 24,0.3);" />
+          <h4 style="color:var(--maroon); margin-bottom:10px;">🖼️ Banner Inside Description / Bottom Banner</h4>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label>Description Banner Heading</label>
+              <input type="text" id="pdpDescBannerTitle" placeholder="e.g. Free Kashi Rudrabhishekam Included" />
+            </div>
+            <div class="field-group">
+              <label>Description Banner Image/Video URL (or Upload Below)</label>
+              <input type="text" id="pdpDescBannerImg" placeholder="assets/temple-havan.jpg or video.mp4" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Or Upload Description Banner Image</label>
+            <input type="file" id="pdpDescBannerFile" accept="image/*" />
+          </div>
+          <button type="submit" class="btn-saffron">Save Product Page Customization</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 5. ORDERS & CONSULTS -->
+    <section class="admin-section" id="tab-orders">
+      <div class="panel-card">
+        <div class="panel-head"><h3>Recent Sacred Orders &amp; Kashi Energization Queue</h3></div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table" id="adminOrdersTable"></table>
+        </div>
+      </div>
+    </section>
+    <!-- 6. EMBEDDED LIVE SITE PREVIEW -->
+    <section class="admin-section" id="tab-preview">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3>👁️ Live Storefront Preview (Instant Sync)</h3>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-sm-outline" onclick="setPreviewUrl('index.html', '100%')">Home (Desktop)</button>
+            <button class="btn-sm-outline" onclick="setPreviewUrl('index.html', '390px')">Home (Mobile)</button>
+            <button class="btn-sm-outline" onclick="setPreviewUrl('product.html?id=ek-mukhi-rudraksha', '100%')">Product Page</button>
+            <button class="btn-saffron" onclick="refreshPreviewFrame()">↻ Refresh Preview</button>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:center; background:#F6F6F7; padding:14px; border-radius:12px;">
+          <iframe id="adminPreviewFrame" src="index.html" style="width:100%; height:640px; border:2px solid #F4DB18; border-radius:10px; background:#FFFFFF;"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="adminToast"></div>
+
+  <script src="site-content.js"></script><script src="content.js"></script>
+  <script src="products-data.js"></script>
+  <script src="admin.js"></script>
+  <script src="admin-editor.js"></script>
+</body>
+</html>

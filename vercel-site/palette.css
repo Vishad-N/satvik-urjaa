@@ -1,0 +1,52 @@
+/* ===== Satvik Urja — Yellow & Charcoal palette (loaded last) =====
+   65% white · 25% charcoal · 10% yellow
+   Yellow  #F4DB18   Charcoal #1C1C1C   White #FFFFFF   Light grey #F4F5F7 */
+:root{
+  --pal-yellow:#F4DB18; --pal-yellow-deep:#E2C800; --pal-yellow-soft:#FFF8C7;
+  --pal-charcoal:#1C1C1C; --pal-charcoal-2:#2A2A2A; --pal-white:#FFFFFF; --pal-grey:#F4F5F7; --pal-line:#E6E7EA;
+  --pal-text:#1C1C1C; --pal-muted:#5F6166;
+  --bg-ivory:#FFFFFF; --bg-parchment:#F4F5F7; --bg-obsidian:#141414; --bg-maroon:#1C1C1C; --bg-maroon-soft:#2A2A2A;
+  --saffron:#F4DB18; --saffron-deep:#E2C800; --saffron-glow:rgba(244,219,24,.30);
+  --gold:#F4DB18; --gold-light:#F4DB18; --gold-border:rgba(28,28,28,.12);
+  --text-dark:#1C1C1C; --text-muted:#5F6166; --text-light:#FFFFFF; --text-light-muted:#C9CACD;
+}
+body{background:#FFFFFF;color:var(--pal-text)}
+
+/* Yellow buttons, pills and badges: always charcoal text */
+.btn-saffron,.btn-saffron-sm,.btn-add-cart,.wb-buy-btn,.kxs-buy,.kxr-label,.reel-tag,.badge-saffron,
+.horo-pill.active,.rashi-pill.active,.pdp-offer-toggle-btn,.pdp-add-btn,.kxp-add,.btn-live-site,.ai-pandit-badge,
+.btn-saffron *,.btn-saffron-sm *,.btn-add-cart *,.horo-pill.active *,.rashi-pill.active *,.kxp-add *,.pdp-add-btn *{
+  color:#1C1C1C !important; -webkit-text-fill-color:#1C1C1C;
+}
+.btn-saffron,.btn-saffron-sm,.btn-add-cart,.wb-buy-btn,.kxs-buy,.pdp-add-btn,.kxp-add,.btn-live-site{
+  background:var(--pal-yellow) !important; border:0 !important; box-shadow:0 6px 18px rgba(244,219,24,.28) !important;
+}
+.btn-saffron:hover,.btn-saffron-sm:hover,.btn-add-cart:hover,.wb-buy-btn:hover,.kxs-buy:hover,.pdp-add-btn:hover,.kxp-add:hover{
+  background:var(--pal-yellow-deep) !important;
+}
+
+/* Accent text on white: charcoal (yellow text is unreadable on white) */
+.product-origin,.text-saffron,.matter-cta,.video-speaker,.banner-go,.finder-rec-mini small,
+.horoscope-box a,.vidhi-mantra-box span,.vidhi-mantra-box strong,.sidebar-cat-btn.active,
+.site-header .brand-hi,.site-header .nav-link:hover,.site-header .nav-link.active,.site-header .nav-link[aria-current]{
+  color:#1C1C1C !important;
+}
+.product-origin{color:#5F6166 !important;font-weight:700}
+.sidebar-cat-btn.active{background:var(--pal-yellow) !important}
+.matter-cta,.banner-go,.horoscope-box a{text-decoration:underline;text-decoration-color:var(--pal-yellow);text-decoration-thickness:3px;text-underline-offset:4px}
+
+/* Accent text on charcoal sections: yellow */
+.section-kicker-light,.site-footer .brand-hi,.reels-section .section-kicker,.panchang-modern-head h3,
+.pdp-mini-banner.maroon-b h3,.admin-sidebar .brand span,.admin-sidebar span[class*="sub"],
+.hero .hero-eyebrow,.hero .hero-eyebrow span,.hero-trust-row strong,.hero .text-gold-gradient{
+  color:var(--pal-yellow) !important; -webkit-text-fill-color:var(--pal-yellow);
+}
+.hero .btn-outline-gold{color:#FFFFFF !important;border-color:rgba(255,255,255,.45) !important}
+.hero .btn-outline-gold:hover{border-color:var(--pal-yellow) !important;color:var(--pal-yellow) !important}
+
+/* round 2 */
+.discount-pill{background:var(--pal-charcoal) !important;color:var(--pal-yellow) !important}
+.panchang-modern-card small{color:var(--pal-muted) !important}
+.site-header .nav-link,.site-header .nav-link *{color:#1C1C1C !important}
+.site-header .nav-link:hover,.site-header .nav-link.active{box-shadow:inset 0 -3px 0 var(--pal-yellow)}
+.pdp-mini-banner.maroon-b .banner-go{color:var(--pal-yellow) !important;text-decoration-color:transparent}

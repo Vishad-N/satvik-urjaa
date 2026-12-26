@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="assets/satvik-urja-logo.jpg" />
+  <title>Satvik Urja | सात्विक ऊर्जा — Luxury Vedic Astrology, Rudraksha & Sacred Treasures</title>
+  <meta name="claude:search" content="Preview of an online store for Rudraksha, gemstones, malas, bracelets and yantras in a yellow, charcoal and white theme. Visitors browse products, watch short reels, use a rashi and numerology finder, and add items to a bag. Similar to an e-commerce spiritual and astrology shop." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Roboto:wght@300;400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="palette.css" />
+</head>
+<body>
+  <!-- Top Sacred Announcement Bar -->
+  <div class="announcement-bar">
+    <span>ॐ</span>
+    <p>100% Lab-Certified Nepal Rudraksha &amp; Vedic Gemstones &bull; Complimentary Kashi Prana Pratishtha (Vedic Energization) &bull; Insured Express Delivery</p>
+    <span>ॐ</span>
+  </div>
+
+  <!-- Sticky Luxury Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#" class="brand-logo" aria-label="Satvik Urja Home">
+        <img src="assets/satvik-urja-logo.jpg" alt="Satvik Urja Logo" class="brand-logo-img" />
+        <div class="brand-text">
+          <span class="brand-en">SATVIK URJA</span>
+          <span class="brand-hi">सात्विक ऊर्जा &bull; वैदिक ज्योतिष</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <div class="nav-item">
+          <a href="rudraksha.html" class="nav-link">Rudraksha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
+        </div>
+        <div class="nav-item">
+          <a href="category.html?cat=gemstone" class="nav-link">Energy Stones <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
+        </div>
+        <div class="nav-item">
+          <a href="category.html?cat=bracelet" class="nav-link">Spiritual Jewellery <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
+        </div>
+        <div class="nav-item">
+          <a href="category.html?cat=puja" class="nav-link">Gift Hampers <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
+        </div>
+        <div class="nav-item">
+          <a href="about.html" class="nav-link">Support <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="nav-dropdown">
+            <a href="about.html">About Us &amp; Heritage</a>
+            <a href="about.html#consultation">Free Kundli Consultation</a>
+            <a href="about.html#promise">Lab Certification</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggleBtn" title="Search products" aria-label="Search products">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </button>
+        <button class="cart-trigger" id="cartTriggerBtn" aria-label="Open Sacred Bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Sacred Bag</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="search-drawer" id="searchDrawer">
+      <div class="container search-drawer-inner">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search Rudraksha, Karungali Mala, Pukhraj, Shri Yantra, Shani Bracelet..."
+          aria-label="Search astrology products"
+        />
+        <button class="btn-ghost-sm" id="clearSearchBtn">Clear</button>
+      </div>
+    </div>
+
+    <!-- 10-Item Quick Category Ribbon -->
+    <div class="sub-category-bar">
+      <div class="container sub-cat-inner">
+        <a href="rudraksha.html" class="sub-cat-link">Rudraksha</a>
+        <a href="category.html?cat=gemstone" class="sub-cat-link">Gemstones</a>
+        <a href="category.html?cat=bracelet" class="sub-cat-link">Bracelets</a>
+        <a href="category.html?cat=yantra" class="sub-cat-link">Yantras</a>
+        <a href="category.html?cat=yantra" class="sub-cat-link">Vastu Remedies</a>
+        <a href="category.html?cat=mala" class="sub-cat-link">Crystals &amp; Stones</a>
+        <a href="category.html?cat=bracelet" class="sub-cat-link">Jewellery</a>
+        <a href="category.html?cat=puja" class="sub-cat-link">Spiritual Items</a>
+        <a href="about.html#consultation" class="sub-cat-link">Consultancy</a>
+        <a href="numerology.html" class="sub-cat-link">Calculators</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <!-- Swaying Brass Temple Bells -->
+    <div class="temple-bells-row" aria-hidden="true">
+      <svg class="hanging-bell" viewBox="0 0 64 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="32" y1="0" x2="32" y2="38" stroke="#F4DB18" stroke-width="2" />
+        <circle cx="32" cy="40" r="5" fill="#F4DB18" />
+        <path d="M16 74 C16 52, 48 52, 48 74 L54 84 L10 84 Z" fill="url(#bellGold)" stroke="#FAE45A" stroke-width="1.5" />
+        <circle cx="32" cy="89" r="5" fill="#F4DB18" />
+        <defs><linearGradient id="bellGold" x1="10" y1="45" x2="54" y2="84"><stop stop-color="#FAE45A"/><stop offset="1" stop-color="#D9BE00"/></linearGradient></defs>
+      </svg>
+      <svg class="hanging-bell delay" viewBox="0 0 64 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="32" y1="0" x2="32" y2="38" stroke="#F4DB18" stroke-width="2" />
+        <circle cx="32" cy="40" r="5" fill="#F4DB18" />
+        <path d="M16 74 C16 52, 48 52, 48 74 L54 84 L10 84 Z" fill="url(#bellGold2)" stroke="#FAE45A" stroke-width="1.5" />
+        <circle cx="32" cy="89" r="5" fill="#F4DB18" />
+        <defs><linearGradient id="bellGold2" x1="10" y1="45" x2="54" y2="84"><stop stop-color="#FAE45A"/><stop offset="1" stop-color="#D9BE00"/></linearGradient></defs>
+      </svg>
+    </div>
+    <div class="hero-bg-mandala" aria-hidden="true">
+      <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="200" cy="200" r="190" stroke="url(#goldGrad)" stroke-width="0.8" stroke-dasharray="4 6" />
+        <circle cx="200" cy="200" r="150" stroke="url(#goldGrad)" stroke-width="0.6" />
+        <polygon points="200,25 352,288 48,288" stroke="url(#goldGrad)" stroke-width="0.7" fill="none" />
+        <polygon points="200,375 352,112 48,112" stroke="url(#goldGrad)" stroke-width="0.7" fill="none" />
+        <circle cx="200" cy="200" r="85" stroke="url(#goldGrad)" stroke-width="0.7" />
+        <defs>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="400" y2="400">
+            <stop offset="0%" stop-color="#F4DB18" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#F4DB18" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="#F4DB18" stop-opacity="0.4" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="saffron-dot"></span>
+          <span>वैदिक धरोहर &bull; A-TO-Z ASTROLOGY ATELIER</span>
+        </div>
+        <h1 class="hero-title">
+          Sacred Treasures, <br />
+          <span class="text-gold-gradient">Energized for Destiny.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Discover India’s finest lab-certified Nepal Rudraksha, Siddha Japa Malas, Navratna &amp; Crystal Bracelets, Vedic Gemstones, and Handcrafted Shri Yantras—consecrated with authentic Kashi Mantras.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#catalog" class="btn-saffron">Explore A-Z Collection</a>
+          <a href="finder.html" class="btn-outline-gold">Find Your Ideal Ratna &amp; Rudraksha &rarr;</a>
+        </div>
+
+        <div class="hero-trust-row">
+          <div class="trust-pill">
+            <strong>100%</strong>
+            <span>IGL / Lab Certified</span>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-pill">
+            <strong>सिद्ध</strong>
+            <span>Vedic Prana Pratishtha</span>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-pill">
+            <strong>18,000+</strong>
+            <span>Devotees Guided</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image-frame">
+          <img
+            src="assets/hero-rudraksha.jpg"
+            alt="Sacred 5-Mukhi Nepal Rudraksha Mala on Saffron Silk with Brass Diya"
+            class="hero-img"
+          />
+          <div class="hero-floating-card">
+            <span class="badge-saffron">Best Seller</span>
+            <h4>Siddha 5-Mukhi Nepal Mala</h4>
+            <p>Energized for Peace, Focus &amp; Guru Kripa</p>
+            <span class="price-tag">₹2,499</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gliding Sacred Mantra Marquee -->
+  <div class="mantra-marquee" aria-hidden="true">
+    <div class="mantra-track">
+      <span>ॐ नमः शिवाय</span>
+      <span>✦</span>
+      <span>ॐ गं गणपतये नमः</span>
+      <span>✦</span>
+      <span>ॐ श्रीं ह्रीं क्लीं महालक्ष्म्यै नमः</span>
+      <span>✦</span>
+      <span>ॐ शं शनैश्चराय नमः</span>
+      <span>✦</span>
+      <span>ॐ बृं बृहस्पतये नमः</span>
+      <span>✦</span>
+      <span>ॐ नमो भगवते वासुदेवाय</span>
+      <span>✦</span>
+      <span>ॐ नमः शिवाय</span>
+      <span>✦</span>
+      <span>ॐ गं गणपतये नमः</span>
+      <span>✦</span>
+      <span>ॐ श्रीं ह्रीं क्लीं महालक्ष्म्यै नमः</span>
+      <span>✦</span>
+      <span>ॐ शं शनैश्चराय नमः</span>
+      <span>✦</span>
+      <span>ॐ बृं बृहस्पतये नमः</span>
+    </div>
+  </div>
+
+  <!-- Best Sellers Instant Strip (Right Below Hero) -->
+  <section class="catalog-section" style="padding: 36px 0 12px;">
+    <div class="container">
+      <div class="catalog-top" style="margin-bottom: 20px;">
+        <div>
+          <span class="section-kicker">सबसे ज़्यादा पसंद किए गए &bull; BEST SELLERS</span>
+          <h2 class="section-title" style="margin-bottom:0;">Shop Sacred Best Sellers</h2>
+        </div>
+        <a href="category.html?cat=all" class="btn-saffron-sm">View All 12+ Products &rarr;</a>
+      </div>
+      <div class="product-grid" id="bestSellersGrid"></div>
+    </div>
+  </section>
+
+  <section class="kx-parade" data-img="temple-havan.jpg"><div class="kx-words"><h2>ॐ नमः शिवाय<br>काशी की परंपरा, आपके घर तक</h2><a href="about.html#consultation">Free consultation</a></div></section>
+
+  <!-- Modern 2-Card Live Panchang + Talk to an Astrologer -->
+  <section class="panchang-3col-section">
+    <div class="container">
+      <div class="panchang-2col-grid">
+        <!-- Left: Live Today's Panchang -->
+        <div class="panchang-modern-card">
+          <div class="panchang-modern-head">
+            <div>
+              <h3>Today's Panchang</h3>
+              <div class="panchang-modern-sub"><span id="livePanchangDate">MONDAY, 14 DECEMBER 2026</span> &bull; Varanasi, Uttar Pradesh</div>
+              <div class="panchang-sun-inline">
+                <span><svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg> <b id="pSunrise">06:48 AM</b></span>
+                <span><svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> <b id="pSunset">05:32 PM</b></span>
+              </div>
+            </div>
+            <a href="about.html#consultation" class="btn-panchang-pill">Full panchang &rarr;</a>
+          </div>
+
+          <div class="panchang-vrat-strip">
+            <span class="vrat-chip"><svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2c1.5 2.5 3 4.2 3 6.5a3 3 0 1 1-6 0C9 6.2 10.5 4.5 12 2Z"/><path d="M5 14h14l-2 5H7l-2-5Z"/></svg> <span id="pAmanta">Margashirsha</span> <span id="pVikram">2083</span></span>
+            <span class="vrat-chip"><svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Abhijit: <span id="pAbhijit">11:54 AM – 12:42 PM</span></span>
+            <span class="vrat-chip"><svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h14M5 21h14M7 3v4a5 5 0 0 0 10 0V3M7 21v-4a5 5 0 0 1 10 0v4"/></svg> Rahu Kaal: <span id="pRahu">07:30 AM – 09:00 AM</span></span>
+            <span class="vrat-chip"><svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="m14.8 9.2-5.6 5.6m0-5.6 5.6 5.6"/></svg> <span id="pDayLord">Chandra (Moon)</span></span>
+          </div>
+
+          <div class="panchang-4col-grid">
+            <div class="panchang-4col-cell">
+              <small>TITHI</small>
+              <strong id="pTithi">Shukla Panchami</strong>
+              <span id="pKaran">Karan: Baalav</span>
+            </div>
+            <div class="panchang-4col-cell">
+              <small>NAKSHATRA</small>
+              <strong id="pNakshatra">Shravana</strong>
+              <span>Vedic Lunar Star</span>
+            </div>
+            <div class="panchang-4col-cell">
+              <small>YOGA</small>
+              <strong id="pYog">Vyaghata</strong>
+              <span id="pShaka">Shaka 1948</span>
+            </div>
+            <div class="panchang-4col-cell">
+              <small>PAKSHA</small>
+              <strong id="pPaksha">Shukla Paksha</strong>
+              <span id="pPurnimanta">Margashirsha</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Talk to an Astrologer Card -->
+        <div class="astro-talk-card">
+          <div class="astro-talk-info">
+            <span class="online-badge"><span class="online-dot"></span> FREE consultation</span>
+            <h3>Free Astrology Consultation</h3>
+            <p>Get free guidance on career, marriage, health, gemstones &amp; Rudraksha from verified Kashi experts.</p>
+            <a href="about.html#consultation" class="btn-saffron-sm" style="display:inline-block; padding:11px 24px;">Consult Free Now</a>
+          </div>
+          <div class="astro-arch-img-wrap">
+            <img src="assets/astrologer-guru.jpg" alt="Verified Kashi Vedic Astrologer" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Your Daily Horoscope (आज का राशिफल) -->
+  <section class="horoscope-section" id="horoscope">
+    <div class="container">
+      <div class="horoscope-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+          <div>
+            <span class="section-kicker" style="margin-bottom:2px;">आज का राशिफल &bull; YOUR DAILY HOROSCOPE</span>
+            <h2 class="section-title" style="font-size:1.55rem; margin-bottom:0;">Select Your Moon Sign</h2>
+          </div>
+          <a href="rashi.html" style="font-size:0.84rem; font-weight:700; color:var(--saffron-deep);">Open Full Rashi Finder &rarr;</a>
+        </div>
+
+        <div class="horo-rashi-row" id="horoRashiRow"></div>
+        <div class="horo-card-body" id="horoCardBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interleaved Gemstones & Bracelets Showcase (After Horoscope) -->
+  <section class="catalog-section" style="padding: 18px 0 28px;">
+    <div class="container">
+      <div class="catalog-top" style="margin-bottom: 20px;">
+        <div>
+          <span class="section-kicker">ग्रह शांति एवं रत्न &bull; ENERGIZED STONES &amp; BRACELETS</span>
+          <h2 class="section-title" style="margin-bottom:0;">Vedic Gemstones &amp; Healing Bracelets</h2>
+        </div>
+        <a href="category.html?cat=gemstone" class="btn-saffron-sm">Explore All Gemstones &rarr;</a>
+      </div>
+      <div class="product-grid" id="gemShowcaseGrid"></div>
+    </div>
+  </section>
+
+  <!-- Watch and Buy (Sacred Reels Section) -->
+  <section class="reels-section" id="reels">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-kicker">देखें और खरीदें &bull; WATCH AND BUY</span>
+        <h2 class="section-title">Watch &amp; Buy Sacred Reels</h2>
+        <p class="section-desc">Quick 60-second guides on X-ray authenticity tests, wearing vidhi, and Vastu placement.</p>
+      </div>
+      <div class="watch-buy-row" id="reelsGrid">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <section class="kx-parade" data-img="yantra-gems.jpg"><div class="kx-words"><h2>श्री यंत्र और वैदिक रत्न</h2><a href="category.html?cat=yantra">Explore yantras</a></div></section>
+
+  <!-- Shop By What Matters (Luxury Photo Intention Grid) -->
+  <section class="matters-section">
+    <div class="container">
+      <div class="matters-box">
+        <div class="section-header center" style="margin-bottom: 10px;">
+          <span class="section-kicker">जीवन के उद्देश्य &bull; SHOP BY WHAT MATTERS</span>
+          <h2 class="section-title">Choose Your Spiritual Intention</h2>
+          <p class="section-desc">Select what matters most in your life right now to discover Kashi-energized Vedic remedies.</p>
+        </div>
+        <div class="matters-grid matters-grid-luxury">
+          <a href="finder.html" class="matter-card-lux">
+            <img src="assets/pyrite-bracelet.jpg" alt="Wealth and Business" class="matter-thumb" />
+            <div class="matter-info">
+              <span class="matter-tag">धन-योग • WEALTH</span>
+              <strong>Wealth &amp; Business Growth</strong>
+              <span>Golden Pyrite, 7-Mukhi &amp; Shri Yantra</span>
+            </div>
+            <span class="matter-cta">Explore &rarr;</span>
+          </a>
+          <a href="finder.html" class="matter-card-lux">
+            <img src="assets/hero-rudraksha.jpg" alt="Education and Career" class="matter-thumb" />
+            <div class="matter-info">
+              <span class="matter-tag">करियर व पढ़ाई • FOCUS</span>
+              <strong>Education &amp; Career</strong>
+              <span>4-Mukhi Saraswati, 1-Mukhi &amp; Pukhraj</span>
+            </div>
+            <span class="matter-cta">Explore &rarr;</span>
+          </a>
+          <a href="finder.html" class="matter-card-lux">
+            <img src="assets/sphatik-crystal.jpg" alt="Peace and Health" class="matter-thumb" />
+            <div class="matter-info">
+              <span class="matter-tag">मानसिक शांति • CALM</span>
+              <strong>Peace &amp; Mental Health</strong>
+              <span>Himalayan Sphatik &amp; 5-Mukhi Mala</span>
+            </div>
+            <span class="matter-cta">Explore &rarr;</span>
+          </a>
+          <a href="finder.html" class="matter-card-lux">
+            <img src="assets/karungali-mala.jpg" alt="Protection and Shani Shanti" class="matter-thumb" />
+            <div class="matter-info">
+              <span class="matter-tag">रक्षा व शनि शांति • SHIELD</span>
+              <strong>Protection &amp; Shani Shanti</strong>
+              <span>Tamil Nadu Karungali &amp; Blue Sapphire</span>
+            </div>
+            <span class="matter-cta">Explore &rarr;</span>
+          </a>
+          <a href="finder.html" class="matter-card-lux">
+            <img src="assets/pukhraj-neelam.jpg" alt="Marriage and Harmony" class="matter-thumb" />
+            <div class="matter-info">
+              <span class="matter-tag">सुख-शांति • HARMONY</span>
+              <strong>Marriage &amp; Family Bliss</strong>
+              <span>Gauri Shankar &amp; Royal Navratna</span>
+            </div>
+            <span class="matter-cta">Explore &rarr;</span>
+          </a>
+          <a href="finder.html" class="matter-card-lux">
+            <img src="assets/yantra-gems.jpg" alt="Vastu and Home Temple" class="matter-thumb" />
+            <div class="matter-info">
+              <span class="matter-tag">वास्तु शुद्धि • VASTU</span>
+              <strong>Vastu &amp; Home Temple</strong>
+              <span>3D Meru Shri Yantra &amp; Kashi Puja Set</span>
+            </div>
+            <span class="matter-cta">Explore &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newly Launched / Spotlight Section (1 Large + 3 Mini) -->
+  <section class="spotlight-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">नवीनतम संग्रह &bull; NEWLY LAUNCHED SPOTLIGHT</span>
+        <h2 class="section-title">Kashi Sanctum Signature Picks</h2>
+      </div>
+      <div class="spotlight-grid">
+        <a href="product.html?id=meru-shri-yantra" class="spotlight-hero-card">
+          <img src="assets/yantra-gems.jpg" alt="3D Meru Shri Yantra" />
+          <div class="spotlight-hero-overlay">
+            <span class="badge-saffron">Purnima Consecrated</span>
+            <h3>3D Meru Shri Yantra (Panchdhatu)</h3>
+            <p style="font-size:0.88rem; color:#C4C4C4; margin-bottom:12px;">Precision-cast sacred geometry for Vastu harmony and Mahalakshmi abundance.</p>
+            <span class="btn-saffron-sm">Explore Yantra &rarr;</span>
+          </div>
+        </a>
+        <div class="spotlight-side-list">
+          <a href="product.html?id=karungali-malai" class="spotlight-mini">
+            <img src="assets/karungali-mala.jpg" alt="Original Karungali Malai" />
+            <div>
+              <span class="product-origin">Tamil Nadu • Unpolished</span>
+              <h4 style="color:#1C1C1C; font-size:0.98rem;">Original Karungali Malai</h4>
+              <strong style="color:#222222;">₹1,899</strong>
+            </div>
+          </a>
+          <a href="product.html?id=sphatik-mala" class="spotlight-mini">
+            <img src="assets/sphatik-crystal.jpg" alt="Himalayan Sphatik Mala" />
+            <div>
+              <span class="product-origin">Natural Crystal • 108 Beads</span>
+              <h4 style="color:#1C1C1C; font-size:0.98rem;">Pure Himalayan Sphatik Mala</h4>
+              <strong style="color:#222222;">₹2,199</strong>
+            </div>
+          </a>
+          <a href="product.html?id=pyrite-dhan-bracelet" class="spotlight-mini">
+            <img src="assets/pyrite-bracelet.jpg" alt="Raw Golden Pyrite Bracelet" />
+            <div>
+              <span class="product-origin">Peru Origin • Dhan-Yog</span>
+              <h4 style="color:#1C1C1C; font-size:0.98rem;">Raw Golden Pyrite Bracelet</h4>
+              <strong style="color:#222222;">₹1,699</strong>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A-to-Z Sacred Categories -->
+  <section class="categories-section" id="categories">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-kicker">सम्पूर्ण ज्योतिष संग्रह &bull; COMPLETE COLLECTION</span>
+        <h2 class="section-title">A-to-Z Sacred Categories</h2>
+        <p class="section-desc">From rare Ek-Mukhi Rudraksha to energized Shri Yantras, every piece is hand-selected by senior Jyotishacharyas.</p>
+      </div>
+
+      <div class="cat-carousel-wrap">
+        <button class="cat-arrow-btn prev" id="catPrevBtn" aria-label="Previous Categories">&lsaquo;</button>
+        <div class="category-grid category-grid-10" id="catCarouselTrack">
+        <a href="rudraksha.html" class="cat-card royal-cat">
+          <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="1.4"/><circle cx="17.6" cy="6.4" r="1.4"/><circle cx="20" cy="12" r="1.4"/><circle cx="17.6" cy="17.6" r="1.4"/><circle cx="12" cy="20" r="1.4"/><circle cx="6.4" cy="17.6" r="1.4"/><circle cx="4" cy="12" r="1.4"/><circle cx="6.4" cy="6.4" r="1.4"/></svg></div>
+          <span class="cat-hi">रुद्राक्ष संग्रह</span>
+          <h3>Nepal Rudraksha</h3>
+          <p>1 to 14 Mukhi &amp; Gauri Shankar</p>
+          <span class="cat-link">Explore &rarr;</span>
+        </a>
+
+        <a href="category.html?cat=gemstone" class="cat-card royal-cat">
+          <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3h12l4 6-10 12L2 9l4-6Z"/><path d="M2 9h20M12 21 8 9l4-6 4 6-4 12Z"/></svg></div>
+          <span class="cat-hi">वैदिक रत्न</span>
+          <h3>Vedic Gemstones</h3>
+          <p>Pukhraj, Neelam, Manik &amp; Moti</p>
+          <span class="cat-link">Explore &rarr;</span>
+        </a>
+
+        <a href="category.html?cat=bracelet" class="cat-card royal-cat">
+          <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></div>
+          <span class="cat-hi">ऊर्जा ब्रेसलेट</span>
+          <h3>Healing Bracelets</h3>
+          <p>Pyrite, Tiger Eye &amp; 7-Chakra</p>
+          <span class="cat-link">Explore &rarr;</span>
+        </a>
+
+        <a href="category.html?cat=yantra" class="cat-card royal-cat">
+          <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><polygon points="12 3 21 19 3 19"/><polygon points="12 21 21 5 3 5"/><circle cx="12" cy="12" r="2.2"/></svg></div>
+          <span class="cat-hi">सिद्ध यंत्र</span>
+          <h3>Shri Yantras</h3>
+          <p>3D Meru, Kuber &amp; Rahu Yantra</p>
+          <span class="cat-link">Explore &rarr;</span>
+        </a>
+
+        <a href="category.html?cat=yantra" class="cat-card royal-cat">
+          <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></div>
+          <span class="cat-hi">वास्तु दोष निवारण</span>
+          <h3>Vastu Remedies</h3>
+          <p>Home &amp; Office Energy Balance</p>
+          <span class="cat-link">Explore &rarr;</span>
+        </a>
+
+        <a href="category.html?cat=mala" class="cat-card royal-cat">
+          <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m12 2 6 6-2 12H8L6 8l6-6Z"/><path d="M12 2v18M6 8h12"/></svg></div>
+          <span class="cat-hi">स्फटिक व क्रिस्टल</span>
+          <h3>Crystals &amp; Stones</h3>
+          <p>Himalayan Sphatik &amp; Raw Pyrite</p>
+          <span class="cat-link">Explore &rarr;</span>
+        </a>
+
+        <a href="rashi.html" class="cat-card royal-cat">
+          <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6m0 6v6M3 12h6m6 0h6"/></svg></div>
+          <span class="cat-hi">जन्म राशि चक्र</span>
+          <h3>Rashi / Zodiac</h3>
+          <p>Mesh to Meen Personal Remedies</p>
+          <span class="cat-link">Explore &rarr;</span>
+        </a>
+
+        <a href="product.html?id=karungali-malai" class="cat-card royal-cat">
+          <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7a5 5 0 1 0 5 5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></div>
+          <span class="cat-hi">करुंगली माला</span>
+          <h3>Karungali Mala</h3>
+          <p>Tamil Nadu Ebony Protection</p>
+          <span class="cat-link">Explore &rarr;</span>
+        </a>
+
+        <a href="category.html?cat=bracelet" class="cat-card royal-cat">
+          <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21c4.5 0 7-3.5 7-7.5S15 4 12 4 5 9.5 5 13.5 7.5 21 12 21Z"/><path d="M9 12a3 3 0 1 0 6 0"/></svg></div>
+          <span class="cat-hi">आध्यात्मिक आभूषण</span>
+          <h3>Spiritual Jewellery</h3>
+          <p>Royal Navratna &amp; Silver Craft</p>
+          <span class="cat-link">Explore &rarr;</span>
+        </a>
+
+        <a href="category.html?cat=puja" class="cat-card royal-cat">
+          <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3c1.6 2.6 3 4.3 3 6.5a3 3 0 1 1-6 0C9 7.3 10.4 5.6 12 3Z"/><path d="M4 14h16l-2.5 5h-11L4 14Z"/><path d="M8 21h8"/></svg></div>
+          <span class="cat-hi">पूजा व हवन सामग्री</span>
+          <h3>Spiritual Items</h3>
+          <p>Copper Diya, Loban &amp; Gift Sets</p>
+          <span class="cat-link">Explore &rarr;</span>
+        </a>
+        </div>
+        <button class="cat-arrow-btn next" id="catNextBtn" aria-label="Next Categories">&rsaquo;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Tab Interactive Spiritual Finder Hub + AI Pandit Ji Reel -->
+  <section class="rashi-section" id="rashi-finder">
+    <div class="container">
+      <div class="rashi-box">
+        <div class="rashi-header">
+          <span class="section-kicker-light">वैदिक एवं अंक ज्योतिष केंद्र &bull; ALL-IN-ONE HOMEPAGE FINDER</span>
+          <h2>अपना रुद्राक्ष और रत्न जानें</h2>
+          <p>अपनी जानकारी भरें और बटन दबाएँ।</p>
+        </div>
+
+        <div class="hub-master-grid">
+          <div>
+            <div class="hub-tabs" id="hubTabs">
+              <button type="button" class="hub-tab active" data-hub="all"><svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 4l16 16M20 4 4 20M12 4l8 8-8 8-8-8 8-8Z"/></svg> वैदिक कुंडली व वर्षफल (Kundli)</button>
+              <button type="button" class="hub-tab" data-hub="num"><svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg> Numerology (मूलांक / भाग्यांक)</button>
+              <button type="button" class="hub-tab" data-hub="rashi"><svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="3"/></svg> Name &amp; DOB Rashi Finder</button>
+            </div>
+
+            <form class="dob-finder-form" id="homeHubForm" style="grid-template-columns: 1fr 1fr; gap: 12px;">
+              <div class="finder-field">
+                <label for="hhName">आपका नाम (Full Name)</label>
+                <input type="text" id="hhName" placeholder="e.g. Rahul Sharma" required />
+              </div>
+              <div class="finder-field">
+                <label for="hhPhone">मोबाइल / WhatsApp नंबर</label>
+                <input type="tel" id="hhPhone" placeholder="e.g. 9876543210" required />
+              </div>
+              <div class="finder-field">
+                <label for="hhDob">जन्म तिथि (Date of Birth)</label>
+                <input type="date" id="hhDob" required />
+              </div>
+              <div class="finder-field">
+                <label for="hhTime">जन्म समय (Birth Time)</label>
+                <input type="time" id="hhTime" value="08:30" />
+              </div>
+              <div class="finder-field">
+                <label for="hhPlace">जन्म स्थान (Birth Place / City)</label>
+                <input type="text" id="hhPlace" placeholder="e.g. Jaipur, Delhi, Varanasi" required />
+              </div>
+              <div class="finder-field">
+                <label for="hhPurpose">मुख्य उद्देश्य (Purpose / Work)</label>
+                <select id="hhPurpose">
+                  <option value="all">Overall Yearly Kundli</option>
+                  <option value="education">पढ़ाई व एकाग्रता (Education)</option>
+                  <option value="career">करियर व नौकरी (Career)</option>
+                  <option value="wealth">व्यापार व धन-लाभ (Wealth)</option>
+                  <option value="peace">मानसिक शांति व स्वास्थ्य (Peace)</option>
+                  <option value="protection">शनि/राहु शांति व वास्तु (Protection)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-saffron finder-submit-btn" style="grid-column: 1 / -1;">मेरी कुंडली और सुझाव देखें</button>
+              <p style="grid-column: 1 / -1; margin:0; font-size:0.8rem;">आपका नाम, नंबर और जन्म विवरण हमें भेजा जाएगा ताकि हम आपसे संपर्क कर सकें।</p>
+            </form>
+
+            <div id="homeHubResult"></div>
+          </div>
+
+          <!-- Side 9:16 AI Pandit Ji Reel -->
+          <div id="aiPanditReelSlot"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Filterable Product Catalog -->
+  <section class="catalog-section" id="catalog">
+    <div class="container">
+      <div class="catalog-top">
+        <div>
+          <span class="section-kicker">शाही संग्रह &bull; CURATED ATELIER</span>
+          <h2 class="section-title">Sacred Astrology Products</h2>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="filter-tabs" id="filterTabs">
+            <button class="filter-tab active" data-filter="all">All (12)</button>
+            <button class="filter-tab" data-filter="rudraksha">Rudraksha</button>
+            <button class="filter-tab" data-filter="mala">Malas</button>
+            <button class="filter-tab" data-filter="bracelet">Bracelets</button>
+            <button class="filter-tab" data-filter="gemstone">Gemstones</button>
+            <button class="filter-tab" data-filter="yantra">Yantras</button>
+            <button class="filter-tab" data-filter="puja">Puja &amp; Vastu</button>
+          </div>
+          <select id="sortSelect" class="sort-select" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <section class="kx-parade" data-img="karungali-mala.jpg"><div class="kx-words"><h2>करुंगली माला</h2><a href="product.html?id=karungali-malai">View mala</a></div></section>
+
+  <!-- Vedic Wisdom Videos Section (16:9 Masterclasses) -->
+  <section class="videos-section" id="videos">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-kicker">ज्योतिष ज्ञान &bull; VEDIC MASTERCLASSES</span>
+        <h2 class="section-title">Featured Astrology &amp; Ritual Videos</h2>
+        <p class="section-desc">Go inside our Kashi sanctum and learn directly from senior Jyotishacharyas.</p>
+      </div>
+      <div class="videos-grid" id="videosGrid">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Vedic Promise / Heritage Craftsmanship -->
+  <section class="promise-section" id="promise">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-kicker">वैदिक शुद्धता &bull; THE SATVIK URJA STANDARD</span>
+        <h2 class="section-title">Why Devotees Trust Our Atelier</h2>
+      </div>
+
+      <div class="promise-grid">
+        <div class="promise-card">
+          <div class="promise-num">01</div>
+          <h3>X-Ray &amp; Lab Certified</h3>
+          <p>Every Rudraksha bead and Navratna gemstone arrives with a verifiable ISO-accredited gemological certificate.</p>
+        </div>
+        <div class="promise-card">
+          <div class="promise-num">02</div>
+          <h3>Kashi Prana Pratishtha</h3>
+          <p>Before dispatch, our Acharya performs Rudrabhishekam &amp; Beej Mantra chanting in your name and Gotra.</p>
+        </div>
+        <div class="promise-card">
+          <div class="promise-num">03</div>
+          <h3>Direct Himalayan Sourcing</h3>
+          <p>Ethically sourced from high-altitude Nepal forests, Sri Lankan mines, and Tamil Nadu Karungali artisans.</p>
+        </div>
+        <div class="promise-card">
+          <div class="promise-num">04</div>
+          <h3>Royal Saffron Packaging</h3>
+          <p>Delivered in velvet-lined temple boxes with Gangajal, Kumkum, and wearing-vidhi mantra cards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kundli & Ratna Consultation Banner -->
+  <section class="consult-section" id="consultation">
+    <div class="container">
+      <div class="consult-banner">
+        <div class="consult-text">
+          <span class="badge-gold">1-ON-1 JYOTISH GUIDANCE</span>
+          <h2>Unsure Which Rudraksha or Gemstone Suits Your Kundli?</h2>
+          <p>Speak directly with our Kashi-trained Vedic Astrologers. Get a personalized Graha Dosha &amp; Ratna report tailored to your birth chart.</p>
+          <div class="consult-actions">
+            <button class="btn-saffron" id="openConsultModalBtn">Book Free 10-Min Consultation</button>
+            <span class="consult-note">Available in Hindi &amp; English</span>
+          </div>
+        </div>
+        <div class="consult-visual">
+          <img src="assets/yantra-gems.jpg" alt="Handcrafted Shri Yantra and Vedic Gemstones" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loved by Devotees Across India (4.9/5) -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-kicker">भक्तों का विश्वास &bull; SAMPLE REVIEWS</span>
+        <h2 class="section-title">What Devotees Say</h2>
+      </div>
+      <p class="sample-note">Sample reviews. Replace these with real customer reviews before launch.</p>
+      <div class="testimonials-grid">
+        <article class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Ordered the 5-Mukhi Nepal Mala &amp; Karungali Malai. Both came with IGL lab certificates and Gangajal. Truly authentic and deeply peaceful."</p>
+          <span class="testi-author">Rajeshwar Tiwari &bull; Varanasi, UP</span>
+        </article>
+        <article class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Used the Numerology &amp; Rashi Finder before buying Golden Pyrite and 7-Mukhi Rudraksha. Within weeks, business clarity improved noticeably."</p>
+          <span class="testi-author">Ananya Deshmukh &bull; Pune, MH</span>
+        </article>
+        <article class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"The 3D Meru Shri Yantra craftsmanship is royal. Packaging felt like receiving prasad directly from Kashi Vishwanath."</p>
+          <span class="testi-author">Vikramaditya Singh &bull; Jaipur, RJ</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frequently Asked Questions -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-kicker">सामान्य प्रश्न &bull; DEVOTEE FAQ</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item open">
+          <button class="faq-q">Are all Rudraksha and Gemstones 100% natural and lab-certified? <span>+</span></button>
+          <div class="faq-a">Yes. Every Nepal Rudraksha is X-Ray compartment tested and every gemstone arrives with an ISO-accredited IGL/GTL gemological certificate guaranteeing zero synthetic dye or artificial heat treatment.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How is Kashi Prana Pratishtha (Vedic Energization) performed? <span>+</span></button>
+          <div class="faq-a">Before dispatch, our Kashi-trained Acharyas perform Panchamrit Snan, Rudrabhishekam, and 108x Beej Mantra chanting in your name and Gotra (Sankalp) at no extra cost.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How do I know which Rudraksha or Gemstone suits me? <span>+</span></button>
+          <div class="faq-a">You can use our <a href="finder.html" style="color:#222222;font-weight:700;text-decoration:underline;">All-in-One Spiritual Finder</a> or <a href="numerology.html" style="color:#222222;font-weight:700;text-decoration:underline;">Numerology Calculator</a>, or book a free 10-minute Kundli consultation with our Acharya.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How long does insured delivery take across India? <span>+</span></button>
+          <div class="faq-a">Orders are energized within 24 hours and dispatched via insured express courier, reaching metro cities in 2–4 days and all India pincodes within 4–6 days.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Luxury Footer -->
+  <footer class="site-footer">
+    <div class="heritage-border" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-logo">
+          <img src="assets/satvik-urja-logo.jpg" alt="Satvik Urja Logo" class="brand-logo-img" />
+          <div class="brand-text">
+            <span class="brand-en">SATVIK URJA</span>
+            <span class="brand-hi">सात्विक ऊर्जा &bull; वैदिक ज्योतिष</span>
+          </div>
+        </div>
+        <p class="footer-about">
+          India’s premier luxury destination for authentic, energized Vedic astrology products—crafted with devotion, purity, and timeless Indian heritage.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Sacred Catalog</h4>
+        <a href="#catalog" data-footer-filter="rudraksha">Nepal Rudraksha</a>
+        <a href="#catalog" data-footer-filter="mala">Siddha Japa Malas</a>
+        <a href="#catalog" data-footer-filter="bracelet">Healing Bracelets</a>
+        <a href="#catalog" data-footer-filter="gemstone">Vedic Gemstones</a>
+        <a href="#catalog" data-footer-filter="yantra">Shri Yantras</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Devotee Care &amp; Tools</h4>
+        <a href="finder.html">All-in-One Spiritual Finder</a>
+        <a href="numerology.html">Numerology Calculator</a>
+        <a href="rashi.html">Rashi / Zodiac Finder</a>
+        <a href="about.html">About Us &amp; Consultation</a>
+        
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Receive Shubh Muhurat Updates</h4>
+        <p>Join 18,000+ seekers for Purnima alerts &amp; rare Rudraksha drops.</p>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" placeholder="Enter your email" required />
+          <button type="submit" class="btn-saffron-sm">Join</button>
+        </form>
+        <p class="newsletter-msg" id="newsletterMsg"></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Satvik Urja Vedic Atelier. Crafted with ॐ in India. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Sacred Bag (Cart Drawer) -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Sacred Shopping Bag">
+    <div class="cart-header">
+      <div>
+        <h3>Your Sacred Bag</h3>
+        <span class="cart-sub">Includes complimentary Kashi Energization</span>
+      </div>
+      <button class="close-btn" id="closeCartBtn" aria-label="Close bag">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-row">
+        <span>Vedic Prana Pratishtha</span>
+        <span class="text-saffron">FREE</span>
+      </div>
+      <div class="cart-row total">
+        <span>Total</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="btn-saffron full-width" id="checkoutBtn">Proceed to Sacred Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Quick View / Checkout / Consultation Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card" id="modalCard" role="dialog" aria-modal="true">
+      <button class="close-btn modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="site-content.js"></script><script src="content.js"></script>
+  <script src="lead.js"></script>
+  <script src="products-data.js"></script>
+  <script src="mega-menu.js"></script>
+  <script src="spiritual-fx.js"></script>
+  <script src="app.js"></script>
+  <script src="motion.js"></script><script src="fx.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

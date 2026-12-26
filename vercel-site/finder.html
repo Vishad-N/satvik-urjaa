@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="assets/satvik-urja-logo.jpg" />
+  <title>All-in-One Spiritual Item, Rudraksha &amp; Gemstone Finder | Satvik Urja सात्विक ऊर्जा</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Roboto:wght@300;400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="palette.css" />
+</head>
+<body>
+  <div class="announcement-bar">
+    <span>ॐ</span>
+    <p>100% Lab-Certified Nepal Rudraksha &amp; Vedic Gemstones &bull; Complimentary Kashi Prana Pratishtha &bull; Insured Express Delivery</p>
+    <span>ॐ</span>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Satvik Urja Home">
+        <img src="assets/satvik-urja-logo.jpg" alt="Satvik Urja Logo" class="brand-logo-img" />
+        <div class="brand-text">
+          <span class="brand-en">SATVIK URJA</span>
+          <span class="brand-hi">सात्विक ऊर्जा &bull; वैदिक ज्योतिष</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <div class="nav-item"><a href="rudraksha.html" class="nav-link">Rudraksha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a></div>
+        <div class="nav-item"><a href="category.html?cat=gemstone" class="nav-link">Energy Stones <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a></div>
+        <div class="nav-item"><a href="category.html?cat=bracelet" class="nav-link">Spiritual Jewellery <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a></div>
+        <div class="nav-item"><a href="category.html?cat=puja" class="nav-link">Gift Hampers <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a></div>
+        <div class="nav-item"><a href="about.html" class="nav-link">Support</a></div>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-trigger" id="cartTriggerBtn" aria-label="Open Sacred Bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Sacred Bag</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sub-category-bar">
+      <div class="container sub-cat-inner">
+        <a href="rudraksha.html" class="sub-cat-link">Rudraksha</a>
+        <a href="category.html?cat=gemstone" class="sub-cat-link">Gemstones</a>
+        <a href="category.html?cat=bracelet" class="sub-cat-link">Bracelets</a>
+        <a href="category.html?cat=yantra" class="sub-cat-link">Yantras</a>
+        <a href="category.html?cat=yantra" class="sub-cat-link">Vastu Remedies</a>
+        <a href="category.html?cat=mala" class="sub-cat-link">Crystals &amp; Stones</a>
+        <a href="category.html?cat=bracelet" class="sub-cat-link">Jewellery</a>
+        <a href="category.html?cat=puja" class="sub-cat-link">Spiritual Items</a>
+        <a href="about.html#consultation" class="sub-cat-link">Consultancy</a>
+        <a href="numerology.html" class="sub-cat-link">Calculators</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <span class="section-kicker-light">संपूर्ण आध्यात्मिक खोज &bull; ALL-IN-ONE VEDIC FINDER</span>
+      <h1>Find Your Ideal Rudraksha, Gemstone &amp; Spiritual Item</h1>
+      <p>अपना नाम, जन्म तिथि, काम/उद्देश्य और श्रेणी चुनें—पाएं रुद्राक्ष, रत्न, ब्रेसलेट, यंत्र, वास्तु और पूजा आइटम्स का सटीक सुझाव।</p>
+    </div>
+  </section>
+
+  <section class="rashi-section" style="padding-top: 24px;">
+    <div class="container">
+      <div class="rashi-box">
+        <form class="dob-finder-form finder-form-5" id="allFinderForm">
+          <div class="finder-field">
+            <label for="afName">आपका नाम (Name)</label>
+            <input type="text" id="afName" placeholder="e.g. Rahul Sharma" required />
+          </div>
+          <div class="finder-field">
+            <label for="afDob">जन्म तिथि (DOB)</label>
+            <input type="date" id="afDob" required />
+          </div>
+          <div class="finder-field">
+            <label for="afPurpose">उद्देश्य / काम (Purpose)</label>
+            <select id="afPurpose">
+              <option value="all">Overall Graha Balance</option>
+              <option value="education">पढ़ाई व एकाग्रता (Education)</option>
+              <option value="career">करियर व नौकरी (Career)</option>
+              <option value="wealth">व्यापार व धन-लाभ (Wealth)</option>
+              <option value="peace">मानसिक शांति व स्वास्थ्य (Peace)</option>
+              <option value="protection">शनि/राहु शांति व वास्तु (Protection)</option>
+            </select>
+          </div>
+          <div class="finder-field">
+            <label for="afCat">क्या ढूंढ रहे हैं? (Item Type)</label>
+            <select id="afCat">
+              <option value="all">All Spiritual Items</option>
+              <option value="rudraksha">Rudraksha (रुद्राक्ष)</option>
+              <option value="gemstone">Gemstones / Moti (रत्न)</option>
+              <option value="bracelet">Bracelets &amp; Jewellery</option>
+              <option value="mala">Crystals &amp; Japa Malas</option>
+              <option value="yantra">Yantras &amp; Vastu</option>
+              <option value="puja">Puja &amp; Spiritual Items</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-saffron finder-submit-btn">Find My Items</button>
+        </form>
+
+        <div id="allFinderResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog-section" style="padding-top: 10px;">
+    <div class="container">
+      <div class="catalog-top">
+        <div>
+          <span class="section-kicker">त्वरित खोज &bull; INSTANT KEYWORD SEARCH</span>
+          <h2 class="section-title">Search All Spiritual Products</h2>
+        </div>
+        <div class="catalog-controls" style="flex:1; max-width:460px;">
+          <input type="text" id="afSearchInput" class="pdp-input" placeholder="Search Rudraksha, Pukhraj, Pyrite, Yantra, Vastu, Karungali..." />
+        </div>
+      </div>
+      <div class="product-grid" id="afCatalogGrid"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="heritage-border" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-logo">
+          <img src="assets/satvik-urja-logo.jpg" alt="Satvik Urja Logo" class="brand-logo-img" />
+          <div class="brand-text">
+            <span class="brand-en">SATVIK URJA</span>
+            <span class="brand-hi">सात्विक ऊर्जा &bull; वैदिक ज्योतिष</span>
+          </div>
+        </div>
+        <p class="footer-about">India’s premier luxury destination for authentic, energized Vedic astrology products.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Categories</h4>
+        <a href="rudraksha.html">Nepal Rudraksha</a>
+        <a href="category.html?cat=gemstone">Energy Stones</a>
+        <a href="category.html?cat=bracelet">Bracelets &amp; Jewellery</a>
+        <a href="category.html?cat=yantra">Yantras &amp; Vastu</a>
+      </div>
+      <div class="footer-links">
+        <h4>Tools &amp; Support</h4>
+        <a href="finder.html">All-in-One Finder</a>
+        <a href="numerology.html">Numerology Calculator</a>
+        <a href="about.html">About Us &amp; Support</a>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Kashi Dispatch Promise</h4>
+        <p>Every order includes ISO Lab Certificate, Gangajal &amp; Mantra Vidhi Card.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Satvik Urja Vedic Atelier. Crafted with ॐ in India. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Sacred Shopping Bag">
+    <div class="cart-header">
+      <div><h3>Your Sacred Bag</h3><span class="cart-sub">Includes complimentary Kashi Energization</span></div>
+      <button class="close-btn" id="closeCartBtn" aria-label="Close bag">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-row"><span>Vedic Prana Pratishtha</span><span class="text-saffron">FREE</span></div>
+      <div class="cart-row total"><span>Total</span><span id="cartTotal">₹0</span></div>
+      <button class="btn-saffron full-width" id="checkoutBtn">Proceed to Sacred Checkout</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="site-content.js"></script><script src="content.js"></script>
+  <script src="products-data.js"></script>
+  <script src="mega-menu.js"></script>
+  <script src="spiritual-fx.js"></script>
+  <script>
+    const PRODUCTS = window.PRODUCTS || [];
+    let cart = JSON.parse(localStorage.getItem('satvikurja_cart') || '[]');
+
+    function formatINR(n) { return '₹' + n.toLocaleString('en-IN'); }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function reduceDigit(n) {
+      let v = Number(n);
+      while (v > 9) v = String(v).split('').reduce((s, d) => s + Number(d), 0);
+      return v || 1;
+    }
+
+    function renderFinderReport(name, dob, purpose, catFilter) {
+      const [y, m, d] = dob.split('-').map(Number);
+      const mulank = reduceDigit(d);
+      const bhagyank = reduceDigit(dob.replace(/-/g, '').split('').reduce((s, x) => s + Number(x), 0));
+
+      let pool = PRODUCTS.filter(p => catFilter === 'all' || p.category === catFilter);
+      if (purpose === 'education') pool.sort((a, b) => (a.id === 'char-mukhi-rudraksha' ? -1 : 1));
+      if (purpose === 'wealth') pool.sort((a, b) => (a.id === 'pyrite-dhan-bracelet' || a.id === 'meru-shri-yantra' ? -1 : 1));
+      if (purpose === 'career') pool.sort((a, b) => (a.id === 'ek-mukhi-rudraksha' || a.id === 'neelam-blue-sapphire' ? -1 : 1));
+      if (purpose === 'peace') pool.sort((a, b) => (a.id === 'sphatik-mala' || a.id === 'gauri-shankar-rudraksha' ? -1 : 1));
+      if (purpose === 'protection') pool.sort((a, b) => (a.id === 'sat-mukhi-rudraksha' || a.id === 'karungali-malai' ? -1 : 1));
+
+      const top3 = pool.slice(0, 3);
+
+      document.getElementById('allFinderResult').innerHTML = `
+        <div class="rashi-result" style="display:block;">
+          <div style="margin-bottom:14px;">
+            <span class="badge-saffron">Personalized Vedic Match &bull; ${name}</span>
+            <h3 style="color:var(--gold-light); margin:8px 0 4px;">Mulank: ${mulank} &bull; Bhagyank: ${bhagyank}</h3>
+            <p style="color:var(--text-light-muted); font-size:0.9rem;">Based on your birth date (${dob}) and intention, these energized spiritual items are ideal for you:</p>
+          </div>
+          <div class="num-cards-3">
+            ${top3.map(p => `
+              <div class="finder-rec-mini">
+                <img src="${p.image}" alt="${p.name}" />
+                <div class="finder-rec-mini-info">
+                  <small>${p.category.toUpperCase()} &bull; ${p.planet}</small>
+                  <strong>${p.name}</strong>
+                  <span style="font-size:0.82rem; font-weight:700; color:#222222;">${formatINR(p.price)}</span>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  <button class="btn-saffron-sm" onclick="buyNowFinder('${p.id}')">Buy Now</button>
+                  <a href="product.html?id=${p.id}" style="font-size:0.74rem; text-align:center; color:#1C1C1C; text-decoration:underline;">Details</a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCatalog(q = '') {
+      const query = q.trim().toLowerCase();
+      const list = PRODUCTS.filter(p =>
+        !query ||
+        p.name.toLowerCase().includes(query) ||
+        p.category.toLowerCase().includes(query) ||
+        p.planet.toLowerCase().includes(query) ||
+        p.desc.toLowerCase().includes(query)
+      );
+
+      document.getElementById('afCatalogGrid').innerHTML = list.map(p => {
+        const disc = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+        const isSaved = (window.getWishlist ? window.getWishlist() : []).includes(p.id);
+        return `
+          <article class="product-card">
+            <a href="product.html?id=${p.id}" class="product-media">
+              <img src="${p.image}" alt="${p.name}" loading="lazy" />
+              <span class="product-badge">${p.badge}</span>
+              <span class="discount-pill">-${disc}%</span>
+              <button class="wishlist-btn ${isSaved ? 'saved' : ''}" data-wish="${p.id}" onclick="event.preventDefault(); event.stopPropagation(); toggleWishlist('${p.id}', this)" title="Save to Wishlist">${isSaved ? '♥' : '♡'}</button>
+              <span class="product-planet">${p.planet}</span>
+            </a>
+            <div class="product-body">
+              <span class="product-origin">${p.origin}</span>
+              <a href="product.html?id=${p.id}"><h3 class="product-title">${p.name}</h3></a>
+              <p class="product-desc">${p.desc}</p>
+              <div class="product-price-row">
+                <span class="product-price">${formatINR(p.price)}</span>
+                <span class="product-mrp">${formatINR(p.mrp)}</span>
+              </div>
+              <div class="product-actions">
+                <button class="btn-add-cart" onclick="buyNowFinder('${p.id}')">Buy Now</button>
+                <a class="btn-quick-view" href="product.html?id=${p.id}">View Page</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.buyNowFinder = function(id) {
+      const ex = cart.find(c => c.id === id);
+      if (ex) ex.qty += 1; else cart.push({ id, qty: 1 });
+      localStorage.setItem('satvikurja_cart', JSON.stringify(cart));
+      renderCart();
+      document.getElementById('cartDrawer').classList.add('open');
+      document.getElementById('cartBackdrop').classList.add('open');
+      showToast('Added to Sacred Bag!');
+    };
+
+    function renderCart() {
+      document.getElementById('cartCount').textContent = cart.reduce((s, c) => s + c.qty, 0);
+      const itemsEl = document.getElementById('cartItems');
+      if (!cart.length) {
+        itemsEl.innerHTML = `<div class="cart-empty"><p style="font-size:2rem;">ॐ</p><h4>Your Sacred Bag is Empty</h4></div>`;
+        document.getElementById('cartTotal').textContent = '₹0';
+        return;
+      }
+      let total = 0;
+      itemsEl.innerHTML = cart.map(e => {
+        const p = PRODUCTS.find(x => x.id === e.id);
+        if (!p) return '';
+        total += p.price * e.qty;
+        return `<div class="cart-item"><img src="${p.image}" alt="${p.name}" /><div><h4>${p.name}</h4><div class="cart-item-price">${formatINR(p.price)} &times; ${e.qty}</div></div></div>`;
+      }).join('');
+      document.getElementById('cartTotal').textContent = formatINR(total);
+    }
+
+    document.getElementById('allFinderForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('afName').value.trim();
+      const dob = document.getElementById('afDob').value;
+      const purpose = document.getElementById('afPurpose').value;
+      const cat = document.getElementById('afCat').value;
+      renderFinderReport(name, dob, purpose, cat);
+      showToast(`Namaste ${name}! Your personalized spiritual items are ready.`);
+    });
+
+    document.getElementById('afSearchInput').addEventListener('input', e => renderCatalog(e.target.value));
+    document.getElementById('cartTriggerBtn').addEventListener('click', () => {
+      document.getElementById('cartDrawer').classList.add('open');
+      document.getElementById('cartBackdrop').classList.add('open');
+    });
+    document.getElementById('closeCartBtn').addEventListener('click', () => {
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('cartBackdrop').classList.remove('open');
+    });
+    document.getElementById('cartBackdrop').addEventListener('click', () => {
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('cartBackdrop').classList.remove('open');
+    });
+
+    renderFinderReport('Aarav Sharma', '1996-08-14', 'all', 'all');
+    renderCatalog();
+    renderCart();
+  </script>
+  <script src="motion.js"></script><script src="fx.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

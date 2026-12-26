@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="assets/satvik-urja-logo.jpg" />
+  <title>Vedic Numerology Calculator (मूलांक व भाग्यांक) | Satvik Urja सात्विक ऊर्जा</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Roboto:wght@300;400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .loshu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 64px);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .loshu-cell {
+      height: 58px;
+      border-radius: 8px;
+      border: 1px solid rgba(244, 219, 24, 0.35);
+      background: rgba(255, 255, 255, 0.05);
+      display: grid;
+      place-items: center;
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-light-muted);
+    }
+    .loshu-cell.present {
+      background: linear-gradient(135deg, rgba(244, 219, 24, 0.28), rgba(244, 219, 24, 0.25));
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      box-shadow: 0 4px 14px rgba(244, 219, 24, 0.25);
+    }
+    .num-report-top {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 26px;
+    }
+    .num-cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 860px) {
+      .num-report-top, .num-cards-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="palette.css" />
+</head>
+<body>
+  <div class="announcement-bar">
+    <span>ॐ</span>
+    <p>100% Lab-Certified Nepal Rudraksha &amp; Vedic Gemstones &bull; Complimentary Kashi Prana Pratishtha &bull; Insured Express Delivery</p>
+    <span>ॐ</span>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Satvik Urja Home">
+        <img src="assets/satvik-urja-logo.jpg" alt="Satvik Urja Logo" class="brand-logo-img" />
+        <div class="brand-text">
+          <span class="brand-en">SATVIK URJA</span>
+          <span class="brand-hi">सात्विक ऊर्जा &bull; वैदिक ज्योतिष</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <div class="nav-item"><a href="rudraksha.html" class="nav-link">Rudraksha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a></div>
+        <div class="nav-item"><a href="category.html?cat=gemstone" class="nav-link">Energy Stones <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a></div>
+        <div class="nav-item"><a href="category.html?cat=bracelet" class="nav-link">Spiritual Jewellery <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a></div>
+        <div class="nav-item"><a href="category.html?cat=puja" class="nav-link">Gift Hampers <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a></div>
+        <div class="nav-item"><a href="about.html" class="nav-link">Support</a></div>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-trigger" id="cartTriggerBtn" aria-label="Open Sacred Bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Sacred Bag</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sub-category-bar">
+      <div class="container sub-cat-inner">
+        <a href="rudraksha.html" class="sub-cat-link">Rudraksha</a>
+        <a href="category.html?cat=gemstone" class="sub-cat-link">Gemstones</a>
+        <a href="category.html?cat=bracelet" class="sub-cat-link">Bracelets</a>
+        <a href="category.html?cat=yantra" class="sub-cat-link">Yantras</a>
+        <a href="category.html?cat=yantra" class="sub-cat-link">Vastu Remedies</a>
+        <a href="category.html?cat=mala" class="sub-cat-link">Crystals &amp; Stones</a>
+        <a href="category.html?cat=bracelet" class="sub-cat-link">Jewellery</a>
+        <a href="category.html?cat=puja" class="sub-cat-link">Spiritual Items</a>
+        <a href="about.html#consultation" class="sub-cat-link">Consultancy</a>
+        <a href="numerology.html" class="sub-cat-link" style="color:#F4DB18;">Calculators</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <span class="section-kicker-light">अंक ज्योतिष विज्ञान &bull; VEDIC NUMEROLOGY</span>
+      <h1>Mulank, Bhagyank &amp; Spiritual Item Finder</h1>
+      <p>अपनी जन्म तिथि और नाम दर्ज करें—जानें आपका मूलांक, भाग्यांक, नामांक, लो-शु ग्रिड और आपके लिए सबसे शुभ आध्यात्मिक उपाय।</p>
+    </div>
+  </section>
+
+  <section class="rashi-section" style="padding-top: 22px;">
+    <div class="container">
+      <div class="rashi-box">
+        <form class="dob-finder-form" id="numForm" style="grid-template-columns: 1.2fr 1fr auto;">
+          <div class="finder-field">
+            <label for="numName">आपका पूरा नाम (Full Name)</label>
+            <input type="text" id="numName" placeholder="e.g. Rohan Verma" required />
+          </div>
+          <div class="finder-field">
+            <label for="numDob">जन्म तिथि (Date of Birth)</label>
+            <input type="date" id="numDob" required />
+          </div>
+          <button type="submit" class="btn-saffron finder-submit-btn">Calculate Numerology</button>
+        </form>
+
+        <div id="numOutput">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="heritage-border" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-logo">
+          <img src="assets/satvik-urja-logo.jpg" alt="Satvik Urja Logo" class="brand-logo-img" />
+          <div class="brand-text">
+            <span class="brand-en">SATVIK URJA</span>
+            <span class="brand-hi">सात्विक ऊर्जा &bull; वैदिक ज्योतिष</span>
+          </div>
+        </div>
+        <p class="footer-about">India’s premier luxury destination for authentic, energized Vedic astrology products.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Calculators</h4>
+        <a href="numerology.html">Numerology (Mulank / Bhagyank)</a>
+        <a href="rashi.html">Rashi &amp; Gemstone Finder</a>
+        <a href="rudraksha.html">Rudraksha Purpose Finder</a>
+      </div>
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="category.html?cat=all">All Products</a>
+        <a href="about.html">About Us &amp; Support</a>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Kashi Dispatch Promise</h4>
+        <p>Every order includes ISO Lab Certificate, Gangajal &amp; Mantra Vidhi Card.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Satvik Urja Vedic Atelier. Crafted with ॐ in India. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Sacred Shopping Bag">
+    <div class="cart-header">
+      <div><h3>Your Sacred Bag</h3><span class="cart-sub">Includes complimentary Kashi Energization</span></div>
+      <button class="close-btn" id="closeCartBtn" aria-label="Close bag">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-row"><span>Vedic Prana Pratishtha</span><span class="text-saffron">FREE</span></div>
+      <div class="cart-row total"><span>Total</span><span id="cartTotal">₹0</span></div>
+      <button class="btn-saffron full-width" id="checkoutBtn">Proceed to Sacred Checkout</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="site-content.js"></script><script src="content.js"></script>
+  <script src="products-data.js"></script>
+  <script src="mega-menu.js"></script>
+  <script src="spiritual-fx.js"></script>
+  <script>
+    const PRODUCTS = window.PRODUCTS || [];
+    let cart = JSON.parse(localStorage.getItem('satvikurja_cart') || '[]');
+
+    const CHALDEAN = {
+      a:1,i:1,j:1,q:1,y:1, b:2,k:2,r:2, c:3,g:3,l:3,s:3, d:4,m:4,t:4,
+      e:5,h:5,n:5,x:5, u:6,v:6,w:6, o:7,z:7, f:8,p:8
+    };
+
+    const NUM_PROFILES = {
+      1: { planet:'Surya (Sun)', luckyDay:'Sunday', color:'Saffron & Gold', desc:'Natural born leader with strong willpower and royal ambition.', item1:'ek-mukhi-rudraksha', item2:'tiger-eye-rudraksha-bracelet', item3:'meru-shri-yantra' },
+      2: { planet:'Chandra (Moon)', luckyDay:'Monday', color:'Pearl White & Silver', desc:'Intuitive, creative, and deeply empathetic soul seeking mental peace.', item1:'sphatik-mala', item2:'gauri-shankar-rudraksha', item3:'kashi-puja-box' },
+      3: { planet:'Guru (Jupiter)', luckyDay:'Thursday', color:'Yellow & Saffron', desc:'Wise, optimistic, and knowledge-driven—blessed for teaching & growth.', item1:'ceylon-pukhraj', item2:'panch-mukhi-nepal-mala', item3:'meru-shri-yantra' },
+      4: { planet:'Rahu', luckyDay:'Saturday', color:'Earthy & Gold', desc:'Unconventional thinker and innovator who achieves sudden breakthroughs.', item1:'tiger-eye-rudraksha-bracelet', item2:'karungali-malai', item3:'sat-mukhi-rudraksha' },
+      5: { planet:'Budh (Mercury)', luckyDay:'Wednesday', color:'Emerald Green & Gold', desc:'Sharp communicator, agile business mind, and magnet for opportunities.', item1:'pyrite-dhan-bracelet', item2:'char-mukhi-rudraksha', item3:'meru-shri-yantra' },
+      6: { planet:'Shukra (Venus)', luckyDay:'Friday', color:'Ivory & Rose Gold', desc:'Lover of beauty, luxury, harmony, and magnetic abundance.', item1:'sphatik-mala', item2:'navratna-luxury-bracelet', item3:'meru-shri-yantra' },
+      7: { planet:'Ketu', luckyDay:'Tuesday / Thursday', color:'Saffron & Sand', desc:'Deep spiritual seeker with strong research and mystical intuition.', item1:'navratna-luxury-bracelet', item2:'panch-mukhi-nepal-mala', item3:'kashi-puja-box' },
+      8: { planet:'Shani (Saturn)', luckyDay:'Saturday', color:'Royal Blue & Black', desc:'Disciplined karmic achiever destined for lasting authority and wealth.', item1:'neelam-blue-sapphire', item2:'sat-mukhi-rudraksha', item3:'karungali-malai' },
+      9: { planet:'Mangal (Mars)', luckyDay:'Tuesday', color:'Deep Saffron & Crimson', desc:'Fearless, energetic, and protective warrior with immense drive.', item1:'karungali-malai', item2:'tiger-eye-rudraksha-bracelet', item3:'ek-mukhi-rudraksha' }
+    };
+
+    function reduceDigit(n) {
+      let val = Number(n);
+      while (val > 9) val = String(val).split('').reduce((s, d) => s + Number(d), 0);
+      return val || 1;
+    }
+
+    function formatINR(n) { return '₹' + n.toLocaleString('en-IN'); }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function renderNumerologyReport(name, dob) {
+      const [y, m, d] = dob.split('-').map(Number);
+      const mulank = reduceDigit(d);
+      const bhagyank = reduceDigit(dob.replace(/-/g, '').split('').reduce((s, x) => s + Number(x), 0));
+      const nameSum = (name || '').toLowerCase().split('').reduce((s, ch) => s + (CHALDEAN[ch] || 0), 0);
+      const naamank = reduceDigit(nameSum);
+
+      const mProf = NUM_PROFILES[mulank];
+      const bProf = NUM_PROFILES[bhagyank];
+      const digitsInDob = dob.replace(/-/g, '').split('').map(Number);
+      const loShuOrder = [4, 9, 2, 3, 5, 7, 8, 1, 6];
+
+      const recProducts = [mProf.item1, mProf.item2, mProf.item3]
+        .map(id => PRODUCTS.find(p => p.id === id))
+        .filter(Boolean);
+
+      document.getElementById('numOutput').innerHTML = `
+        <div class="rashi-result" style="display:block;">
+          <div class="num-report-top">
+            <div>
+              <span class="badge-saffron">Vedic Numerology Report &bull; ${name}</span>
+              <h3 style="color:var(--gold-light); font-size:1.35rem; margin:8px 0;">
+                मूलांक (Mulank): ${mulank} &bull; भाग्यांक (Bhagyank): ${bhagyank} &bull; नामांक: ${naamank}
+              </h3>
+              <p style="color:var(--text-light-muted); margin-bottom:14px;">${mProf.desc}</p>
+              <div class="finder-stats-row">
+                <div class="finder-stat-box"><span>Mulank ${mulank} Swami</span><strong>${mProf.planet}</strong></div>
+                <div class="finder-stat-box"><span>Bhagyank ${bhagyank} Swami</span><strong>${bProf.planet}</strong></div>
+                <div class="finder-stat-box"><span>Shubh Day &amp; Color</span><strong>${mProf.luckyDay}</strong></div>
+              </div>
+            </div>
+            <div>
+              <span style="font-size:0.78rem; color:var(--gold-light); font-weight:700;">LO-SHU VEDIC NUMBER GRID</span>
+              <div class="loshu-grid">
+                ${loShuOrder.map(num => {
+                  const count = digitsInDob.filter(x => x === num).length;
+                  return `<div class="loshu-cell ${count ? 'present' : ''}">${count ? String(num).repeat(count) : '–'}</div>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <h4 style="color:var(--gold-light); margin-bottom:12px;">आपके मूलांक (${mulank}) व भाग्यांक (${bhagyank}) के लिए शुभ आध्यात्मिक आइटम्स:</h4>
+          <div class="num-cards-3">
+            ${recProducts.map(p => `
+              <div class="finder-rec-mini">
+                <img src="${p.image}" alt="${p.name}" />
+                <div class="finder-rec-mini-info">
+                  <small>${p.planet}</small>
+                  <strong>${p.name}</strong>
+                  <span style="font-size:0.82rem; font-weight:700; color:#222222;">${formatINR(p.price)}</span>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  <button class="btn-saffron-sm" onclick="buyNowNum('${p.id}')">Buy Now</button>
+                  <a href="product.html?id=${p.id}" style="font-size:0.74rem; text-align:center; color:#1C1C1C; text-decoration:underline;">Details</a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    window.buyNowNum = function(id) {
+      const ex = cart.find(c => c.id === id);
+      if (ex) ex.qty += 1; else cart.push({ id, qty: 1 });
+      localStorage.setItem('satvikurja_cart', JSON.stringify(cart));
+      renderCart();
+      document.getElementById('cartDrawer').classList.add('open');
+      document.getElementById('cartBackdrop').classList.add('open');
+      showToast('Added to Sacred Bag!');
+    };
+
+    function renderCart() {
+      document.getElementById('cartCount').textContent = cart.reduce((s, c) => s + c.qty, 0);
+      const itemsEl = document.getElementById('cartItems');
+      if (!cart.length) {
+        itemsEl.innerHTML = `<div class="cart-empty"><p style="font-size:2rem;">ॐ</p><h4>Your Sacred Bag is Empty</h4></div>`;
+        document.getElementById('cartTotal').textContent = '₹0';
+        return;
+      }
+      let total = 0;
+      itemsEl.innerHTML = cart.map(e => {
+        const p = PRODUCTS.find(x => x.id === e.id);
+        if (!p) return '';
+        total += p.price * e.qty;
+        return `<div class="cart-item"><img src="${p.image}" alt="${p.name}" /><div><h4>${p.name}</h4><div class="cart-item-price">${formatINR(p.price)} &times; ${e.qty}</div></div></div>`;
+      }).join('');
+      document.getElementById('cartTotal').textContent = formatINR(total);
+    }
+
+    document.getElementById('numForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('numName').value.trim();
+      const dob = document.getElementById('numDob').value;
+      if (!name || !dob) return;
+      renderNumerologyReport(name, dob);
+      showToast(`Namaste ${name}! Numerology report & spiritual items ready.`);
+    });
+
+    document.getElementById('cartTriggerBtn').addEventListener('click', () => {
+      document.getElementById('cartDrawer').classList.add('open');
+      document.getElementById('cartBackdrop').classList.add('open');
+    });
+    document.getElementById('closeCartBtn').addEventListener('click', () => {
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('cartBackdrop').classList.remove('open');
+    });
+    document.getElementById('cartBackdrop').addEventListener('click', () => {
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('cartBackdrop').classList.remove('open');
+    });
+
+    // Default sample report on load
+    renderNumerologyReport('Aarav Sharma', '1996-08-14');
+    renderCart();
+  </script>
+  <script src="motion.js"></script><script src="fx.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>
