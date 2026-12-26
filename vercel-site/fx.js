@@ -365,4 +365,14 @@
       bag.animate([{ scale: 1 }, { scale: 1.3 }, { scale: 0.92 }, { scale: 1 }], { duration: 420 });
     };
   }, true);
+
+  // consultation banner: the Kundli draws itself once, when it is first seen
+  const kundli = document.querySelector('.kundli');
+  if (kundli && !still) {
+    kundli.classList.add('wait');
+    new IntersectionObserver((es, io) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      kundli.classList.remove('wait'); io.disconnect();
+    }, { threshold: 0.3 }).observe(kundli);
+  }
 })();

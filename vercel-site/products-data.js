@@ -564,6 +564,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   applyBannerMedia('.hero-image-frame', s.heroMedia);
+  // a photo or video chosen in the admin panel replaces the Kundli drawing
+  if (s.consultMedia) document.querySelector('.consult-visual .kundli')?.remove();
   applyBannerMedia('.consult-visual', s.consultMedia);
   applyBannerMedia('.spotlight-hero-card', s.spotMedia);
   if (s.pdpBannerMedia) {
