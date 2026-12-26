@@ -30,8 +30,6 @@ body{background:var(--iv)}
 .hero-trust-row{border-color:#FAE45A!important}
 .hero .trust-pill strong{color:var(--m)!important}.hero .trust-pill span{color:#626262!important}
 .hero-bg-mandala{opacity:.6!important}
-.hero-image-frame{border-radius:999px 999px 20px 20px!important;padding:10px!important;background:#FFFFFF!important;box-shadow:0 30px 70px rgba(50, 50, 50,.22)!important}
-.hero-image-frame .hero-img{border-radius:999px 999px 12px 12px!important}
 .hero-visual{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s}
 
 .page-banner{background:linear-gradient(180deg,#F6F6F7,#FFFFFF)!important}
@@ -275,38 +273,57 @@ body{background:var(--iv)}
 }
 
 /* ---------- home hero: dark and dynamic ---------- */
-.hero{background:radial-gradient(60% 80% at 76% 45%,rgba(244, 219, 24,.10) 0,rgba(244, 219, 24,0) 100%),linear-gradient(120deg,#121212,#252525 55%,#151515)!important;color:#1C1C1C!important;overflow:hidden}
-.hero .havan-embers-canvas{opacity:1}
-.hero-bg-mandala{opacity:.3!important}
-.hero-eyebrow{background:rgba(250, 228, 90,.12)!important;color:#F4DB18!important;border:1px solid rgba(250, 228, 90,.45)!important}
+.hero{background:radial-gradient(46% 62% at 76% 42%,rgba(244, 219, 24,.13) 0,rgba(244, 219, 24,0) 100%),radial-gradient(70% 90% at 50% 120%,rgba(0, 0, 0,.55) 0,rgba(0, 0, 0,0) 100%),linear-gradient(120deg,#131312,#22211D 55%,#141413)!important;color:#1C1C1C!important;overflow:hidden}
+.hero .havan-embers-canvas{opacity:.35}
+.hero-bg-mandala{opacity:.12!important}
+.hero-eyebrow{background:rgba(255, 255, 255,.05)!important;color:#F4DB18!important;border:1px solid rgba(250, 228, 90,.28)!important}
 .hero-title{color:#FFFFFF!important}
-.hero-title .text-gold-gradient{display:inline-block;background:linear-gradient(100deg,#F4DB18 25%,#FFF6B8 45%,#F4DB18 65%) 0 0/250% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;animation:kxf-gold 3.5s linear infinite}
+.hero-title .text-gold-gradient{display:inline-block}
 .hero-subtitle{color:#D8D8D8!important}
-.hero .btn-saffron{animation:kx-pulse 2s infinite}
+/* one quiet, solid button: no pulse and no moving shine */
+.hero .btn-saffron{animation:none!important;background:linear-gradient(180deg,#F9E54A,#EFD411)!important;box-shadow:inset 0 1px 0 rgba(255, 255, 255,.55),0 10px 24px -10px rgba(244, 219, 24,.55)!important}
+.hero .btn-saffron::before,.hero .btn-saffron::after{display:none!important}
+.hero .btn-saffron,.hero .btn-outline-gold{transition:transform .16s cubic-bezier(.23,1,.32,1),border-color .2s ease,color .2s ease,filter .2s ease!important}
+.hero .btn-saffron:active,.hero .btn-outline-gold:active{transform:scale(.97)!important}
+@media(hover:hover) and (pointer:fine){.hero .btn-saffron:hover{filter:brightness(1.05)}}
+.hero a:focus-visible,.hero button:focus-visible{outline:2px solid #FFFFFF!important;outline-offset:3px}
 .hero .btn-outline-gold{color:#F4DB18!important;border-color:#FAE45A!important}
-.hero-trust-row{border-color:rgba(250, 228, 90,.3)!important}
+.hero-trust-row{border-color:rgba(255, 255, 255,.12)!important}
 .hero .trust-pill strong{color:#F4DB18!important;font-variant-numeric:tabular-nums}.hero .trust-pill span{color:#C5C5C5!important}
-.hero .trust-divider{background:rgba(250, 228, 90,.3)!important}
+.hero .trust-divider{background:rgba(255, 255, 255,.14)!important}
 .hero-visual{position:relative}
-.hero-image-frame{position:relative;background:linear-gradient(160deg,#FAE45A,#D9BE00,#FAE45A)!important;padding:4px!important;box-shadow:0 30px 70px rgba(0, 0, 0,.55),0 0 60px rgba(244, 219, 24,.35)!important}
-.hero-image-frame .kxh-shot{opacity:0;transform:scale(1.18);transition:opacity .9s,transform 5s ease-out,clip-path 1s cubic-bezier(.7,0,.2,1);clip-path:circle(0 at 50% 60%)}
-.kxh-stage{position:relative;overflow:hidden;border-radius:999px 999px 12px 12px;background:#151515}
-.kxh-stage .kxh-shot{display:block;width:100%}
+/* The photo sits in a rounded case: a fine gold edge, a dark mount, then the picture.
+   The inner corner is the outer one less the mount, so both curves run parallel. */
+.hero-image-frame{--case:28px;--mount:9px;position:relative;border:1px solid transparent!important;border-radius:var(--case)!important;padding:var(--mount)!important;background:linear-gradient(160deg,#2A2925,#171716) padding-box,linear-gradient(145deg,rgba(255, 246, 184,.85),rgba(244, 219, 24,.22) 32%,rgba(255, 255, 255,.1) 62%,rgba(244, 219, 24,.6)) border-box!important;box-shadow:inset 0 1px 0 rgba(255, 255, 255,.08),0 2px 6px rgba(0, 0, 0,.35),0 40px 80px -24px rgba(0, 0, 0,.75)!important}
+.hero-image-frame:hover{transform:none!important}
+.hero-image-frame .hero-img,.hero-image-frame>video,.kxh-stage{border-radius:calc(var(--case) - var(--mount))!important}
+.hero-image-frame .hero-img,.hero-image-frame>video{display:block;width:100%;aspect-ratio:1/.97;object-fit:cover}
+.kxh-stage{position:relative;overflow:hidden;isolation:isolate;background:#151515}
+.kxh-stage::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255, 255, 255,.07),rgba(255, 255, 255,0) 22%,rgba(0, 0, 0,0) 58%,rgba(0, 0, 0,.38));box-shadow:inset 0 0 0 1px rgba(255, 255, 255,.1)}
+/* The new photo fades in over the old one, which stays until it is covered. */
+.hero-image-frame .kxh-shot{opacity:0;transform:scale(1.06);transition:opacity 0s .9s,transform 0s .9s}
 .kxh-stage .kxh-shot:not(:first-child){position:absolute;inset:0;height:100%;object-fit:cover}
-.hero-image-frame .kxh-shot.on{opacity:1;transform:scale(1);clip-path:circle(120% at 50% 60%);z-index:1}
+.hero-image-frame .kxh-shot.on{opacity:1;transform:scale(1);z-index:1;transition:opacity .9s cubic-bezier(.23,1,.32,1),transform 6s cubic-bezier(.23,1,.32,1)}
 .hero-image-frame .hero-floating-card{z-index:3}
-@media(max-width:900px){.hero-image-frame .hero-floating-card{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;margin:8px 0 0!important;width:auto!important;max-width:none!important}}
-.hero-floating-card .price-tag em{font-style:normal;font-size:.75rem;background:#1E8E4E;color:#FFFFFF;border-radius:999px;padding:2px 8px;margin-left:8px}
+.hero-image-frame .hero-floating-card{border:0!important;border-radius:18px!important;padding:16px 18px!important;box-shadow:0 0 0 1px rgba(0, 0, 0,.06),0 24px 48px -16px rgba(0, 0, 0,.6)!important}
+@media(max-width:900px){.hero-image-frame .hero-floating-card{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;margin:var(--mount) 0 0!important;border-radius:calc(var(--case) - var(--mount))!important;translate:none!important;width:auto!important;max-width:none!important}}
+.hero-floating-card .price-tag{font-variant-numeric:tabular-nums}
+.hero-floating-card .price-tag em{font-style:normal;font-size:.75rem;background:#E7F4EC;color:#17693A;border-radius:999px;padding:3px 8px;margin-left:8px}
 .kxh-go{display:block;margin-top:6px;font-weight:700;color:#222222}
-.kxh-halo{position:absolute;left:50%;top:44%;width:122%;aspect-ratio:1;margin:-61% 0 0 -61%;border-radius:50%;background:repeating-conic-gradient(rgba(250, 228, 90,.85) 0 1deg,transparent 1deg 6deg);-webkit-mask:radial-gradient(circle,transparent 66%,#000000 66.5% 68.5%,transparent 69%);mask:radial-gradient(circle,transparent 66%,#000000 66.5% 68.5%,transparent 69%);animation:kx-spin 40s linear infinite;pointer-events:none}
+/* soft light behind the case */
+.kxh-halo{position:absolute;inset:-12% -10%;background:radial-gradient(closest-side,rgba(244, 219, 24,.2),rgba(244, 219, 24,.05) 60%,rgba(244, 219, 24,0));pointer-events:none}
 .kxh-thumbs{display:flex;justify-content:center;gap:10px;margin-top:16px;position:relative;z-index:3}
-.kxh-thumbs button{width:56px;height:56px;border-radius:14px;padding:0;border:2px solid rgba(250, 228, 90,.3);background:none;cursor:pointer;overflow:hidden;position:relative;opacity:.6;transition:.3s}
-.kxh-thumbs img{width:100%;height:100%;object-fit:cover}
-.kxh-thumbs button.on{opacity:1;border-color:#FAE45A;scale:1.15;box-shadow:0 0 18px rgba(244, 219, 24,.7)}
-.kxh-thumbs i{position:absolute;left:0;bottom:0;height:4px;width:0;background:#F4DB18}
-.kxh-thumbs button.on i{animation:kxs-time 4.5s linear forwards}
+.kxh-thumbs button{width:56px;height:56px;border-radius:14px;padding:3px;border:1px solid rgba(255, 255, 255,.16);background:none;cursor:pointer;overflow:hidden;position:relative;opacity:.62;transition:opacity .2s ease,border-color .2s ease,transform .16s cubic-bezier(.23,1,.32,1)}
+.kxh-thumbs img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px}
+.kxh-thumbs button.on{opacity:1;border-color:#F4DB18}
+.kxh-thumbs button:active{transform:scale(.95)}
+@media(hover:hover) and (pointer:fine){.kxh-thumbs button:hover{opacity:1}}
+.kxh-thumbs i{position:absolute;left:3px;right:3px;bottom:3px;height:3px;border-radius:0 0 10px 10px;background:#F4DB18;transform:scaleX(0);transform-origin:left}
+.kxh-thumbs button.on i{animation:kxh-time 6s linear forwards}
+@keyframes kxh-time{to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.hero-image-frame .kxh-shot,.hero-image-frame .kxh-shot.on{transform:none;transition:opacity .2s ease}.kxh-thumbs button.on i{animation:none;transform:none}.hero-visual{transform:none}}
 @media(max-width:760px){
- .kxh-halo{width:112%;margin:-56% 0 0 -56%}
+ .hero-image-frame{--case:22px;--mount:7px}
  .kxh-thumbs{gap:8px}.kxh-thumbs button{width:48px;height:48px}
 }
 

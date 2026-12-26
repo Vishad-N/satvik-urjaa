@@ -174,7 +174,7 @@
         const price = el('span', 'price-tag', money(p.price));
         if (off(p)) price.append(el('em', '', `${off(p)}% OFF`));
         card.replaceChildren(el('span', 'badge-saffron', p.badge || 'Featured'), el('h4', '', p.name), el('p', '', p.origin || ''), price, link);
-        if (!still) card.animate([{ opacity: 0, transform: 'translateX(-40px) scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.2,.9,.2,1.2)' });
+        if (!still) card.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.23,1,.32,1)' });
       }
     }
     go(0);
@@ -184,7 +184,7 @@
         go(now + 1);
         if (line) {
           line.textContent = lines[++turn % lines.length];
-          line.animate([{ opacity: 0, translate: '0 60%', filter: 'blur(8px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0)' }], { duration: 700, easing: 'cubic-bezier(.2,.9,.2,1)' });
+          line.animate([{ opacity: 0, translate: '0 24%', filter: 'blur(4px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0)' }], { duration: 480, easing: 'cubic-bezier(.23,1,.32,1)' });
         }
       });
     }
