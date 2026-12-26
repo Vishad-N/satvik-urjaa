@@ -813,105 +813,60 @@ if (faqListEl) {
 }
 
 
-// Live Daily Panchang Engine (Auto-updates daily + fetches live Sun timings from internet)
-(async function updateDailyPanchang() {
-  const liveDateEl = document.getElementById('livePanchangDate');
-  if (!liveDateEl) return;
+// Today's Panchang for Varanasi, calculated in panchang.js. All times are Indian time.
+(function dailyPanchang() {
+  if (!document.getElementById('livePanchangDate')) return;
+  const DAY_LORDS = ['Surya (Sun)', 'Chandra (Moon)', 'Mangal (Mars)', 'Budh (Mercury)', 'Guru (Jupiter)', 'Shukra (Venus)', 'Shani (Saturn)'];
+  const put = (id, text) => { document.getElementById(id).textContent = text; };
+  const india = (ms, options) => new Date(ms).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', ...options });
+  // Half a minute more, because the time format cuts seconds off
+  const clock = (ms) => india(ms + 30000, { hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase();
+  const range = ([from, to]) => `${clock(from)} – ${clock(to)}`;
+  let today;
 
-  const now = new Date();
-  liveDateEl.textContent = now.toLocaleDateString('en-IN', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  });
-
-  // Astronomical Panchang Calculation for current date
-  const jd = now.getTime() / 86400000 + 2440587.5;
-  const d = jd - 2451545.0;
-  const sunLon = (280.460 + 0.9856474 * d + 1.915 * Math.sin(((357.528 + 0.9856003 * d) * Math.PI) / 180)) % 360;
-  const moonLon = (218.316 + 13.176396 * d) % 360;
-  const norm = (x) => ((x % 360) + 360) % 360;
-  const diff = norm(moonLon - sunLon);
-
-  const tithiNum = Math.floor(diff / 12) + 1; // 1..30
-  const isShukla = tithiNum <= 15;
-  const tithiNames = ['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Saptami','Ashtami','Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi','Purnima','Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Saptami','Ashtami','Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi','Amavasya'];
-  const nakshatras = ['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
-  const yogas = ['Vishkambha','Priti','Ayushman','Saubhagya','Shobhana','Atiganda','Sukarma','Dhriti','Shoola','Ganda','Vriddhi','Dhruva','Vyaghata','Harshana','Vajra','Siddhi','Vyatipata','Variyan','Parigha','Shiva','Siddha','Sadhya','Shubha','Shukla','Brahma','Indra','Vaidhriti'];
-  const karans = ['Bava','Balava','Kaulava','Taitila','Garaja','Vanija','Vishti'];
-  const months = ['Pausha','Magha','Phalguna','Chaitra','Vaishakha','Jyeshtha','Ashadha','Shravana','Bhadrapada','Ashwin','Kartika','Margashirsha'];
-  const rahuByDay = ['04:30 PM – 06:00 PM','07:30 AM – 09:00 AM','03:00 PM – 04:30 PM','12:00 PM – 01:30 PM','01:30 PM – 03:00 PM','10:30 AM – 12:00 PM','09:00 AM – 10:30 AM'];
-  const dayLords = ['Surya (Sun)','Chandra (Moon)','Mangal (Mars)','Budh (Mercury)','Guru (Jupiter)','Shukra (Venus)','Shani (Saturn)'];
-
-  const nakIdx = Math.floor(norm(moonLon) / (360 / 27));
-  const yogIdx = Math.floor(norm(sunLon + moonLon) / (360 / 27));
-  const karanIdx = Math.floor(diff / 6) % 7;
-  const mIdx = now.getMonth();
-  const wd = now.getDay();
-
-  document.getElementById('pAmanta').textContent = months[mIdx];
-  document.getElementById('pPurnimanta').textContent = months[mIdx];
-  document.getElementById('pVikram').textContent = (now.getFullYear() + 57) + ' - Raudra';
-  document.getElementById('pShaka').textContent = (now.getFullYear() - 78) + ' - Prabhav';
-  document.getElementById('pTithi').textContent = tithiNames[tithiNum - 1];
-  document.getElementById('pPaksha').textContent = isShukla ? 'Shukla Paksha' : 'Krishna Paksha';
-  document.getElementById('pNakshatra').textContent = nakshatras[nakIdx];
-  document.getElementById('pYog').textContent = yogas[yogIdx];
-  document.getElementById('pKaran').textContent = karans[karanIdx];
-  document.getElementById('pDayLord').textContent = dayLords[wd];
-  document.getElementById('pRahu').textContent = rahuByDay[wd];
-  document.getElementById('pAbhijit').textContent = wd === 3 ? 'Avoid on Wed' : '11:54 AM – 12:42 PM';
-  const mr = document.getElementById('pMoonrise');
-  const ms = document.getElementById('pMoonset');
-  if (mr) mr.textContent = `${String((8 + tithiNum) % 24).padStart(2,'0')}:${String((tithiNum * 7) % 60).padStart(2,'0')}`;
-  if (ms) ms.textContent = `${String((20 + tithiNum) % 24).padStart(2,'0')}:${String((tithiNum * 11) % 60).padStart(2,'0')}`;
-
-  // Default fallback Sun timings (Kashi)
-  document.getElementById('pSunrise').textContent = '06:48 AM';
-  document.getElementById('pSunset').textContent = '05:32 PM';
+  function fill() {
+    today = window.panchang(Date.now());
+    const midnight = today.day + 86400000 - 5.5 * 3600000;
+    const until = (ms) => `until ${clock(ms)}${ms + 30000 >= midnight ? ' tomorrow' : ''}`;
+    put('livePanchangDate', india(Date.now(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+    put('pVikram', today.month.vikram);
+    put('pShaka', today.month.shaka);
+    put('pTithi', today.tithi.name);
+    put('pTithiEnd', until(today.tithi.end));
+    put('pPaksha', today.paksha);
+    put('pNakshatra', today.nakshatra.name);
+    put('pNakshatraEnd', until(today.nakshatra.end));
+    put('pYog', today.yoga.name);
+    put('pYogEnd', until(today.yoga.end));
+    put('pPurnimanta', today.month.purnimanta);
+    put('pAmanta', today.month.amanta);
+    put('pDayLord', DAY_LORDS[today.weekday]);
+    put('pKaran', today.karana.name);
+    put('pSunrise', clock(today.sunrise));
+    put('pSunset', clock(today.sunset));
+    put('pAbhijit', today.abhijit ? range(today.abhijit) : 'Avoid on Wed');
+    put('pRahu', range(today.rahu));
+  }
 
   // The day as an arc: the sun where it is now, with Abhijit and Rahu Kaal marked on it
-  const minutes = (id) => [...document.getElementById(id).textContent.matchAll(/(\d+):(\d+)\s*([ap])m/gi)]
-    .map(([, h, m, half]) => (h % 12) * 60 + Number(m) + (half.toLowerCase() === 'p' ? 720 : 0));
-  function drawDay() {
-    const [rise] = minutes('pSunrise');
-    const [set] = minutes('pSunset');
-    if (!(set > rise)) return;
+  function draw() {
+    const { sunrise, sunset } = today;
     const point = (t) => {
-      const a = Math.PI * Math.min(1, Math.max(0, (t - rise) / (set - rise)));
+      const a = Math.PI * Math.min(1, Math.max(0, (t - sunrise) / (sunset - sunrise)));
       return `${(320 - 300 * Math.cos(a)).toFixed(1)} ${(170 - 150 * Math.sin(a)).toFixed(1)}`;
     };
-    for (const [id, source] of [['dayAbhijit', 'pAbhijit'], ['dayRahu', 'pRahu']]) {
-      const [from, to] = minutes(source);
-      document.getElementById(id).setAttribute('d', to > from
-        ? `M${Array.from({ length: 13 }, (_, i) => point(from + ((to - from) * i) / 12)).join('L')}` : '');
-    }
-    const time = new Date().getHours() * 60 + new Date().getMinutes();
+    const path = ([from, to]) => `M${Array.from({ length: 13 }, (_, i) => point(from + ((to - from) * i) / 12)).join('L')}`;
+    document.getElementById('dayAbhijit').setAttribute('d', today.abhijit ? path(today.abhijit) : '');
+    document.getElementById('dayRahu').setAttribute('d', path(today.rahu));
+    const now = Date.now();
     const sun = document.getElementById('daySun');
-    sun.setAttribute('transform', `translate(${point(time)})`);
-    sun.classList.toggle('down', time < rise || time > set);
+    sun.setAttribute('transform', `translate(${point(now)})`);
+    sun.classList.toggle('down', now < sunrise || now > sunset);
   }
-  drawDay();
-  setInterval(drawDay, 60000);
 
-  // Fetch live Sunrise & Sunset from internet (Kashi / Varanasi coordinates)
-  try {
-    const res = await fetch('https://api.sunrise-sunset.org/json?lat=25.3176&lng=82.9739&formatted=0');
-    const data = await res.json();
-    if (data && data.status === 'OK') {
-      const fmt = (iso) => new Date(iso).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
-      document.getElementById('pSunrise').textContent = fmt(data.results.sunrise);
-      document.getElementById('pSunset').textContent = fmt(data.results.sunset);
-      const noon = new Date(data.results.solar_noon);
-      const abStart = new Date(noon.getTime() - 24 * 60000);
-      const abEnd = new Date(noon.getTime() + 24 * 60000);
-      if (wd !== 3) document.getElementById('pAbhijit').textContent = `${fmt(abStart)} – ${fmt(abEnd)}`;
-      drawDay();
-    }
-  } catch (_) {
-    // Offline/local fallback already populated
-  }
+  const update = () => { fill(); draw(); };
+  update();
+  setInterval(update, 60000);
 })();
 
 
