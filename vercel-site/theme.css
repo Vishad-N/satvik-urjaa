@@ -614,14 +614,14 @@ body{background:var(--iv)}
  .horo-meters{grid-template-columns:minmax(0,1fr);padding:20px 20px 28px;gap:16px}
 }
 
-/* ---------- home: product cards and the "Sacred Astrology Products" section ---------- */
-.catalog-section,.pcard{--pc-font:Montserrat,'Noto Sans Devanagari',sans-serif}
-.catalog-section :is(.section-kicker,.section-title,.filter-tab,.sort-select),.pcard,.pcard :is(h3,button){font-family:var(--pc-font)!important}
+/* ---------- product cards: the home sections and "Related Sacred Treasures" on product pages ---------- */
+.catalog-section,.pdp-related-section,.pcard{--pc-font:Montserrat,'Noto Sans Devanagari',sans-serif}
+.catalog-section :is(.filter-tab,.sort-select),:is(.catalog-section,.pdp-related-section) :is(.section-kicker,.section-title),.pcard,.pcard :is(h3,button){font-family:var(--pc-font)!important}
 .catalog-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;margin-bottom:32px}
-.catalog-section .section-kicker{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-size:.82rem!important}
-.catalog-section .section-kicker::before{content:"";width:13px;height:13px;border-radius:50%;background:#F4DB18;border:1.5px solid #1C1C1C}
-.catalog-section .section-title{font-weight:600!important;font-size:clamp(1.75rem,3vw,2.75rem)!important;letter-spacing:-.025em!important;margin:0}
-.catalog-section .section-title::after{display:none}
+:is(.catalog-section,.pdp-related-section) .section-kicker{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-size:.82rem!important}
+:is(.catalog-section,.pdp-related-section) .section-kicker::before{content:"";width:13px;height:13px;border-radius:50%;background:#F4DB18;border:1.5px solid #1C1C1C}
+:is(.catalog-section,.pdp-related-section) .section-title{font-weight:600!important;font-size:clamp(1.75rem,3vw,2.75rem)!important;letter-spacing:-.025em!important;margin:0}
+:is(.catalog-section,.pdp-related-section) .section-title::after{display:none}
 .catalog-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
 .catalog-section .filter-tab,.catalog-section .sort-select{height:46px;padding:0 20px;border:1px solid transparent;border-radius:999px;background-color:#F1F2F5;color:#1C1C1C;font-size:.9rem;font-weight:600;white-space:nowrap;transition:background-color .2s ease,color .2s ease}
 .catalog-section .filter-tab.active{background:#1C1C1C;color:#FFFFFF}

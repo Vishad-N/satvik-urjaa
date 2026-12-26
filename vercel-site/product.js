@@ -739,32 +739,7 @@ function renderRelated() {
       <h2 class="section-title">Related Sacred Treasures</h2>
     </div>
     <div class="product-grid">
-      ${related
-        .map(
-          (p) => `
-        <article class="product-card">
-          <a href="product.html?id=${p.id}" class="product-media">
-            <img src="${p.image}" alt="${p.name}" loading="lazy" />
-            <span class="product-badge">${p.badge}</span>
-            <span class="product-planet">${p.planet}</span>
-          </a>
-          <div class="product-body">
-            <span class="product-origin">${p.origin}</span>
-            <a href="product.html?id=${p.id}"><h3 class="product-title">${p.name}</h3></a>
-            <p class="product-desc">${p.desc}</p>
-            <div class="product-price-row">
-              <span class="product-price">${formatINR(p.price)}</span>
-              <span class="product-mrp">${formatINR(p.mrp)}</span>
-            </div>
-            <div class="product-actions">
-              <button class="btn-add-cart" onclick="buyNowRelated('${p.id}')">Buy Now</button>
-              <a class="btn-quick-view" href="product.html?id=${p.id}">View</a>
-            </div>
-          </div>
-        </article>
-      `
-        )
-        .join('')}
+      ${related.map(buildProductCardHtml).join('')}
     </div>
   `;
 }
@@ -841,6 +816,8 @@ window.quickAdd = function (id) {
   renderCart();
   showToast('Added to your Sacred Bag');
 };
+
+window.addToCart = window.quickAdd;
 
 window.updateCartQty = function (line, delta) {
   const item = cart[line];
