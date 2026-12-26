@@ -2,8 +2,8 @@ import { withTransaction } from './db.js';
 import { queueEmail } from './email.js';
 import { asObject, clean, isEmail } from './input.js';
 
-const TYPES = { consultation: 'Consultation request', newsletter: 'Newsletter signup', kundli: 'Kundli finder visitor' };
-const FIELDS = { name: 'Name', phone: 'Phone', email: 'Email', birth: 'Birth details', focus: 'Focus' };
+const TYPES = { consultation: 'Consultation request', newsletter: 'Newsletter signup', kundli: 'Kundli finder visitor', photos: 'Photo/video request' };
+const FIELDS = { name: 'Name', phone: 'Phone', email: 'Email', birth: 'Birth details', focus: 'Focus', product: 'Product' };
 
 export function leadRoutes(app, { pool }) {
   app.post('/api/v1/leads', { config: { rateLimit: { max: 10, timeWindow: '10 minutes' } } }, async (request, reply) => {
@@ -18,13 +18,13 @@ export function leadRoutes(app, { pool }) {
 
     await withTransaction(pool, async (client) => {
       const { rows: [{ id }] } = await client.query(
-        'INSERT INTO leads (type, name, phone, email, birth, focus) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id',
+        'INSERT INTO leads (type, name, phone, email, birth, focus, product) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id',
         [type, ...Object.keys(FIELDS).map((k) => lead[k] || null)],
       );
       await queueEmail(client, {
         dedupeKey: `lead-${id}`,
         replyTo: validEmail ? lead.email : null,
-        subject: `${TYPES[type]}: ${lead.name || lead.email}`.slice(0, 150),
+        subject: `${TYPES[type]}: ${lead.name || lead.product || lead.email}`.slice(0, 150),
         body: Object.entries(FIELDS).filter(([k]) => lead[k]).map(([k, label]) => `${label}: ${lead[k]}`).join('\n'),
       });
     });

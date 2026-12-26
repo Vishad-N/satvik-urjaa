@@ -5,7 +5,7 @@ import { after, test } from 'node:test';
 import { migrate } from '../src/migrate.js';
 import { freshDatabase } from './helpers.js';
 
-const ALL = ['001_catalog.sql', '002_orders.sql', '003_admin.sql'];
+const ALL = ['001_catalog.sql', '002_orders.sql', '003_admin.sql', '004_photo_leads.sql'];
 const pools = [await freshDatabase(), await freshDatabase(), await freshDatabase()];
 after(() => Promise.all(pools.map((pool) => pool.end())));
 
@@ -29,7 +29,7 @@ test('002 applies on a phase 1 database and keeps its data', async () => {
   assert.deepEqual(rows, [{ products: 1, orders: 0 }]);
 });
 
-test('003 applies on existing data and starts the draft from the newest published edits', async () => {
+test('003 and 004 apply on existing data and start the draft from the newest published edits', async () => {
   const [, , pool] = pools;
   await pool.query('CREATE TABLE schema_migrations (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())');
   for (const name of ALL.slice(0, 2)) {
@@ -42,11 +42,11 @@ test('003 applies on existing data and starts the draft from the newest publishe
     { satvikurja_content: '{"old":1}' },
     { satvikurja_content: '{"new":1}', satvikurja_admin_menus: '[]', satvikurja_admin_products: '[]' },
   ]);
-  assert.deepEqual(await migrate(pool), [ALL[2]]);
+  assert.deepEqual(await migrate(pool), ALL.slice(2));
   const { rows: [draft] } = await pool.query('SELECT store, revision FROM content_draft');
   assert.deepEqual(draft, { store: { satvikurja_content: '{"new":1}', satvikurja_admin_menus: '[]' }, revision: 0 });
   const { rows: [kept] } = await pool.query(
-    'SELECT (SELECT count(*)::int FROM media_items WHERE updated_at IS NOT NULL) AS media, (SELECT count(*)::int FROM leads) AS leads',
+    'SELECT (SELECT count(*)::int FROM media_items WHERE updated_at IS NOT NULL) AS media, (SELECT count(*)::int FROM leads WHERE product IS NULL) AS leads',
   );
   assert.deepEqual(kept, { media: 1, leads: 1 });
 });

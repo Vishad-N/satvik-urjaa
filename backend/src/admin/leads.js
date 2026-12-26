@@ -4,7 +4,7 @@ import { audit, idParam, invalid, notFound, oneOf } from './http.js';
 import { readBefore } from './orders.js';
 
 const STATUSES = ['new', 'contacted'];
-const TYPES = ['consultation', 'newsletter', 'kundli'];
+const TYPES = ['consultation', 'newsletter', 'kundli', 'photos'];
 const PAGE = 50;
 
 const toLead = (r) => ({ ...r, id: Number(r.id) });

@@ -463,12 +463,22 @@ window.openWaRequestModal = function () {
     <span class="section-kicker">WHATSAPP LIVE VIDEO &amp; PHOTO</span>
     <h2 style="margin-bottom:8px;">Get Real Photos/Videos of ${product.name}</h2>
     <p style="color:#5A5A5A; font-size:0.88rem;">Enter your WhatsApp number to receive unedited 360° video &amp; X-ray report of your exact piece before dispatch.</p>
-    <form class="modal-form" onsubmit="event.preventDefault(); document.getElementById('modalBackdrop').classList.remove('open'); showToast('✓ Live photos &amp; video request sent to Kashi desk!');">
+    <form class="modal-form" id="waRequestForm">
       <input type="tel" placeholder="Enter 10-digit WhatsApp Number" required />
       <button type="submit" class="btn-saffron full-width">Send Photos on WhatsApp</button>
     </form>
   `;
   document.getElementById('modalBackdrop').classList.add('open');
+  document.getElementById('waRequestForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target, button = form.querySelector('button');
+    button.disabled = true;
+    const problem = await sendLead('photos', { phone: form.querySelector('input').value.trim(), product: product.name });
+    button.disabled = false;
+    if (problem) return showToast(problem);
+    document.getElementById('modalBackdrop').classList.remove('open');
+    showToast('✓ Live photos & video request sent to Kashi desk!');
+  });
 };
 
 window.openExpertChat = function () {

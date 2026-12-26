@@ -1,9 +1,9 @@
 // POST /api/lead
-// Body: { type: 'consultation' | 'newsletter' | 'kundli', ...the form's fields }
+// Body: { type: 'consultation' | 'newsletter' | 'kundli' | 'photos', ...the form's fields }
 const { configured, sendMail } = require('./_mail');
 
-const TYPES = { consultation: 'Consultation request', newsletter: 'Newsletter signup', kundli: 'Kundli finder visitor' };
-const FIELDS = { name: 'Name', phone: 'Phone', email: 'Email', birth: 'Birth details', focus: 'Focus' };
+const TYPES = { consultation: 'Consultation request', newsletter: 'Newsletter signup', kundli: 'Kundli finder visitor', photos: 'Photo/video request' };
+const FIELDS = { name: 'Name', phone: 'Phone', email: 'Email', birth: 'Birth details', focus: 'Focus', product: 'Product' };
 const clean = (v) => String(v == null ? '' : v).replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, 200);
 
 module.exports = async (req, res) => {
@@ -23,7 +23,7 @@ module.exports = async (req, res) => {
 
   try {
     await sendMail({
-      subject: `${TYPES[type]}: ${clean(b.name) || email}`.slice(0, 150),
+      subject: `${TYPES[type]}: ${clean(b.name) || clean(b.product) || email}`.slice(0, 150),
       replyTo: validEmail ? email : undefined,
       text: Object.entries(FIELDS).filter(([k]) => clean(b[k])).map(([k, label]) => `${label}: ${clean(b[k])}`).join('\n')
     });

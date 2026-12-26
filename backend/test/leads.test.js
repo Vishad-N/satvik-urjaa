@@ -145,3 +145,14 @@ test('the Resend sender sets the idempotency key and a time limit', async (t) =>
   assert.ok(call.options.signal);
   assert.deepEqual(JSON.parse(call.options.body), { from: 'Shop <a@example.com>', to: ['b@example.com'], subject: 's', text: 'b' });
 });
+
+test('a photo request keeps the number and the product', async () => {
+  const res = await shop.post('/api/v1/leads', { type: 'photos', phone: '9876543210', product: 'Karungali Mala' });
+  assert.equal(res.statusCode, 200);
+  const [lead] = await shop.rows('SELECT type, phone, product FROM leads');
+  assert.deepEqual(lead, { type: 'photos', phone: '9876543210', product: 'Karungali Mala' });
+  const [mail] = await shop.rows('SELECT subject, body FROM email_queue');
+  assert.equal(mail.subject, 'Photo/video request: Karungali Mala');
+  assert.match(mail.body, /Phone: 9876543210\nProduct: Karungali Mala/);
+  assert.equal((await shop.post('/api/v1/leads', { type: 'photos', phone: '98765' })).statusCode, 400);
+});

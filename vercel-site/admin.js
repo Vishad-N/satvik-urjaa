@@ -432,12 +432,13 @@ function renderLeads() {
     const mail = l.email && safeUrl(`mailto:${l.email}`);
     return h`
       <div class="lead">
-        <p><strong>${l.name || l.email || 'No name'}</strong> <span class="pill">${l.type}</span>
+        <p><strong>${l.name || l.email || 'No name'}</strong> <span class="pill">${l.type === 'photos' ? 'photo request' : l.type}</span>
           <span class="pill ${l.status === 'new' ? 'pill-warn' : 'pill-ok'}">${l.status}</span>
           <span class="muted">${formatDate(l.created_at)}</span></p>
         <p>${phone ? h`<a href="${phone}">${l.phone}</a> ` : l.phone} ${mail ? h`<a href="${mail}">${l.email}</a>` : l.email}</p>
         ${l.birth ? h`<p>Birth details: ${l.birth}</p>` : ''}
         ${l.focus ? h`<p>Focus: ${l.focus}</p>` : ''}
+        ${l.product ? h`<p>Wants photos/video of: <strong>${l.product}</strong></p>` : ''}
         <div class="field-group"><label for="note${l.id}">Notes</label><textarea id="note${l.id}" rows="2" maxlength="5000">${l.notes}</textarea></div>
         <div class="row">
           <button type="button" class="btn-sm-outline" data-act="lead-notes" data-id="${l.id}">Save notes</button>
