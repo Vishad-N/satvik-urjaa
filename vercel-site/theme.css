@@ -700,6 +700,7 @@ body{background:var(--iv)}
   radial-gradient(75% 90% at 0% 100%,rgba(5,4,3,.85) 0%,rgba(5,4,3,0) 100%),
   linear-gradient(168deg,#2C2217 0%,#1A140D 46%,#0C0906 100%);
  box-shadow:inset 0 1px 0 rgba(255,232,176,.26),inset 0 0 0 1px rgba(255,232,176,.06),inset 0 -40px 70px -40px rgba(0,0,0,.7),0 2px 6px rgba(28,22,10,.16),0 44px 80px -38px rgba(28,22,10,.62)}
+.consult-visual:has(.kundli){overflow:visible!important} /* .kx-zoom would cut the chart's shadow */
 .k-plate{fill:#130E08}
 .k-shade{fill:url(#kShade)}
 .k-bevel{fill:none;stroke:url(#kBevel);stroke-width:1.6}
