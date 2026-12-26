@@ -250,42 +250,57 @@
           <div class="panchang-modern-head">
             <div>
               <h3>Today's Panchang</h3>
-              <div class="panchang-modern-sub"><span id="livePanchangDate">MONDAY, 14 DECEMBER 2026</span> &bull; Varanasi, Uttar Pradesh</div>
-              <div class="panchang-sun-inline">
-                <span><svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg> <b id="pSunrise">06:48 AM</b></span>
-                <span><svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> <b id="pSunset">05:32 PM</b></span>
-              </div>
+              <div class="panchang-modern-sub"><span id="livePanchangDate">Monday, 14 December 2026</span><span>Varanasi, Uttar Pradesh</span></div>
             </div>
             <a href="about.html#consultation" class="btn-panchang-pill">Full panchang &rarr;</a>
           </div>
 
-          <div class="panchang-vrat-strip">
-            <span class="vrat-chip"><svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2c1.5 2.5 3 4.2 3 6.5a3 3 0 1 1-6 0C9 6.2 10.5 4.5 12 2Z"/><path d="M5 14h14l-2 5H7l-2-5Z"/></svg> <span id="pAmanta">Margashirsha</span> <span id="pVikram">2083</span></span>
-            <span class="vrat-chip"><svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Abhijit: <span id="pAbhijit">11:54 AM – 12:42 PM</span></span>
-            <span class="vrat-chip"><svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h14M5 21h14M7 3v4a5 5 0 0 0 10 0V3M7 21v-4a5 5 0 0 1 10 0v4"/></svg> Rahu Kaal: <span id="pRahu">07:30 AM – 09:00 AM</span></span>
-            <span class="vrat-chip"><svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="m14.8 9.2-5.6 5.6m0-5.6 5.6 5.6"/></svg> <span id="pDayLord">Chandra (Moon)</span></span>
+          <!-- The day from sunrise to sunset; app.js places the sun and the two periods -->
+          <div class="day-arc">
+            <svg viewBox="0 0 640 184" aria-hidden="true">
+              <path class="day-sky" d="M20 170A300 150 0 0 1 620 170Z"/>
+              <path class="day-line" d="M20 170A300 150 0 0 1 620 170"/>
+              <path class="day-line" d="M0 170H640"/>
+              <path class="day-rahu" id="dayRahu"/>
+              <path class="day-abhijit" id="dayAbhijit"/>
+              <g id="daySun" class="day-sun"><circle r="22"/><circle r="10"/></g>
+            </svg>
+            <div class="day-tithi">
+              <small>Tithi</small>
+              <strong id="pTithi">Shukla Panchami</strong>
+              <span><span id="pPaksha">Shukla Paksha</span>, <span id="pPurnimanta">Margashirsha</span></span>
+            </div>
+            <div class="day-ends">
+              <span>Sunrise <b id="pSunrise">06:48 AM</b></span>
+              <span>Sunset <b id="pSunset">05:32 PM</b></span>
+            </div>
+          </div>
+
+          <div class="day-key">
+            <span class="key-abhijit">Abhijit: <b id="pAbhijit">11:54 AM – 12:42 PM</b></span>
+            <span class="key-rahu">Rahu Kaal: <b id="pRahu">07:30 AM – 09:00 AM</b></span>
           </div>
 
           <div class="panchang-4col-grid">
             <div class="panchang-4col-cell">
-              <small>TITHI</small>
-              <strong id="pTithi">Shukla Panchami</strong>
-              <span id="pKaran">Karan: Baalav</span>
-            </div>
-            <div class="panchang-4col-cell">
-              <small>NAKSHATRA</small>
+              <small>Nakshatra</small>
               <strong id="pNakshatra">Shravana</strong>
               <span>Vedic Lunar Star</span>
             </div>
             <div class="panchang-4col-cell">
-              <small>YOGA</small>
+              <small>Yoga</small>
               <strong id="pYog">Vyaghata</strong>
               <span id="pShaka">Shaka 1948</span>
             </div>
             <div class="panchang-4col-cell">
-              <small>PAKSHA</small>
-              <strong id="pPaksha">Shukla Paksha</strong>
-              <span id="pPurnimanta">Margashirsha</span>
+              <small>Month</small>
+              <strong id="pAmanta">Margashirsha</strong>
+              <span id="pVikram">2083</span>
+            </div>
+            <div class="panchang-4col-cell">
+              <small>Day lord</small>
+              <strong id="pDayLord">Chandra (Moon)</strong>
+              <span>Karan: <span id="pKaran">Baalav</span></span>
             </div>
           </div>
         </div>
@@ -293,10 +308,10 @@
         <!-- Right: Talk to an Astrologer Card -->
         <div class="astro-talk-card">
           <div class="astro-talk-info">
-            <span class="online-badge"><span class="online-dot"></span> FREE consultation</span>
+            <span class="online-badge">FREE consultation</span>
             <h3>Free Astrology Consultation</h3>
             <p>Get free guidance on career, marriage, health, gemstones &amp; Rudraksha from verified Kashi experts.</p>
-            <a href="about.html#consultation" class="btn-saffron-sm" style="display:inline-block; padding:11px 24px;">Consult Free Now</a>
+            <a href="about.html#consultation" class="btn-saffron-sm">Consult Free Now</a>
           </div>
           <div class="astro-arch-img-wrap">
             <img src="assets/astrologer-guru.jpg" alt="Verified Kashi Vedic Astrologer" />
@@ -310,12 +325,12 @@
   <section class="horoscope-section" id="horoscope">
     <div class="container">
       <div class="horoscope-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+        <div class="horo-top">
           <div>
-            <span class="section-kicker" style="margin-bottom:2px;">आज का राशिफल &bull; YOUR DAILY HOROSCOPE</span>
-            <h2 class="section-title" style="font-size:1.55rem; margin-bottom:0;">Select Your Moon Sign</h2>
+            <span class="section-kicker">आज का राशिफल &bull; YOUR DAILY HOROSCOPE</span>
+            <h2 class="section-title">Select Your Moon Sign</h2>
           </div>
-          <a href="rashi.html" style="font-size:0.84rem; font-weight:700; color:var(--saffron-deep);">Open Full Rashi Finder &rarr;</a>
+          <a href="rashi.html">Open Full Rashi Finder &rarr;</a>
         </div>
 
         <div class="horo-rashi-row" id="horoRashiRow"></div>

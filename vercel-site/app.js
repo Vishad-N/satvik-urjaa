@@ -824,7 +824,7 @@ if (faqListEl) {
     day: 'numeric',
     month: 'long',
     year: 'numeric'
-  }).toUpperCase();
+  });
 
   // Astronomical Panchang Calculation for current date
   const jd = now.getTime() / 86400000 + 2440587.5;
@@ -871,6 +871,30 @@ if (faqListEl) {
   document.getElementById('pSunrise').textContent = '06:48 AM';
   document.getElementById('pSunset').textContent = '05:32 PM';
 
+  // The day as an arc: the sun where it is now, with Abhijit and Rahu Kaal marked on it
+  const minutes = (id) => [...document.getElementById(id).textContent.matchAll(/(\d+):(\d+)\s*([ap])m/gi)]
+    .map(([, h, m, half]) => (h % 12) * 60 + Number(m) + (half.toLowerCase() === 'p' ? 720 : 0));
+  function drawDay() {
+    const [rise] = minutes('pSunrise');
+    const [set] = minutes('pSunset');
+    if (!(set > rise)) return;
+    const point = (t) => {
+      const a = Math.PI * Math.min(1, Math.max(0, (t - rise) / (set - rise)));
+      return `${(320 - 300 * Math.cos(a)).toFixed(1)} ${(170 - 150 * Math.sin(a)).toFixed(1)}`;
+    };
+    for (const [id, source] of [['dayAbhijit', 'pAbhijit'], ['dayRahu', 'pRahu']]) {
+      const [from, to] = minutes(source);
+      document.getElementById(id).setAttribute('d', to > from
+        ? `M${Array.from({ length: 13 }, (_, i) => point(from + ((to - from) * i) / 12)).join('L')}` : '');
+    }
+    const time = new Date().getHours() * 60 + new Date().getMinutes();
+    const sun = document.getElementById('daySun');
+    sun.setAttribute('transform', `translate(${point(time)})`);
+    sun.classList.toggle('down', time < rise || time > set);
+  }
+  drawDay();
+  setInterval(drawDay, 60000);
+
   // Fetch live Sunrise & Sunset from internet (Kashi / Varanasi coordinates)
   try {
     const res = await fetch('https://api.sunrise-sunset.org/json?lat=25.3176&lng=82.9739&formatted=0');
@@ -883,6 +907,7 @@ if (faqListEl) {
       const abStart = new Date(noon.getTime() - 24 * 60000);
       const abEnd = new Date(noon.getTime() + 24 * 60000);
       if (wd !== 3) document.getElementById('pAbhijit').textContent = `${fmt(abStart)} – ${fmt(abEnd)}`;
+      drawDay();
     }
   } catch (_) {
     // Offline/local fallback already populated
@@ -913,25 +938,34 @@ if (faqListEl) {
 
   let activeHoro = 'mesh';
 
+  // U+FE0E asks for the plain sign instead of the purple emoji
+  row.innerHTML = HORO_LIST.map((h) => `
+    <button class="horo-pill" data-horo="${h.id}">
+      <span class="horo-sym" aria-hidden="true">${h.sym}\uFE0E</span>
+      <span>${h.en}</span>
+    </button>
+  `).join('');
+
   function renderHoro() {
-    row.innerHTML = HORO_LIST.map((h) => `
-      <button class="horo-pill ${h.id === activeHoro ? 'active' : ''}" data-horo="${h.id}">
-        <span class="horo-sym">${h.sym}</span>
-        <span>${h.en}</span>
-      </button>
-    `).join('');
+    row.querySelectorAll('.horo-pill').forEach((b) => {
+      const on = b.dataset.horo === activeHoro;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on);
+    });
 
     const cur = HORO_LIST.find((h) => h.id === activeHoro) || HORO_LIST[0];
     const prod = (window.PRODUCTS || []).find((p) => p.id === cur.prod);
 
     body.innerHTML = `
+      ${prod ? `<a class="horo-photo" href="product.html?id=${prod.id}" tabindex="-1" aria-hidden="true"><img src="${prod.image}" alt="" /></a>` : ''}
       <div class="horo-left-text">
         <div class="horo-left-head">
-          <h3>${cur.sym} ${cur.en} (${cur.hi}) — Today's Prediction</h3>
+          <h3>${cur.en} (${cur.hi})</h3>
           <span class="badge-saffron" style="margin:0;">Shubh</span>
         </div>
-        <p style="color:#5A5A5A; font-size:0.9rem; margin-bottom:14px;">${cur.text}</p>
-        ${prod ? `<a href="product.html?id=${prod.id}" class="btn-saffron-sm" style="display:inline-block;">Shop Remedy: ${prod.name} &rarr;</a>` : ''}
+        <h4>Today's Prediction</h4>
+        <p>${cur.text}</p>
+        ${prod ? `<a href="product.html?id=${prod.id}" class="btn-saffron-sm">Shop Remedy: ${prod.name} &rarr;</a>` : ''}
       </div>
       <div class="horo-meters">
         <div>
