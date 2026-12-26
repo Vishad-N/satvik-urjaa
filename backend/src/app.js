@@ -8,6 +8,8 @@ import { leadRoutes } from './leads.js';
 import { createDiskStore, publicMediaRoute } from './media-store.js';
 import { orderRoutes } from './orders.js';
 import { createRazorpay } from './razorpay.js';
+import { reviewRoutes } from './reviews.js';
+import { trackingRoutes } from './tracking.js';
 import { webhookRoutes } from './webhook.js';
 
 // The site reaches the API through Vercel's proxy, so request.ip would be the
@@ -73,6 +75,8 @@ export async function buildApp({
   orderRoutes(app, { pool, config, razorpay });
   webhookRoutes(app, { pool, config });
   leadRoutes(app, { pool });
+  trackingRoutes(app, { pool });
+  reviewRoutes(app, { pool });
   publicMediaRoute(app, { mediaStore });
   await app.register(adminRoutes, { prefix: '/api/v1/admin', pool, config, razorpay, mediaStore, scryptCost });
 

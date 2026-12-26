@@ -1,3 +1,4 @@
+import { queueBuyerEmail } from './buyer-email.js';
 import { orderEmail, queueEmail } from './email.js';
 import { isEmail } from './input.js';
 
@@ -40,8 +41,8 @@ export async function setStatus(client, order, status, actor) {
 
 // Must run inside a transaction. `payment` is a Razorpay payment entity.
 // Checkout verification and the webhook can both get here for one payment; the
-// row lock and the 'created' check give one event and one email.
-export async function markPaid(client, { razorpayOrderId, payment, actor, log }) {
+// row lock and the 'created' check give one event and one email of each kind.
+export async function markPaid(client, { razorpayOrderId, payment, actor, config, log }) {
   const order = await lockOrder(client, razorpayOrderId);
   if (!order) return 'unknown';
   await upsertPayment(client, order.id, payment);
@@ -61,5 +62,6 @@ export async function markPaid(client, { razorpayOrderId, payment, actor, log })
     replyTo: isEmail(order.email) ? order.email : null,
     ...orderEmail(order, items),
   });
+  await queueBuyerEmail(client, 'paid', order, { config, log, items });
   return 'paid';
 }

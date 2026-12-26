@@ -1,6 +1,6 @@
 # Satvik Urja backend
 
-The product catalogue, reels, videos and published page edits are served from PostgreSQL (phase 1). Orders, Razorpay payments, leads and the emails about them are handled here too (phase 2), and so is the admin API (phase 3).
+The product catalogue, reels, videos and published page edits are served from PostgreSQL (phase 1). Orders, Razorpay payments, leads and the emails about them are handled here too (phase 2), and so is the admin API (phase 3). Phase 4 adds customer reviews with approval and an order tracking link.
 
 ## Setup
 
@@ -55,19 +55,33 @@ Read from the environment or from `backend/.env` (see `.env.example`). `npm run 
 | `RAZORPAY_WEBHOOK_SECRET` | none | Without it, the webhook answers 503 |
 | `RESEND_API_KEY`, `NOTIFY_EMAIL` | none | Without them, emails stay queued |
 | `NOTIFY_FROM` | Resend's test sender | Needs a domain verified in Resend |
+| `SITE_URL` | none | The website's `https://` address, with nothing after the domain. Used in the links emailed to buyers |
 
 The server starts without the payment and email settings and logs which are missing.
+
+## Emails to buyers
+
+Buyers are emailed only when `SITE_URL` is set, `NOTIFY_FROM` is set (Resend's test sender cannot write to customers) and the order has a valid email address. Like the owner's emails, they are sent only when `RESEND_API_KEY` and `NOTIFY_EMAIL` are set too. Replies go to `NOTIFY_EMAIL`.
+
+- After payment: the items, the amount and the tracking link.
+- When an order first moves to "dispatched": the courier and tracking number, if given, and the link. Moving the order back recalls nothing.
+
+The link is `SITE_URL/track.html#<token>`. Anyone who has it can see the order's receipt, items, amount and progress, but no name, contact details or address. In the admin, "Copy tracking link" on an order gives the same link to send on WhatsApp.
 
 ## API
 
 - `GET /api/v1/catalog.js`: sets `window.CATALOG`
 - `GET /api/v1/health`: `{"ok":true}`, or 503 if the database cannot be reached
 - `POST /api/v1/orders`: prices the bag from the database, saves the order, creates the Razorpay order
-- `POST /api/v1/orders/verify`: checks the payment signature after checkout
+- `POST /api/v1/orders/verify`: checks the payment signature after checkout; returns the order's `track_token` when it is in the database
+- `POST /api/v1/orders/track` `{token}`: status, items, courier and history of one order. A POST, so the token is never in an address or a log
+- `GET /api/v1/products/:id/reviews?before=`: approved reviews, 10 per page, with `next`, `count` and `average`
+- `GET /api/v1/reviews`: the 3 newest approved reviews of products on sale
+- `POST /api/v1/products/:id/reviews` `{author, city, rating, title, body, order_token?}`: submits a review for approval. `order_token` of a delivered order with that product marks it "Verified buyer", once per order and product. `website` is a honeypot and must stay empty
 - `POST /api/v1/webhooks/razorpay`: payment and refund status from Razorpay
 - `POST /api/v1/leads`: the consultation, newsletter and Kundli forms
 
-Orders, verify and leads are rate limited per client.
+Orders, verify, tracking, leads and new reviews are rate limited per client.
 
 - `GET /api/v1/media/:file`: an uploaded picture
 
@@ -83,14 +97,16 @@ Paths are under `/api/v1/admin`. Every request except `GET` needs the header `x-
 | `GET /users`, `POST /users` | `{email, name, role}` | `{users}`, `{user, temporaryPassword}` |
 | `PATCH /users/:id` | `{name?, role?, active?}` | `{user}` |
 | `POST /users/:id/reset-password` | | `{temporaryPassword}` |
-| `GET /summary` (S) | | `{orders: {status: n}, paid_orders_30d, revenue_30d, new_leads, products, reels, videos, unsent_emails, failed_emails}` |
+| `GET /summary` (S) | | `{orders: {status: n}, paid_orders_30d, revenue_30d, new_leads, pending_reviews, products, reels, videos, unsent_emails, failed_emails}` |
 | `GET /orders?status=&q=&before=` (S) | | `{orders, next}`; pass `next` as `before` for the next page |
-| `GET /orders/:id` (S) | | `{order}` with `items`, `payments`, `events` |
+| `GET /orders/:id` (S) | | `{order}` with `items`, `payments`, `events`, `track_token` |
 | `PATCH /orders/:id` (S) | `{from, status, tracking_number?, courier?}` | `{order}` |
 | `POST /orders/:id/refund` | `{amount}` | `{ok}`, or 202 `{pending, error}` |
 | `GET /orders.csv?from=&to=` (S) | | CSV of paid orders, dates in India time |
 | `GET /leads?status=&type=&before=` (S) | | `{leads, next}` |
 | `PATCH /leads/:id` (S), `DELETE /leads/:id` | `{status?, notes?}` | `{lead}`, `{ok}` |
+| `GET /reviews?status=&before=` (S) | | `{reviews, next}` |
+| `PATCH /reviews/:id` (S), `DELETE /reviews/:id` | `{status}`: `approved`, `rejected` or `pending` | `{review}`, `{ok}` |
 | `GET /products`, `POST /products` | `{name, category, price, mrp, active, details, variants: [{name, active}]}` | `{products}`, `{product}` |
 | `PUT /products/:id` | the whole product with its `updated_at` | `{product}` |
 | `PUT /products/order` | `{ids}` (all of them) | `{ok}` |

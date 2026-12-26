@@ -32,12 +32,12 @@ async function refund(client, payment, log) {
   if (full && order.status !== 'refunded') await setStatus(client, order, 'refunded', 'webhook');
 }
 
-async function handle(client, event, log) {
+async function handle(client, event, config, log) {
   const payment = event.payload?.payment?.entity;
   if (event.event === 'order.paid') {
     const orderId = event.payload?.order?.entity?.id;
     if (!orderId || !isPayment(payment)) return log.warn('order.paid without the expected fields');
-    const result = await markPaid(client, { razorpayOrderId: orderId, payment, actor: 'webhook', log });
+    const result = await markPaid(client, { razorpayOrderId: orderId, payment, actor: 'webhook', config, log });
     if (result === 'unknown') log.warn({ payment: payment.id }, 'paid order that is not in the database');
   } else if (event.event === 'refund.processed') {
     if (!isPayment(payment)) return log.warn('refund.processed without the expected fields');
@@ -75,7 +75,7 @@ export function webhookRoutes(app, { pool, config }) {
           'INSERT INTO webhook_events (event_id, type) VALUES ($1, $2) ON CONFLICT (event_id) DO NOTHING',
           [eventId, String(event.event || '')],
         );
-        if (rowCount) await handle(client, event, request.log);
+        if (rowCount) await handle(client, event, config, request.log);
       });
       return { ok: true };
     });

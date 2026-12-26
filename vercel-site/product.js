@@ -135,7 +135,7 @@ function renderPdpHero() {
     <div class="pdp-info">
       <div class="pdp-origin-row">
         <span class="section-kicker">${product.origin}</span>
-        <span class="pdp-rating-pill">★ Sample rating (preview)</span>
+        <span class="pdp-rating-pill">${window.CATALOG ? '★ Reviews' : '★ Sample rating (preview)'}</span>
       </div>
 
       <h1 class="pdp-title">${product.name}</h1>
@@ -525,12 +525,27 @@ function renderPdpReels() {
   `;
 }
 
-// Render Reviews & Live Feedback Form
-function renderPdpReviews() {
-  const storageKey = `satvikurja_reviews_${product.id}`;
-  const customReviews = JSON.parse(localStorage.getItem(storageKey) || '[]');
-  const allReviews = [...customReviews, ...DEFAULT_REVIEWS];
+// Reviews. With the API the list and the form are real; without it the page
+// shows the labelled samples only.
+const reviews = { list: [], next: null, count: 0, average: null, busy: false };
+const reviewsUrl = () => `/api/v1/products/${encodeURIComponent(product.id)}/reviews`;
+const INDIA_DATE = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium' });
+const starText = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
+const countText = (n) => `${n} review${n === 1 ? '' : 's'}`;
+// Review text comes from strangers, so it only ever goes in as textContent.
+function node(tag, className, text) {
+  const made = document.createElement(tag);
+  if (className) made.className = className;
+  if (text != null) made.textContent = text;
+  return made;
+}
+// The token of a tracking link, when it was followed to review this product.
+function reviewToken() {
+  const found = location.hash.match(/^#review=([0-9a-f-]{36})$/i);
+  return found && product.id === productId ? found[1] : '';
+}
 
+function renderSampleReviews() {
   document.getElementById('pdpReviews').innerHTML = `
     <div class="section-header">
       <span class="section-kicker">भक्तों के अनुभव &bull; DEVOTEE FEEDBACK &amp; REVIEWS</span>
@@ -542,26 +557,10 @@ function renderPdpReviews() {
         ${product.rating ? `<div class="big-rating">${product.rating}<span>/5</span></div>
         <div class="stars-row">★★★★★</div>` : ''}
         <p>These are sample reviews for this preview. Real customer reviews will appear here after launch.</p>
-
-        <hr class="divider-gold" />
-
-        <h4>Share Your Experience / Feedback</h4>
-        <form id="reviewForm" class="modal-form">
-          <input type="text" id="revName" placeholder="Your Name" required />
-          <input type="text" id="revCity" placeholder="City (e.g. Delhi, Mumbai)" required />
-          <select id="revRating">
-            <option value="5">★★★★★ (5/5 - Divine Experience)</option>
-            <option value="4">★★★★☆ (4/5 - Very Good)</option>
-            <option value="3">★★★☆☆ (3/5 - Good)</option>
-          </select>
-          <input type="text" id="revTitle" placeholder="Review Headline" required />
-          <textarea id="revComment" rows="3" placeholder="Tell others about quality, packaging & spiritual experience..." required></textarea>
-          <button type="submit" class="btn-saffron-sm">Submit Feedback</button>
-        </form>
       </div>
 
       <div class="reviews-list">
-        ${allReviews
+        ${DEFAULT_REVIEWS
           .map(
             (r) => `
           <article class="review-card">
@@ -582,23 +581,154 @@ function renderPdpReviews() {
       </div>
     </div>
   `;
-
-  document.getElementById('reviewForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const newRev = {
-      author: document.getElementById('revName').value.trim(),
-      city: document.getElementById('revCity').value.trim(),
-      rating: Number(document.getElementById('revRating').value),
-      title: document.getElementById('revTitle').value.trim(),
-      comment: document.getElementById('revComment').value.trim(),
-      date: 'Just now'
-    };
-    const updated = [newRev, ...customReviews];
-    localStorage.setItem(storageKey, JSON.stringify(updated));
-    showToast('धन्यवाद! Your feedback has been published.');
-    renderPdpReviews();
-  });
 }
+
+function setRatingPill(text) {
+  document.querySelectorAll('.pdp-rating-pill').forEach((pill) => { pill.textContent = text; });
+}
+
+function renderPdpReviews() {
+  if (!product) return;
+  if (!window.CATALOG) return renderSampleReviews();
+  const section = document.getElementById('pdpReviews');
+  section.innerHTML = `
+    <div class="section-header">
+      <span class="section-kicker">भक्तों के अनुभव &bull; DEVOTEE FEEDBACK &amp; REVIEWS</span>
+      <h2 class="section-title">Devotee Reviews</h2>
+    </div>
+
+    <div class="reviews-layout">
+      <div class="reviews-summary-card">
+        <div id="reviewSummary" data-kx-ui><p>Loading reviews…</p></div>
+        <hr class="divider-gold" />
+        <h4>Share Your Experience / Feedback</h4>
+        <p id="revVerified" hidden>✓ Your review will be marked as <strong>Verified buyer</strong>.</p>
+        <form id="reviewForm" class="modal-form">
+          <input type="text" name="author" placeholder="Your Name" aria-label="Your name" maxlength="60" required />
+          <input type="text" name="city" placeholder="City (optional)" aria-label="City" maxlength="60" />
+          <select name="rating" aria-label="Rating">
+            <option value="5">★★★★★ (5/5 - Divine Experience)</option>
+            <option value="4">★★★★☆ (4/5 - Very Good)</option>
+            <option value="3">★★★☆☆ (3/5 - Good)</option>
+            <option value="2">★★☆☆☆ (2/5 - Fair)</option>
+            <option value="1">★☆☆☆☆ (1/5 - Poor)</option>
+          </select>
+          <input type="text" name="title" placeholder="Review Headline" aria-label="Review headline" maxlength="120" required />
+          <textarea name="body" rows="3" placeholder="Tell others about quality, packaging & spiritual experience..." aria-label="Your review" maxlength="2000" required></textarea>
+          <div aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;">
+            <label>Website <input type="text" name="website" autocomplete="off" tabindex="-1" /></label>
+          </div>
+          <p id="revError" role="alert" style="color:#B3261E;"></p>
+          <button type="submit" class="btn-saffron-sm">Submit Review</button>
+        </form>
+      </div>
+
+      <div>
+        <div class="reviews-list" id="reviewList" data-kx-ui></div>
+        <button type="button" class="btn-outline-maroon" id="reviewMore" style="margin-top:16px;" hidden></button>
+      </div>
+    </div>
+  `;
+  document.getElementById('reviewForm').addEventListener('submit', submitReview);
+  document.getElementById('reviewMore').addEventListener('click', loadReviews);
+  loadReviews();
+  showReviewToken();
+}
+
+function reviewCard(r) {
+  const card = node('article', 'review-card');
+  const top = node('div', 'review-top'), who = node('div');
+  who.append(node('strong', '', r.author), node('span', 'review-city', [r.city, r.verified && '✓ Verified buyer'].filter(Boolean).join(' • ')));
+  const stars = node('span', 'review-stars', starText(r.rating));
+  stars.setAttribute('aria-label', `${r.rating} out of 5`);
+  top.append(who, stars);
+  const body = node('p', '', r.body);
+  body.style.whiteSpace = 'pre-line';
+  body.style.overflowWrap = 'anywhere';
+  card.append(top, node('h4', '', r.title), body, node('span', 'review-date', INDIA_DATE.format(new Date(r.date))));
+  return card;
+}
+
+function renderReviewSummary() {
+  const box = document.getElementById('reviewSummary');
+  if (!reviews.count) {
+    box.replaceChildren(node('p', '', 'No reviews yet. Be the first to write one.'));
+    return setRatingPill('No reviews yet');
+  }
+  const big = node('div', 'big-rating', reviews.average.toFixed(1));
+  big.append(node('span', '', '/5'));
+  box.replaceChildren(big, node('div', 'stars-row', starText(Math.round(reviews.average))), node('p', '', countText(reviews.count)));
+  setRatingPill(`★ ${reviews.average.toFixed(1)} (${countText(reviews.count)})`);
+}
+
+// The first call loads the newest page, later ones the page after it.
+async function loadReviews() {
+  if (reviews.busy) return;
+  reviews.busy = true;
+  const more = document.getElementById('reviewMore');
+  more.disabled = true;
+  try {
+    const r = await fetch(reviews.next ? `${reviewsUrl()}?before=${reviews.next}` : reviewsUrl());
+    if (!r.ok) throw new Error('reviews');
+    const data = await r.json();
+    reviews.list.push(...data.reviews);
+    Object.assign(reviews, { next: data.next, count: data.count, average: data.average });
+    renderReviewSummary();
+    document.getElementById('reviewList').append(...data.reviews.map(reviewCard));
+    more.textContent = 'Load more';
+    more.hidden = !data.next;
+  } catch (e) {
+    if (!reviews.list.length) {
+      document.getElementById('reviewSummary').replaceChildren(node('p', '', 'Reviews could not be loaded.'));
+      setRatingPill('Reviews could not be loaded');
+    } else {
+      showToast('More reviews could not be loaded.');
+    }
+    more.textContent = 'Try again';
+    more.hidden = false;
+  } finally {
+    reviews.busy = false;
+    more.disabled = false;
+  }
+}
+
+async function submitReview(e) {
+  e.preventDefault();
+  const form = e.target, button = form.querySelector('button'), error = document.getElementById('revError');
+  const fields = Object.fromEntries(new FormData(form));
+  const token = reviewToken();
+  button.disabled = true;
+  error.textContent = '';
+  try {
+    const r = await fetch(reviewsUrl(), {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...fields, rating: Number(fields.rating), ...(token && { order_token: token }) })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.ok) throw new Error(data.error || '');
+    const thanks = node('p', '', 'धन्यवाद! Thank you. Your review will appear here after approval.');
+    thanks.setAttribute('role', 'status');
+    document.getElementById('revVerified').hidden = true;
+    form.replaceWith(thanks);
+  } catch (problem) {
+    // What was typed stays in the form.
+    error.textContent = (problem.name === 'Error' && problem.message) || 'Your review could not be sent. Please try again.';
+    button.disabled = false;
+  }
+}
+
+// Followed from the tracking page: say so and bring the form into view.
+function showReviewToken() {
+  const note = document.getElementById('revVerified');
+  const form = document.getElementById('reviewForm');
+  if (!note || !form) return;
+  note.hidden = !reviewToken();
+  if (note.hidden) return;
+  const scroll = () => setTimeout(() => note.scrollIntoView({ block: 'center' }), 100);
+  if (document.readyState === 'complete') scroll();
+  else window.addEventListener('load', scroll, { once: true });
+}
+window.addEventListener('hashchange', showReviewToken);
 
 // Related Products
 function renderRelated() {

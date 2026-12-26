@@ -16,6 +16,7 @@ const app = await buildApp({ pool, config });
 const emailWorker = createEmailWorker({ pool, config, log: app.log });
 const missing = missingSettings(config);
 if (missing.length) app.log.warn(`not set: ${missing.join(', ')}`);
+if (!config.buyerSiteUrl) app.log.warn('SITE_URL and NOTIFY_FROM are not both set: buyers get no emails');
 
 let closing = false;
 async function shutdown(signal) {

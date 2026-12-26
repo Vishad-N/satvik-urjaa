@@ -218,7 +218,6 @@
 
     origin.querySelector('.section-kicker').textContent = p.badge || p.origin;
     const rating = origin.querySelector('.pdp-rating-pill');
-    rating.textContent = '★ Sample rating (preview)';
     rating.onclick = () => document.getElementById('pdpReviews').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
 
     // offer stays folded until asked for

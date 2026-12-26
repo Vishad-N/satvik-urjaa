@@ -23,7 +23,7 @@ let emailWorker;
 function serviceEnv() {
   const file = path.join(root, '.env');
   const fromFile = fs.existsSync(file) ? parseEnv(fs.readFileSync(file, 'utf8')) : {};
-  const names = [...Object.values(SERVICE_SETTINGS), 'NOTIFY_FROM'];
+  const names = [...Object.values(SERVICE_SETTINGS), 'NOTIFY_FROM', 'SITE_URL'];
   return Object.fromEntries(names.map((name) => [name, process.env[name] || fromFile[name]]));
 }
 

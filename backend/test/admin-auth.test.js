@@ -16,7 +16,7 @@ after(() => shop.close());
 const PREFIX = '/api/v1/admin';
 const STAFF_ROUTES = [
   'POST /login', 'POST /logout', 'GET /me', 'POST /password', 'GET /summary', 'GET /orders', 'GET /orders/:id', 'GET /orders.csv',
-  'PATCH /orders/:id', 'GET /leads', 'PATCH /leads/:id',
+  'PATCH /orders/:id', 'GET /leads', 'PATCH /leads/:id', 'GET /reviews', 'PATCH /reviews/:id',
 ];
 const routes = () => shop.app.routeList
   .filter((r) => r.url.startsWith(`${PREFIX}/`))
@@ -26,7 +26,7 @@ const me = async (as) => (await shop.call('GET', '/me', { as })).statusCode;
 const newStaff = async (email) => createUser(shop.pool, { email, name: 'New Person', role: 'staff' }, { cost: COST });
 
 test('every admin route needs a session, and owner routes refuse staff', async () => {
-  assert.equal(routes().filter((r) => r.method !== 'HEAD').length, 30);
+  assert.equal(routes().filter((r) => r.method !== 'HEAD').length, 33);
   for (const route of routes()) {
     const name = `${route.method} ${route.path}`;
     if (name !== 'POST /login') {
@@ -42,7 +42,7 @@ test('every admin route needs a session, and owner routes refuse staff', async (
     }
   }
   assert.equal((await shop.call('GET', '/nothing-here')).statusCode, 401);
-  for (const url of ['/me', '/summary', '/orders', '/orders.csv', '/leads']) {
+  for (const url of ['/me', '/summary', '/orders', '/orders.csv', '/leads', '/reviews']) {
     assert.equal((await shop.call('GET', url, { as: staff })).statusCode, 200, url);
   }
 });

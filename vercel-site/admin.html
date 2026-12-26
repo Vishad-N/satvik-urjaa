@@ -283,6 +283,7 @@
         <button type="button" class="admin-tab-btn" data-owner data-act="tab" data-tab="videos" data-title="Videos Manager">🎥 Videos</button>
         <button type="button" class="admin-tab-btn" data-act="tab" data-tab="orders" data-title="Orders &amp; Kashi Energization">🛒 Orders</button>
         <button type="button" class="admin-tab-btn" data-act="tab" data-tab="leads" data-title="Leads &amp; Consults">📞 Leads</button>
+        <button type="button" class="admin-tab-btn" data-act="tab" data-tab="reviews" data-title="Customer Reviews">⭐ Reviews</button>
         <button type="button" class="admin-tab-btn" data-owner data-act="tab" data-tab="preview" data-title="Live Storefront Preview">👁️ Site Preview</button>
         <button type="button" class="admin-tab-btn" data-owner data-act="tab" data-tab="siteedit" data-title="Poori Website Edit">✏️ Poori Website Edit</button>
         <button type="button" class="admin-tab-btn" data-owner data-act="tab" data-tab="publish" data-title="Badlav sabko dikhayein">🚀 Sabko dikhayein</button>
@@ -354,6 +355,17 @@
           </div>
           <div id="leadsList"></div>
           <p><button type="button" class="btn-sm-outline" id="leadsMore" data-act="leads-more" hidden>Load more</button></p>
+        </div>
+      </section>
+
+      <section class="admin-section" id="tab-reviews">
+        <div class="panel-card">
+          <div class="panel-head"><h3>Reviews</h3></div>
+          <div class="row row-end">
+            <div class="field-group"><label for="rvStatus">Status</label><select id="rvStatus" data-change="review-filter"><option value="pending" selected>Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="">All</option></select></div>
+          </div>
+          <div id="reviewsList"></div>
+          <p><button type="button" class="btn-sm-outline" id="reviewsMore" data-act="reviews-more" hidden>Load more</button></p>
         </div>
       </section>
 

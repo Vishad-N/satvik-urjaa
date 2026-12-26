@@ -1,3 +1,4 @@
+import { queueBuyerEmail } from '../buyer-email.js';
 import { withTransaction } from '../db.js';
 import { asObject } from '../input.js';
 import { setStatus } from '../payments.js';
@@ -68,7 +69,7 @@ async function orderDetail(db, id) {
   };
 }
 
-export function orderAdminRoutes(scope, { pool }) {
+export function orderAdminRoutes(scope, { pool, config }) {
   const staff = { config: { staff: true } };
 
   scope.get('/orders', staff, async (request) => listOrders(pool, request.query));
@@ -87,13 +88,19 @@ export function orderAdminRoutes(scope, { pool }) {
       const { rows: [order] } = await client.query('SELECT * FROM orders WHERE id = $1 FOR UPDATE', [id]);
       if (!order) throw notFound();
       if (order.status !== from) throw conflict();
+      const shipping = {
+        tracking_number: tracking === undefined ? order.tracking_number : tracking || null,
+        courier: courier === undefined ? order.courier : courier || null,
+      };
       await client.query('UPDATE orders SET tracking_number = $2, courier = $3, updated_at = now() WHERE id = $1', [
-        id,
-        tracking === undefined ? order.tracking_number : tracking || null,
-        courier === undefined ? order.courier : courier || null,
+        id, shipping.tracking_number, shipping.courier,
       ]);
       await setStatus(client, order, status, `admin:${request.admin.id}`);
       await audit(client, request.admin.id, 'order_changed', `order:${id}`);
+      // Sent once only: the queue's key stops a second one.
+      if (status === 'dispatched' && ['paid', 'energizing'].includes(from)) {
+        await queueBuyerEmail(client, 'dispatched', { ...order, ...shipping }, { config, log: request.log });
+      }
     });
     return { order: await orderDetail(pool, id) };
   });

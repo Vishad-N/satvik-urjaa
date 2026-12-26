@@ -11,7 +11,6 @@ const KINDS = {
       ['price', 'Selling Price (₹)', 'money'], ['mrp', 'MRP (₹)', 'money'],
       ['origin', 'Origin & Certification', 'text'], ['planet', 'Ruling Planet / Deity', 'text'],
       ['badge', 'Badge on the photo', 'text'], ['mantra', 'Beej Mantra', 'text'],
-      ['rating', 'Rating (0 to 5, optional)', 'rating'], ['reviewsCount', 'Number of reviews (optional)', 'count'],
       ['image', 'Main photo', 'image'], ['gallery', 'Gallery photos (one address per line)', 'images'],
       ['desc', 'Product Description', 'area'], ['vidhi', 'How to wear (Vidhi)', 'area'],
       ['benefits', 'Benefits (one per line)', 'lines'], ['variants', 'Options (one per line)', 'options'],
@@ -96,8 +95,6 @@ function fieldHtml(kind, [key, label, type], item) {
     return wrap(h`<select id="${id}" name="${key}"><option value="">— none —</option>${catalog.product.map((p) => h`<option value="${p.id}" ${p.id === value && 'selected'}>${p.name}</option>`)}</select>`);
   }
   if (type === 'money') return wrap(h`<input type="number" id="${id}" name="${key}" min="0.01" max="1000000" step="0.01" value="${value}" required />`);
-  if (type === 'rating') return wrap(h`<input type="number" id="${id}" name="${key}" min="0" max="5" step="0.1" value="${value}" />`);
-  if (type === 'count') return wrap(h`<input type="number" id="${id}" name="${key}" min="0" step="1" value="${value}" />`);
   if (type === 'required') return wrap(h`<input id="${id}" name="${key}" maxlength="200" value="${value}" required />`);
   if (type === 'area') return wrap(h`<textarea id="${id}" name="${key}" rows="3" maxlength="5000">${value}</textarea>`);
   if (type === 'lines') return wrap(h`<textarea id="${id}" name="${key}" rows="4">${(value || []).join('\n')}</textarea>`);
@@ -191,8 +188,7 @@ forms.item = async (form) => {
     if (type === 'options') { item.variants = readOptions(text, old.variants || []); continue; }
     const value = type === 'money' ? Number(text)
       : type === 'lines' || type === 'images' ? text.split('\n').map((s) => s.trim()).filter(Boolean)
-        : type === 'rating' || type === 'count' ? (text === '' ? '' : Number(text))
-          : text.trim();
+        : text.trim();
     if (spec.top.includes(key)) item[key] = value;
     else if (value === '' || (Array.isArray(value) && !value.length)) delete item.details[key];
     else item.details[key] = value;

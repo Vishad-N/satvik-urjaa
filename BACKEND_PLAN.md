@@ -84,7 +84,7 @@ Each phase adds only the tables it uses. Phase 1 has `products`, `product_varian
 | `GET /api/v1/catalog.js` | Products, reels, videos and published edits in the format the pages already read (`window.CATALOG`) |
 | `POST /api/v1/orders` | Checks products, options and stock; prices on the server; saves; creates the Razorpay order |
 | `POST /api/v1/orders/verify` | Checks the payment signature after checkout |
-| `GET /api/v1/orders/:token` | Order tracking by a private link sent in the confirmation email |
+| `POST /api/v1/orders/track` | Order tracking by a private link; the token goes in the body so it is never logged |
 | `POST /api/v1/webhooks/razorpay` | Signature-checked. The final word on payment and refund status |
 | `POST /api/v1/leads` | All three lead forms |
 | `GET, POST /api/v1/products/:id/reviews` | Approved reviews; submit one for approval |
@@ -137,7 +137,7 @@ Roles: **owner** (everything, including refunds and users) and **staff** (orders
 | 1. Foundation (done) | Git repo, API skeleton, database schema, import of the current catalogue, tests, local setup | Site runs locally from the database |
 | 2. Orders and leads (done) | Orders, payment check, webhook, email queue, leads | Razorpay test payment appears as `paid` once, even when the webhook repeats or the browser is closed |
 | 3. Admin (done) | Login, orders, leads, products, content publishing, photo upload | An edit on one computer appears on another after Publish |
-| 4. Reviews and tracking | Reviews with approval, order tracking link | Submitted script code shows as plain text |
+| 4. Reviews and tracking (done) | Reviews with approval, order tracking link | Submitted script code shows as plain text |
 | 5. AWS | Instance, domain, HTTPS, S3, secrets, backups, alarms | A backup has been restored successfully |
 | 6. Launch | Test-mode run on the live setup, switch keys, one small real order and refund | Order, email and refund all recorded correctly |
 

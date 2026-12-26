@@ -236,7 +236,7 @@ loaders.dashboard = async () => {
   const s = await api('GET', '/summary');
   const cards = [
     ['Paid orders (30 days)', s.paid_orders_30d], ['Revenue (30 days)', formatINR(s.revenue_30d)],
-    ['New leads', s.new_leads], ['Products on the site', s.products],
+    ['New leads', s.new_leads], ['Pending reviews', s.pending_reviews], ['Products on the site', s.products],
     ['Reels on the site', s.reels], ['Videos on the site', s.videos],
     ['Emails waiting', s.unsent_emails], ['Emails failed', s.failed_emails],
   ];
@@ -314,6 +314,7 @@ function renderOrder(o) {
     <div class="panel-head">
       <h3>Order ${o.receipt} · ${STATUS[o.status] || o.status} · ${formatINR(o.amount)}</h3>
       <div class="row">
+        ${o.status !== 'cancelled' ? h`<button type="button" class="btn-sm-outline" data-act="copy-track">Copy tracking link</button>` : ''}
         <button type="button" class="btn-sm-outline" data-act="order-open" data-id="${o.id}">↻ Reload</button>
         <button type="button" class="btn-sm-outline" data-act="order-back">← All orders</button>
       </div>
@@ -365,6 +366,17 @@ async function openOrder(id) {
   renderOrder(order);
 }
 actions['order-open'] = (el) => openOrder(el.dataset.id);
+
+// For sending to the buyer on WhatsApp.
+actions['copy-track'] = async () => {
+  const link = `${location.origin}/track.html#${orders.open.track_token}`;
+  try {
+    await navigator.clipboard.writeText(link);
+    say('✓ Tracking link copied.');
+  } catch (e) {
+    prompt('Copy this tracking link:', link);
+  }
+};
 
 forms['order-status'] = async (form) => {
   const { id, status: from } = orders.open;
@@ -472,6 +484,68 @@ actions['lead-delete'] = async (el) => {
   leads.list = leads.list.filter((l) => l.id !== lead.id);
   renderLeads();
   say('Lead deleted.');
+};
+
+/* ---------- reviews ---------- */
+const reviews = { list: [], next: null, seq: 0 };
+const REVIEW_STATUS = { pending: 'Pending', approved: 'Approved', rejected: 'Rejected' };
+
+async function loadReviews(more) {
+  const seq = ++reviews.seq;
+  const query = new URLSearchParams();
+  if ($('rvStatus').value) query.set('status', $('rvStatus').value);
+  if (more && reviews.next) query.set('before', reviews.next);
+  const data = await api('GET', `/reviews?${query}`);
+  if (seq !== reviews.seq) return;
+  reviews.list = more ? [...reviews.list, ...data.reviews] : data.reviews;
+  reviews.next = data.next;
+  renderReviews();
+}
+
+function renderReviews() {
+  const move = (r, status, label) => r.status !== status && h`<button type="button" class="btn-sm-outline" data-act="review-status" data-id="${r.id}" data-status="${status}">${label}</button>`;
+  put($('reviewsList'), reviews.list.length ? reviews.list.map((r) => h`
+    <div class="lead">
+      <p><a href="${`product.html?id=${encodeURIComponent(r.product_id)}`}" target="_blank" rel="noopener"><strong>${r.product_name || r.product_id}</strong></a>
+        <span class="pill ${r.status === 'pending' ? 'pill-warn' : r.status === 'approved' ? 'pill-ok' : ''}">${REVIEW_STATUS[r.status]}</span>
+        ${r.verified ? h`<span class="pill pill-ok">Verified buyer</span>` : ''}
+        <span class="muted">${formatDate(r.created_at)}</span></p>
+      <p>${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)} <strong>${r.title}</strong></p>
+      <p style="white-space:pre-line;">${r.body}</p>
+      <p class="muted">${[r.author, r.city].filter(Boolean).join(' · ')}</p>
+      <div class="row">
+        ${move(r, 'approved', 'Approve')}
+        ${move(r, 'rejected', 'Reject')}
+        ${move(r, 'pending', 'Back to pending')}
+        ${session.role === 'owner' ? h`<button type="button" class="btn-sm-danger" data-act="review-delete" data-id="${r.id}">Delete</button>` : ''}
+      </div>
+    </div>`) : h`<p class="muted">No reviews found.</p>`);
+  $('reviewsMore').hidden = !reviews.next;
+}
+
+loaders.reviews = () => loadReviews(false);
+changes['review-filter'] = () => loadReviews(false);
+actions['reviews-more'] = () => loadReviews(true);
+
+// Takes a review that no longer belongs off the screen.
+function showReviews() {
+  if (!reviews.list.length && reviews.next) return loadReviews(false);
+  renderReviews();
+}
+actions['review-status'] = async (el) => {
+  const { review } = await api('PATCH', `/reviews/${Number(el.dataset.id)}`, { status: el.dataset.status });
+  const filter = $('rvStatus').value;
+  reviews.list = reviews.list.map((r) => (r.id === review.id ? review : r)).filter((r) => !filter || r.status === filter);
+  say('✓ Review saved.');
+  return showReviews();
+};
+actions['review-delete'] = async (el) => {
+  const review = reviews.list.find((r) => r.id === Number(el.dataset.id));
+  if (!confirm(`Permanently delete the review by ${review.author}? This cannot be undone.`)) return;
+  await api('DELETE', `/reviews/${review.id}`);
+  reviews.list = reviews.list.filter((r) => r !== review);
+  say('Review deleted.');
+  return showReviews();
 };
 
 /* ---------- users (owner) ---------- */

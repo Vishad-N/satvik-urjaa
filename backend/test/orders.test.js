@@ -164,8 +164,8 @@ test('verify refuses a bad signature', async () => {
 test('verify marks a captured payment paid', async () => {
   const { payment } = await shop.placeOrder();
   const res = await shop.verify(payment);
-  assert.deepEqual(res.json(), { ok: true, payment_id: payment.id });
   const order = await shop.orderRow(payment.order_id);
+  assert.deepEqual(res.json(), { ok: true, payment_id: payment.id, track_token: order.track_token });
   assert.equal(order.status, 'paid');
   assert.ok(order.paid_at);
   assert.deepEqual(await shop.paidCounts(payment.order_id), { events: 1, emails: 1 });
@@ -189,7 +189,9 @@ test('verify leaves an order it cannot confirm to the webhook', async () => {
 
   for (const payment of [authorized.payment, unfetchable.payment, unknown, sent]) {
     const res = await shop.verify(payment);
-    assert.deepEqual(res.json(), { ok: true, payment_id: payment.id });
+    // The token comes with every order that is in the database.
+    const [order] = await shop.rows('SELECT track_token FROM orders WHERE razorpay_order_id = $1', [payment.order_id]);
+    assert.deepEqual(res.json(), { ok: true, payment_id: payment.id, ...order });
   }
   for (const { order } of [authorized, unfetchable, elsewhere]) {
     assert.equal((await shop.orderRow(order.order_id)).status, 'created');

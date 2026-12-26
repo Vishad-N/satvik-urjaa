@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="assets/satvik-urja-logo.jpg" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Track Your Order | Satvik Urja सात्विक ऊर्जा</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Roboto:wght@300;400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="palette.css" />
+  <style>
+    .track-section{padding:48px 0 72px}
+    .track-card{max-width:640px;margin:0 auto;background:#FFFFFF;border:1px solid #E0E0E0;border-radius:16px;padding:24px;overflow-wrap:anywhere}
+    .track-card h2{font-size:1.3rem;margin-bottom:6px}
+    .track-muted{color:#5F6166;font-size:.86rem}
+    .track-note{background:#F6F6F7;border-radius:10px;padding:12px 14px;margin:14px 0}
+    .track-steps{list-style:none;margin:20px 0;padding:0}
+    .track-steps li{position:relative;padding:0 0 18px 34px;color:#6E6F73}
+    .track-steps li::before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;border:2px solid #C9CBD0;background:#FFFFFF}
+    .track-steps li::after{content:"";position:absolute;left:8px;top:22px;bottom:0;width:2px;background:#E6E7EA}
+    .track-steps li:last-child::after{display:none}
+    .track-steps li.done{color:#1C1C1C}
+    .track-steps li.done::before{content:"✓";border-color:#D9BE00;background:#F4DB18;color:#1C1C1C;font-size:12px;font-weight:800;line-height:18px;text-align:center}
+    .track-steps strong,.track-steps span,.track-items strong,.track-items span,.track-items a{display:block}
+    .track-steps span,.track-items span{font-size:.8rem;color:#5F6166}
+    .track-items{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid #E6E7EA}
+    .track-items li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #E6E7EA}
+    .track-items a{font-weight:700;text-decoration:underline;color:#1C1C1C;margin-top:4px}
+    .track-total{display:flex;justify-content:space-between;font-weight:700;margin:14px 0}
+  </style>
+</head>
+<body>
+  <div class="announcement-bar">
+    <span>ॐ</span>
+    <p>100% Lab-Certified Nepal Rudraksha &amp; Vedic Gemstones &bull; Complimentary Kashi Prana Pratishtha &bull; Insured Express Delivery</p>
+    <span>ॐ</span>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Satvik Urja Home">
+        <img src="assets/satvik-urja-logo.jpg" alt="Satvik Urja Logo" class="brand-logo-img" />
+        <div class="brand-text">
+          <span class="brand-en">SATVIK URJA</span>
+          <span class="brand-hi">सात्विक ऊर्जा &bull; वैदिक ज्योतिष</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <div class="nav-item">
+          <a href="rudraksha.html" class="nav-link">Rudraksha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="nav-dropdown">
+            <a href="product.html?id=ek-mukhi-rudraksha">1-Mukhi Kaju Rudraksha</a>
+            <a href="product.html?id=panch-mukhi-nepal-mala">5-Mukhi Nepal Mala</a>
+            <a href="product.html?id=sat-mukhi-rudraksha">7-Mukhi Mahalakshmi</a>
+            <a href="category.html?cat=rudraksha">All Nepal Rudraksha</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="category.html?cat=gemstone" class="nav-link">Energy Stones <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="nav-dropdown">
+            <a href="product.html?id=ceylon-pukhraj">Yellow Sapphire (Pukhraj)</a>
+            <a href="product.html?id=neelam-blue-sapphire">Blue Sapphire (Neelam)</a>
+            <a href="product.html?id=pyrite-dhan-bracelet">Golden Pyrite Stone</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="category.html?cat=bracelet" class="nav-link">Spiritual Jewellery <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="nav-dropdown">
+            <a href="product.html?id=navratna-luxury-bracelet">Royal Navratna Bracelet</a>
+            <a href="product.html?id=sphatik-mala">Himalayan Sphatik Mala</a>
+            <a href="category.html?cat=mala">All Japa Malas</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="category.html?cat=puja" class="nav-link">Gift Hampers <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="nav-dropdown">
+            <a href="product.html?id=kashi-puja-box">Royal Kashi Puja Box</a>
+            <a href="product.html?id=meru-shri-yantra">3D Meru Shri Yantra Gift</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="about.html" class="nav-link" style="color:var(--saffron-deep);">Support <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="nav-dropdown">
+            <a href="about.html">About Us &amp; Heritage</a>
+            <a href="about.html#consultation">Free Kundli Consultation</a>
+            <a href="about.html#promise">Lab Certification</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <a href="category.html?cat=all" class="btn-saffron-sm">Shop Collection</a>
+      </div>
+    </div>
+    <div class="sub-category-bar">
+      <div class="container sub-cat-inner">
+        <a href="rudraksha.html" class="sub-cat-link">Rudraksha</a>
+        <a href="category.html?cat=gemstone" class="sub-cat-link">Gemstones</a>
+        <a href="category.html?cat=bracelet" class="sub-cat-link">Bracelets</a>
+        <a href="category.html?cat=yantra" class="sub-cat-link">Yantras</a>
+        <a href="category.html?cat=yantra" class="sub-cat-link">Vastu Remedies</a>
+        <a href="category.html?cat=mala" class="sub-cat-link">Crystals &amp; Stones</a>
+        <a href="category.html?cat=bracelet" class="sub-cat-link">Jewellery</a>
+        <a href="category.html?cat=puja" class="sub-cat-link">Spiritual Items</a>
+        <a href="about.html#consultation" class="sub-cat-link">Consultancy</a>
+        <a href="numerology.html" class="sub-cat-link">Calculators</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <span class="section-kicker-light">आपका ऑर्डर &bull; ORDER TRACKING</span>
+      <h1>Track Your Order</h1>
+      <p>See where your order is, from payment to delivery.</p>
+    </div>
+  </section>
+
+  <main class="track-section">
+    <div class="container">
+      <div class="track-card" id="trackBox" aria-live="polite" data-kx-ui>
+        <noscript>Please switch on JavaScript to see your order.</noscript>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="heritage-border" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-logo">
+          <img src="assets/satvik-urja-logo.jpg" alt="Satvik Urja Logo" class="brand-logo-img" />
+          <div class="brand-text">
+            <span class="brand-en">SATVIK URJA</span>
+            <span class="brand-hi">सात्विक ऊर्जा &bull; वैदिक ज्योतिष</span>
+          </div>
+        </div>
+        <p class="footer-about">India’s premier luxury destination for authentic, energized Vedic astrology products.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Categories</h4>
+        <a href="category.html?cat=rudraksha">Nepal Rudraksha</a>
+        <a href="category.html?cat=mala">Siddha Japa Malas</a>
+        <a href="category.html?cat=bracelet">Spiritual Jewellery</a>
+        <a href="category.html?cat=gemstone">Energy Stones</a>
+      </div>
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="rashi.html">Rashi / Zodiac Finder</a>
+        <a href="about.html">About Us &amp; Support</a>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Kashi Sanctum Support</h4>
+        <p>care@satvikurja.in &bull; Mon–Sat (9 AM – 8 PM IST)</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Satvik Urja Vedic Atelier. Crafted with ॐ in India. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="/api/v1/catalog.js"></script>
+  <script src="site-content.js"></script><script src="content.js"></script>
+  <script src="lead.js"></script>
+  <script src="products-data.js"></script>
+  <script src="mega-menu.js"></script>
+  <script src="spiritual-fx.js"></script>
+  <script src="motion.js"></script><script src="fx.js"></script>
+  <script src="track.js"></script>
+</body>
+</html>

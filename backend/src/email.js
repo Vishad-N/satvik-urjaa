@@ -1,10 +1,11 @@
 export const itemLine = (item) => `${item.name}${item.variant ? ` (${item.variant})` : ''} x${item.qty}`;
 
-export async function queueEmail(client, { dedupeKey, replyTo, subject, body }) {
+// Without a recipient the email goes to the shop owner.
+export async function queueEmail(client, { dedupeKey, recipient, replyTo, subject, body }) {
   await client.query(
-    `INSERT INTO email_queue (dedupe_key, reply_to, subject, body) VALUES ($1, $2, $3, $4)
+    `INSERT INTO email_queue (dedupe_key, recipient, reply_to, subject, body) VALUES ($1, $2, $3, $4, $5)
      ON CONFLICT (dedupe_key) DO NOTHING`,
-    [dedupeKey, replyTo || null, subject, body],
+    [dedupeKey, recipient || null, replyTo || null, subject, body],
   );
 }
 

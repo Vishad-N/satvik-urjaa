@@ -10,6 +10,7 @@ SELECT
      FROM payments p JOIN recent r ON r.id = p.order_id
     WHERE p.status IN ('captured', 'refunded')) AS revenue_30d,
   (SELECT count(*)::int FROM leads WHERE status = 'new') AS new_leads,
+  (SELECT count(*)::int FROM reviews WHERE status = 'pending') AS pending_reviews,
   (SELECT count(*)::int FROM products WHERE active) AS products,
   (SELECT count(*)::int FROM media_items WHERE active AND type = 'reel') AS reels,
   (SELECT count(*)::int FROM media_items WHERE active AND type = 'video') AS videos,

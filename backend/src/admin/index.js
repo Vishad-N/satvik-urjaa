@@ -9,6 +9,7 @@ import { orderAdminRoutes } from './orders.js';
 import { DEFAULT_COST } from './password.js';
 import { productRoutes } from './products.js';
 import { refundRoute } from './refund.js';
+import { reviewAdminRoutes } from './reviews.js';
 import { findSession } from './session.js';
 import { summaryRoutes } from './summary.js';
 import { uploadRoutes } from './uploads.js';
@@ -54,6 +55,7 @@ export async function adminRoutes(scope, { pool, config, razorpay, mediaStore, s
   refundRoute(scope, options);
   csvRoute(scope, options);
   leadAdminRoutes(scope, options);
+  reviewAdminRoutes(scope, options);
   productRoutes(scope, options);
   mediaRoutes(scope, options);
   contentRoutes(scope, options);

@@ -152,18 +152,20 @@ export function orderRoutes(app, { pool, config, razorpay }) {
     // is left to the webhook.
     const paid = { ok: true, payment_id: paymentId };
     try {
-      const { rowCount } = await pool.query('SELECT 1 FROM orders WHERE razorpay_order_id = $1', [orderId]);
-      if (!rowCount) {
+      const { rows: [found] } = await pool.query('SELECT track_token FROM orders WHERE razorpay_order_id = $1', [orderId]);
+      if (!found) {
         request.log.warn({ payment: paymentId }, 'verified payment for an order that is not in the database');
         return paid;
       }
+      // The signature has shown this is the buyer.
+      paid.track_token = found.track_token;
       const payment = await razorpay.fetchPayment(paymentId);
       if (payment.status !== 'captured' || payment.order_id !== orderId) {
         request.log.warn({ payment: paymentId, status: payment.status }, 'payment is not captured for this order yet');
         return paid;
       }
       await withTransaction(pool, (client) => markPaid(client, {
-        razorpayOrderId: orderId, payment: { ...payment, id: paymentId }, actor: 'verify', log: request.log,
+        razorpayOrderId: orderId, payment: { ...payment, id: paymentId }, actor: 'verify', config, log: request.log,
       }));
     } catch (err) {
       request.log.error({ payment: paymentId, failure: safeError(err) }, 'payment verified but not recorded; left to the webhook');

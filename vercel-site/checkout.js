@@ -204,9 +204,12 @@
   async function verify(resp, order) {
     const box = shell(`<div class="suco-done"><div class="om">ॐ</div><h2 id="sucoTitle">Confirming your payment…</h2><p>Please don't close this page.</p></div>`);
     let ok = false;
+    let token = '';
     try {
       const r = await fetch(window.CATALOG ? '/api/v1/orders/verify' : '/api/verify-payment', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(resp) });
-      ok = r.ok && (await r.json()).ok === true;
+      const data = r.ok ? await r.json() : {};
+      ok = data.ok === true;
+      token = data.track_token || '';
     } catch (e) {}
     if (ok) {
       writeJSON(CART_KEY, []);
@@ -215,6 +218,7 @@
         <p>Thank you. Your order is confirmed and we will contact you on WhatsApp with dispatch details.</p>
         <p>Payment ID: <code>${esc(resp.razorpay_payment_id)}</code></p>
         <p>Order: <code>${esc(order.receipt)}</code></p>
+        ${token ? `<p><a href="track.html#${esc(encodeURIComponent(token))}" style="color:#1C1C1C;font-weight:800;text-decoration:underline">Track your order</a></p>` : ''}
         <button type="button" class="suco-pay" style="max-width:280px;margin-top:14px" id="sucoDone">Continue exploring</button></div>`;
       box.querySelector('#sucoDone').addEventListener('click', () => { close(); location.reload(); });
       box.querySelector('.suco-x').addEventListener('click', () => location.reload());
