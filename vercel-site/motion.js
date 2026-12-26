@@ -100,3 +100,14 @@
     });
   }
 })();
+
+// Button hovers: the second colour starts where the pointer comes in and closes where it goes out (theme.css)
+for (const type of ['pointerover', 'pointerout']) {
+  document.addEventListener(type, (e) => {
+    const button = e.pointerType === 'mouse' && e.target.closest?.('button, a');
+    if (!button || button.contains(e.relatedTarget)) return;
+    const box = button.getBoundingClientRect();
+    button.style.setProperty('--x', `${e.clientX - box.left}px`);
+    button.style.setProperty('--y', `${e.clientY - box.top}px`);
+  });
+}

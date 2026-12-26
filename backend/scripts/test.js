@@ -21,7 +21,7 @@ process.on('SIGINT', () => {});
 try {
   await cluster.start();
   process.exitCode = await new Promise((resolve, reject) => {
-    const tests = spawn(process.execPath, ['--test', 'test/*.test.js'], {
+    const tests = spawn(process.execPath, ['--test', '--test-concurrency=3', 'test/*.test.js'], {
       cwd: path.join(import.meta.dirname, '..'),
       stdio: 'inherit',
       env: { ...process.env, TEST_DATABASE_URL: cluster.url('postgres') },
