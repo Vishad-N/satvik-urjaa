@@ -27,7 +27,7 @@ test('served catalogue equals products-data.js, Hindi included', async () => {
   const res = await get();
   assert.equal(res.statusCode, 200);
   assert.equal(res.headers['content-type'], 'text/javascript; charset=utf-8');
-  assert.equal(res.headers['cache-control'], 'public, max-age=60, stale-while-revalidate=600');
+  assert.equal(res.headers['cache-control'], 'public, max-age=60, stale-while-revalidate=60');
   const { products, reels, videos, siteContent } = await catalog();
   assert.equal(products.length, 14);
   assert.equal(reels.length, 6);

@@ -1,6 +1,7 @@
 import { buildApp } from './app.js';
-import { loadConfig } from './config.js';
+import { loadConfig, missingSettings } from './config.js';
 import { createPool } from './db.js';
+import { createEmailWorker } from './email-worker.js';
 
 let config;
 try {
@@ -11,16 +12,19 @@ try {
 }
 
 const pool = createPool(config.databaseUrl);
-const app = await buildApp({ pool });
+const app = await buildApp({ pool, config });
+const emailWorker = createEmailWorker({ pool, config, log: app.log });
+const missing = missingSettings(config);
+if (missing.length) app.log.warn(`not set: ${missing.join(', ')}`);
 
 let closing = false;
 async function shutdown(signal) {
   if (closing) return;
   closing = true;
   app.log.info(`${signal} received, shutting down`);
-  setTimeout(() => process.exit(1), 10_000).unref(); // never hang a restart
+  setTimeout(() => process.exit(1), 15_000).unref(); // never hang a restart
   try {
-    await app.close();
+    await Promise.all([app.close(), emailWorker.stop()]);
     await pool.end();
   } catch (err) {
     app.log.error(err, 'shutdown failed');
@@ -32,6 +36,7 @@ process.on('SIGINT', shutdown);
 
 try {
   await app.listen({ port: config.port, host: config.host });
+  emailWorker.start();
 } catch (err) {
   app.log.error(err);
   await pool.end();

@@ -1,7 +1,8 @@
 /* ==========================================================
    SATVIK URJA — Razorpay checkout (works on every page)
    Takes over every "Proceed to Sacred Checkout" button.
-   Server side: /api/create-order and /api/verify-payment
+   Server side: /api/v1/orders when the page's prices come from the API
+   (window.CATALOG), otherwise the Vercel functions.
    ========================================================== */
 (function () {
   const CART_KEY = 'satvikurja_cart';
@@ -17,7 +18,7 @@
     const prods = window.PRODUCTS || [];
     return readJSON(CART_KEY, [])
       .map((c) => ({ c, p: prods.find((p) => p.id === c.id) }))
-      .filter((x) => x.p && Number(x.p.price) > 0)
+      .filter(({ c, p }) => p && Number(p.price) > 0 && (!c.variant || (p.variants || []).includes(c.variant)))
       .map(({ c, p }) => ({ variant: c.variant || (p.variants || [])[0] || '', id: p.id, name: p.name, price: Number(p.price), qty: Math.max(1, parseInt(c.qty, 10) || 1), image: p.image }));
   }
 
@@ -34,6 +35,17 @@
       });
     }
     return rzpLoading;
+  }
+
+  // Loads the current product list; the unique address gets past every cache.
+  function refreshCatalog() {
+    return new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = '/api/v1/catalog.js?t=' + Date.now();
+      s.onload = () => { window.PRODUCTS = window.CATALOG.products; resolve(); };
+      s.onerror = resolve;
+      document.head.appendChild(s);
+    });
   }
 
   /* ---------- styles ---------- */
@@ -93,9 +105,9 @@
   }
 
   /* ---------- checkout form ---------- */
-  function openCheckout() {
+  function openCheckout(message) {
     const lines = cartLines();
-    if (!lines.length) { toast('Your Sacred Bag is empty.'); return; }
+    if (!lines.length) { close(); toast(message || 'Your Sacred Bag is empty.'); return; }
     closeCartDrawer();
     const total = lines.reduce((s, l) => s + l.price * l.qty, 0);
     const d = readJSON(DETAILS_KEY, {});
@@ -124,6 +136,7 @@
         </form>
       </div>`);
     box.querySelector('#sucoForm').addEventListener('submit', (e) => { e.preventDefault(); pay(box, lines); });
+    if (message) box.querySelector('#sucoErr').textContent = message;
     setTimeout(() => box.querySelector('#suName')?.focus(), 50);
   }
 
@@ -147,12 +160,18 @@
     btn.disabled = true; btn.textContent = 'Opening secure payment…';
     try {
       await loadRazorpay().catch(() => { throw new Error('Could not load Razorpay. Please check your internet and try again.'); });
-      const r = await fetch('/api/create-order', {
+      // the server that charges must be the one whose prices the page shows
+      const r = await fetch(window.CATALOG ? '/api/v1/orders' : '/api/create-order', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items: lines.map((l) => ({ id: l.id, qty: l.qty, variant: l.variant })), customer })
+        body: JSON.stringify({ items: lines.map((l) => ({ id: l.id, qty: l.qty, variant: l.variant })), customer, total: lines.reduce((s, l) => s + l.price * l.qty, 0) })
       });
       let data = {};
       try { data = await r.json(); } catch (e) {}
+      if (data.code === 'price_changed' || data.code === 'unavailable') {
+        await refreshCatalog();
+        if (back) openCheckout(data.error); // unless the buyer closed it meanwhile
+        return;
+      }
       if (!r.ok) throw new Error(data.error === 'not_configured' ? 'Online payment is being set up. Please try again shortly or contact us on WhatsApp.' : (data.error || 'Could not start payment. Please try again.'));
 
       const rzp = new window.Razorpay({
@@ -186,7 +205,7 @@
     const box = shell(`<div class="suco-done"><div class="om">ॐ</div><h2 id="sucoTitle">Confirming your payment…</h2><p>Please don't close this page.</p></div>`);
     let ok = false;
     try {
-      const r = await fetch('/api/verify-payment', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(resp) });
+      const r = await fetch(window.CATALOG ? '/api/v1/orders/verify' : '/api/verify-payment', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(resp) });
       ok = r.ok && (await r.json()).ok === true;
     } catch (e) {}
     if (ok) {

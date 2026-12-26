@@ -1,9 +1,22 @@
 import etag from '@fastify/etag';
+import rateLimit from '@fastify/rate-limit';
 import Fastify from 'fastify';
 import { catalogScript } from './catalog.js';
+import { errorHandler } from './errors.js';
+import { leadRoutes } from './leads.js';
+import { orderRoutes } from './orders.js';
+import { createRazorpay } from './razorpay.js';
+import { webhookRoutes } from './webhook.js';
 
-export async function buildApp({ pool, staticDir, logger = true }) {
-  const app = Fastify({ logger });
+// The site reaches the API through Vercel's proxy, so request.ip would be the
+// same for every buyer. The header can be faked; that is accepted.
+const clientKey = (request) => String(request.headers['x-vercel-forwarded-for'] || request.ip).slice(0, 100);
+
+export async function buildApp({ pool, staticDir, logger = true, config = {}, razorpay = createRazorpay(config) }) {
+  const app = Fastify({ logger, bodyLimit: 64 * 1024, trustProxy: 'loopback' });
+  app.setErrorHandler(errorHandler);
+  // Applies only to the routes that ask for a limit.
+  await app.register(rateLimit, { global: false, keyGenerator: clientKey });
 
   // Registered in its own scope so ETags apply to the catalogue only.
   await app.register(async (scope) => {
@@ -12,7 +25,7 @@ export async function buildApp({ pool, staticDir, logger = true }) {
       reply.type('text/javascript; charset=utf-8');
       try {
         const body = await catalogScript(pool);
-        reply.header('cache-control', 'public, max-age=60, stale-while-revalidate=600');
+        reply.header('cache-control', 'public, max-age=60, stale-while-revalidate=60');
         return body;
       } catch (err) {
         request.log.error(err, 'catalogue could not be read');
@@ -33,6 +46,10 @@ export async function buildApp({ pool, staticDir, logger = true }) {
       return { ok: false };
     }
   });
+
+  orderRoutes(app, { pool, config, razorpay });
+  webhookRoutes(app, { pool, config });
+  leadRoutes(app, { pool });
 
   if (staticDir) {
     // Imported here because it is only a development dependency.

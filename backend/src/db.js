@@ -20,6 +20,15 @@ export async function inTransaction(client, work) {
   }
 }
 
+export async function withTransaction(pool, work) {
+  const client = await pool.connect();
+  try {
+    return await inTransaction(client, () => work(client));
+  } finally {
+    client.release();
+  }
+}
+
 // Case-insensitive because Windows paths may differ only in letter case.
 export const isMain = (filename) =>
   Boolean(process.argv[1]) && path.resolve(process.argv[1]).toLowerCase() === filename.toLowerCase();

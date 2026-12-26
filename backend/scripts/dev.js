@@ -1,7 +1,11 @@
 // Local development: database, API and website in one command.
+import fs from 'node:fs';
 import path from 'node:path';
+import { parseEnv } from 'node:util';
 import { buildApp } from '../src/app.js';
+import { loadConfig, missingSettings, SERVICE_SETTINGS } from '../src/config.js';
 import { createPool } from '../src/db.js';
+import { createEmailWorker } from '../src/email-worker.js';
 import { importCatalog } from '../src/import-catalog.js';
 import { migrate } from '../src/migrate.js';
 import { createCluster } from './embedded-pg.js';
@@ -13,11 +17,22 @@ const cluster = createCluster({ dir: path.join(root, '.pgdata'), port: 5544 });
 let startedPostgres = false;
 let pool;
 let app;
+let emailWorker;
+
+// Payment and email settings may come from .env; the database never does.
+function serviceEnv() {
+  const file = path.join(root, '.env');
+  const fromFile = fs.existsSync(file) ? parseEnv(fs.readFileSync(file, 'utf8')) : {};
+  const names = [...Object.values(SERVICE_SETTINGS), 'NOTIFY_FROM'];
+  return Object.fromEntries(names.map((name) => [name, process.env[name] || fromFile[name]]));
+}
 
 async function start() {
   startedPostgres = await cluster.start();
   if (!startedPostgres) console.log('PostgreSQL was already running; it will be left running on exit.');
-  pool = createPool(await cluster.ensureDatabase('satvik_urja'));
+  const databaseUrl = await cluster.ensureDatabase('satvik_urja');
+  const config = loadConfig({ ...serviceEnv(), DATABASE_URL: databaseUrl });
+  pool = createPool(databaseUrl);
   await migrate(pool);
   const { rows } = await pool.query('SELECT count(*)::int AS n FROM products');
   if (rows[0].n === 0) {
@@ -26,13 +41,17 @@ async function start() {
   } else {
     console.log(`Using the existing database (${rows[0].n} products).`);
   }
-  app = await buildApp({ pool, staticDir: path.join(root, '..', 'vercel-site') });
+  app = await buildApp({ pool, config, staticDir: path.join(root, '..', 'vercel-site') });
   await app.listen({ port, host });
+  const missing = missingSettings(config);
+  if (missing.length) console.warn(`Not set: ${missing.join(', ')}`);
+  emailWorker = createEmailWorker({ pool, config, log: app.log });
+  emailWorker.start();
   console.log(`\nSite: http://${host}:${port}/   (Ctrl+C to stop)\n`);
 }
 
 async function stop() {
-  await app?.close();
+  await Promise.all([app?.close(), emailWorker?.stop()]);
   await pool?.end();
   if (startedPostgres) await cluster.stop();
 }
