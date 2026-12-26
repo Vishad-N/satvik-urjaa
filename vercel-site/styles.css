@@ -586,18 +586,6 @@ img {
   box-shadow: 0 18px 36px rgba(244, 219, 24, 0.14);
 }
 
-.cat-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #F6F6F7, #FFF6B8);
-  display: grid;
-  place-items: center;
-  font-size: 1.65rem;
-  margin-bottom: 4px;
-  border: 1px solid rgba(244, 219, 24, 0.25);
-}
-
 .cat-card h3 {
   font-size: 1rem;
   color: var(--bg-maroon);
@@ -3015,15 +3003,6 @@ img {
   box-shadow: 0 20px 40px rgba(244, 219, 24, 0.2);
 }
 
-.royal-cat .cat-icon {
-  width: 60px;
-  height: 60px;
-  background: linear-gradient(135deg, #F4DB18 0%, #D9BE00 100%);
-  border: 1.5px solid #FFF6B8;
-  box-shadow: 0 8px 18px rgba(244, 219, 24, 0.25);
-  font-size: 1.7rem;
-}
-
 .cat-hi {
   font-size: 0.72rem;
   font-weight: 700;
@@ -4526,13 +4505,6 @@ img {
 .category-grid-10 .royal-cat::before {
   border-radius: 50% !important;
   inset: 7px;
-}
-
-.category-grid-10 .royal-cat .cat-icon {
-  width: 48px;
-  height: 48px;
-  font-size: 1.35rem;
-  margin-bottom: 2px;
 }
 
 .category-grid-10 .royal-cat h3 {
@@ -6138,12 +6110,6 @@ h1, h2, h3, h4 {
   box-shadow: 0 10px 24px rgba(217, 190, 0, 0.1) !important;
 }
 
-.royal-cat .cat-icon {
-  background: #FFFFFF !important;
-  border: 1px solid #D5D5D5 !important;
-  box-shadow: none !important;
-}
-
 .royal-cat .cat-link {
   background: #181818 !important;
   border: none !important;
@@ -6507,32 +6473,6 @@ h1, h2, h3,
 .hub-tab .inline-svg {
   color: currentColor;
   margin-right: 0;
-}
-
-.cat-card.royal-cat .cat-icon {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 58px !important;
-  height: 58px !important;
-  margin: 0 auto 10px !important;
-  border-radius: 50% !important;
-  background: #FFFFFF !important;
-  border: 1px solid #D4D4D4 !important;
-  color: #222222 !important;
-  transition: transform 0.35s ease, border-color 0.35s ease, background-color 0.35s ease !important;
-}
-
-.cat-card.royal-cat .cat-icon svg {
-  width: 24px;
-  height: 24px;
-}
-
-.cat-card.royal-cat:hover .cat-icon {
-  background: #D9BE00 !important;
-  color: #1C1C1C !important;
-  border-color: #D9BE00 !important;
-  transform: scale(1.05);
 }
 
 .temple-bell-btn svg,

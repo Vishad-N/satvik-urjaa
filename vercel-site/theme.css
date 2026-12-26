@@ -866,3 +866,8 @@ body{background:var(--iv)}
  .cart-trigger:not(#_):hover .cart-badge{background:#1C1C1C!important;color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF}
 }
 @media(prefers-reduced-motion:reduce){:is(.btn-saffron,.btn-saffron-sm,.btn-add-cart,.wb-buy-btn,.kxs-buy,.pdp-add-btn,.kxp-add,.btn-live-site,.finder-submit-btn,.btn-outline-gold,.btn-outline-maroon,.btn-sm-outline,.btn-quick-view,.reel-play-btn,.kxp-buy,.btn-wa-green,.btn-expert-purple,.cart-trigger)::before{transition:none!important}}
+/* category circles: a small picture of the thing itself (assets/categories) */
+.cat-art{width:96px;height:96px;margin:-6px 0 0;transition:transform .35s cubic-bezier(.23,1,.32,1)}
+@media(max-width:680px){.cat-art{width:78px;height:78px}}
+@media(hover:hover) and (pointer:fine){.cat-card:hover .cat-art{transform:translateY(-3px) scale(1.09)}}
+@media(prefers-reduced-motion:reduce){.cat-art{transition:none}.cat-card:hover .cat-art{transform:none}}
