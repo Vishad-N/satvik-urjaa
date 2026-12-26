@@ -495,7 +495,7 @@ window.checkPdpPincode = function () {
     return;
   }
   msg.style.color = '#1B7A43';
-  msg.textContent = `✓ Deliverable to ${pin} in 2–4 Days • Free Kashi Energization`;
+  msg.textContent = `✓ Deliverable to ${pin} in 2–6 Days • Free Kashi Energization`;
 };
 
 // Render Reels inside Product Page

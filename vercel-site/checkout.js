@@ -74,6 +74,7 @@
   .suco-pay:hover{background:#E2C800}.suco-pay:disabled{opacity:.6;cursor:wait}
   .suco-err{grid-column:1/-1;margin:0;color:#B3261E;font-size:.86rem;min-height:1em}
   .suco-safe{grid-column:1/-1;margin:0;text-align:center;color:#5F6166;font-size:.78rem}
+  .suco-safe a{color:#1C1C1C;font-weight:600;text-decoration:underline}
   .suco-done{text-align:center;padding:30px 22px}
   .suco-done .om{font-size:2.6rem;line-height:1;margin-bottom:8px}
   .suco-done h2{margin:0 0 8px;font-size:1.35rem}
@@ -132,6 +133,7 @@
           <label>Gotra (optional)<input id="suGotra" name="gotra" value="${esc(d.gotra)}"></label>
           <p class="suco-err" id="sucoErr" role="alert"></p>
           <button type="submit" class="suco-pay" id="sucoPay">Pay ${inr(total)} securely</button>
+          <p class="suco-safe">By paying you agree to our <a href="terms.html" target="_blank">Terms</a>, <a href="refunds.html" target="_blank">Refund Policy</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>.</p>
           <p class="suco-safe">🔒 Payments are processed by Razorpay. We never see your card or UPI PIN.</p>
         </form>
       </div>`);
