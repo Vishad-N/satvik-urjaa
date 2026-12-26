@@ -149,12 +149,27 @@ function showToast(msg) {
 
 const CARD_LABELS = { rudraksha: 'Rudraksha', mala: 'Mala', bracelet: 'Bracelet', gemstone: 'Gemstone', yantra: 'Yantra', puja: 'Puja & Vastu' };
 
+// Several products share one photo. These have their own crop of it in assets/cards;
+// a product whose photo has since been changed shows the new photo instead.
+const CARD_CROPS = {
+  'tiger-eye-rudraksha-bracelet': 'assets/mala-bracelet.jpg',
+  'pyrite-dhan-bracelet': 'assets/pyrite-bracelet.jpg',
+  'navratna-luxury-bracelet': 'assets/pyrite-bracelet.jpg',
+  'ceylon-pukhraj': 'assets/pukhraj-neelam.jpg',
+  'neelam-blue-sapphire': 'assets/pukhraj-neelam.jpg',
+  'sat-mukhi-rudraksha': 'assets/hero-rudraksha.jpg',
+  'char-mukhi-rudraksha': 'assets/hero-rudraksha.jpg',
+  'gauri-shankar-rudraksha': 'assets/hero-rudraksha.jpg',
+  'kashi-puja-box': 'assets/hero-rudraksha.jpg',
+};
+
 function buildProductCardHtml(p) {
+  const photo = CARD_CROPS[p.id] === p.image ? `assets/cards/${p.id}.jpg` : p.image;
   const isSaved = Boolean(window.getWishlist?.().includes(p.id));
   const off = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
   return `
       <article class="product-card pcard">
-        <a href="product.html?id=${p.id}" class="pcard-photo" tabindex="-1" aria-hidden="true"><img src="${p.image}" alt="" loading="lazy" /></a>
+        <a href="product.html?id=${p.id}" class="pcard-photo" tabindex="-1" aria-hidden="true"><img src="${photo}" alt="" loading="lazy" /></a>
         <button class="wishlist-btn ${isSaved ? 'saved' : ''}" data-wish="${p.id}" onclick="toggleWishlist('${p.id}', this)" title="Save to Wishlist" aria-label="Save ${p.name} to wishlist">${isSaved ? '♥' : '♡'}</button>
         <div class="pcard-body">
           <span class="pcard-type">${CARD_LABELS[p.category] ?? ''}</span>
@@ -182,9 +197,21 @@ function renderShowcaseStrips() {
   }
 }
 
+// Widen as many cards as the last row has empty places, so every row is full
+function fillRows() {
+  const cards = [...productGrid.querySelectorAll('.pcard')];
+  const n = cards.length;
+  const columns = getComputedStyle(productGrid).gridTemplateColumns.split(' ').length;
+  const gaps = (columns - (n % columns)) % columns;
+  const second = columns === 4 && n >= 10 ? n - 6 : n - 1; // starts or ends a row, never splits one
+  const wide = [0, second, 3].slice(0, gaps);
+  cards.forEach((card, i) => card.classList.toggle('wide', wide.includes(i)));
+}
+
 // Render Catalog (Each product links directly to product.html?id=...)
 function renderProducts() {
   if (!productGrid) return;
+  document.querySelectorAll('#filterTabs .filter-tab').forEach((t) => t.setAttribute('aria-pressed', t.dataset.filter === activeFilter));
   let list = PRODUCTS.filter((item) => {
     const matchCategory = activeFilter === 'all' || item.category === activeFilter;
     const q = searchQuery.trim().toLowerCase();
@@ -212,6 +239,7 @@ function renderProducts() {
   }
 
   productGrid.innerHTML = list.map(buildProductCardHtml).join('');
+  fillRows();
 }
 
 // Render Watch and Buy Reels Section
@@ -740,6 +768,8 @@ document.querySelectorAll('.cat-card, [data-footer-filter]').forEach((el) => {
     if (catSec) catSec.scrollIntoView({ behavior: 'smooth' });
   });
 });
+
+if (productGrid) ['(max-width: 1080px)', '(max-width: 820px)'].forEach((q) => matchMedia(q).addEventListener('change', fillRows));
 
 if (sortSelect) sortSelect.addEventListener('change', (e) => {
   sortMode = e.target.value;
