@@ -615,13 +615,13 @@ body{background:var(--iv)}
 }
 
 /* ---------- product cards: the home sections and "Related Sacred Treasures" on product pages ---------- */
-.catalog-section,.pdp-related-section,.pcard{--pc-font:Montserrat,'Noto Sans Devanagari',sans-serif}
-.catalog-section :is(.filter-tab,.sort-select),:is(.catalog-section,.pdp-related-section) :is(.section-kicker,.section-title),.pcard,.pcard :is(h3,button){font-family:var(--pc-font)!important}
+.catalog-section,.pdp-related-section,.pdp-reviews-section,.pcard{--pc-font:Montserrat,'Noto Sans Devanagari',sans-serif}
+.catalog-section :is(.filter-tab,.sort-select),:is(.catalog-section,.pdp-related-section,.pdp-reviews-section) :is(.section-kicker,.section-title),.pcard,.pcard :is(h3,button){font-family:var(--pc-font)!important}
 .catalog-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;margin-bottom:32px}
-:is(.catalog-section,.pdp-related-section) .section-kicker{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-size:.82rem!important}
-:is(.catalog-section,.pdp-related-section) .section-kicker::before{content:"";width:13px;height:13px;border-radius:50%;background:#F4DB18;border:1.5px solid #1C1C1C}
-:is(.catalog-section,.pdp-related-section) .section-title{font-weight:600!important;font-size:clamp(1.75rem,3vw,2.75rem)!important;letter-spacing:-.025em!important;margin:0}
-:is(.catalog-section,.pdp-related-section) .section-title::after{display:none}
+:is(.catalog-section,.pdp-related-section,.pdp-reviews-section) .section-kicker{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-size:.82rem!important}
+:is(.catalog-section,.pdp-related-section,.pdp-reviews-section) .section-kicker::before{content:"";width:13px;height:13px;border-radius:50%;background:#F4DB18;border:1.5px solid #1C1C1C}
+:is(.catalog-section,.pdp-related-section,.pdp-reviews-section) .section-title{font-weight:600!important;font-size:clamp(1.75rem,3vw,2.75rem)!important;letter-spacing:-.025em!important;margin:0}
+:is(.catalog-section,.pdp-related-section,.pdp-reviews-section) .section-title::after{display:none}
 .catalog-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
 .catalog-section .filter-tab,.catalog-section .sort-select{height:46px;padding:0 20px;border:1px solid transparent;border-radius:999px;background-color:#F1F2F5;color:#1C1C1C;font-size:.9rem;font-weight:600;white-space:nowrap;transition:background-color .2s ease,color .2s ease}
 .catalog-section .filter-tab.active{background:#1C1C1C;color:#FFFFFF}
@@ -871,3 +871,94 @@ body{background:var(--iv)}
 @media(max-width:680px){.cat-art{width:78px;height:78px}}
 @media(hover:hover) and (pointer:fine){.cat-card:hover .cat-art{transform:translateY(-3px) scale(1.09)}}
 @media(prefers-reduced-motion:reduce){.cat-art{transition:none}.cat-card:hover .cat-art{transform:none}}
+
+/* ---------- product page: Devotee Reviews. Without reviews: photo and form side by side.
+   With reviews: photo and reviews side by side, the form in a row of its own ---------- */
+.pdp-reviews-section .section-header{margin-bottom:28px}
+.rv{display:grid;grid-template:"stage write" auto "list list" auto/minmax(0,5fr) minmax(0,7fr);gap:24px;font-family:var(--pc-font)}
+.rv :is(h3,h4,input,textarea,button){font-family:var(--pc-font)!important}
+.rv.has-reviews{grid-template:"stage list" auto "write write" auto/minmax(0,5fr) minmax(0,7fr)}
+.rv-side{grid-area:stage;display:grid}
+.rv-stage{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:460px;border-radius:28px;overflow:hidden;background:#17130E}
+.rv-stage img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+/* the shade belongs to the text, so it covers it whatever its height and the photo behind */
+.rv-stage-text{width:100%;padding:112px 32px 32px;background:linear-gradient(180deg,rgba(23,19,14,0),rgba(23,19,14,.84) 104px,#17130E);color:#FFFFFF}
+.rv-stage-text>span{display:block;margin-bottom:8px;color:#DDD6C9;font-size:.95rem;font-weight:500}
+.rv-stage-text p{margin:0;color:#FFFFFF;font-size:clamp(1.35rem,2vw,1.8rem);font-weight:600;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.rv-stage .big-rating{color:#FFFFFF;font-family:var(--pc-font);font-size:4rem;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.rv-stage .big-rating span{color:#DDD6C9;letter-spacing:0}
+.rv-stage .stars-row{color:#F4DB18;font-size:1.5rem}
+.rv-stage .stars-row+p{font-size:1rem;font-weight:500;letter-spacing:0}
+.rv-write{grid-area:write;padding:32px;border-radius:28px;background:#F4F5F7}
+.rv-write h3{margin:0 0 20px;color:#1C1C1C;font-family:var(--pc-font);font-size:1.3rem;font-weight:600;letter-spacing:-.02em}
+.rv-write #revVerified{margin:-10px 0 18px;color:#1F7A50;font-size:.92rem}
+.rv-form{position:relative;display:grid;grid-template:"name city" auto "rating rating" auto "title title" auto "body body" 1fr "send send" auto/minmax(0,1fr) minmax(0,1fr);gap:18px 16px}
+.rv-form label,.rv-form legend{color:#1C1C1C;font-size:.9rem;font-weight:600}
+.rv-name{grid-area:name}.rv-city{grid-area:city}.rv-title{grid-area:title}.rv-send{grid-area:send}
+.rv-body{grid-area:body;display:flex;flex-direction:column}
+.rv-form :is(input[type=text],textarea){display:block;width:100%;margin-top:8px;padding:13px 16px;border:1px solid #8A8C91;border-radius:14px;background:#FFFFFF;color:#1C1C1C;font-size:1rem;font-weight:500;line-height:1.5;transition:border-color .2s ease,box-shadow .2s ease}
+.rv-form textarea{flex:1;min-height:116px;resize:vertical}
+.rv-form ::placeholder{color:#5F6166;opacity:1}
+.rv-form :is(input[type=text],textarea):focus{outline:0;border-color:#1C1C1C;box-shadow:0 0 0 3px rgba(244,219,24,.6)}
+.rv-rating{grid-area:rating;min-width:0;margin:0;padding:0;border:0}
+/* each star fills when it, or one after it, is chosen */
+.rv-stars{position:relative;display:flex;align-items:center;margin:4px 0 0 -7px}
+.rv-stars label{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;cursor:pointer}
+.rv-stars input{position:absolute;width:44px;height:44px;margin:0;opacity:0;cursor:pointer}
+.rv-stars span{color:#FFFFFF;font-size:2rem;line-height:1;-webkit-text-stroke:2.5px #6A6C71;paint-order:stroke fill;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.rv-stars label:is(:has(:checked),:has(~ label :checked)) span{color:#F4DB18;-webkit-text-stroke-color:#1C1C1C}
+.rv-stars label:active span{transform:scale(.88)}
+.rv-stars label:has(:focus-visible){outline:2px solid #1C1C1C;outline-offset:-2px}
+.rv-stars em{position:absolute;left:232px;color:#1C1C1C;font-style:normal;font-weight:500;white-space:nowrap;opacity:0}
+.rv-stars label:has(:checked) em{opacity:1}
+.rv-send{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.rv-send .btn-saffron-sm{min-height:50px;padding:0 32px;font-family:var(--pc-font);font-size:1rem;font-weight:700!important}
+.rv-send p{margin:0;color:#B3261E;font-size:.92rem;font-weight:500}
+.rv-send p:empty{display:none}
+.rv-write:has(.rv-thanks){display:grid;align-items:center}
+.rv-write:has(.rv-thanks) h3{display:none}
+.rv-thanks{margin:0;color:#1C1C1C;font-size:clamp(1.25rem,2.2vw,1.8rem);font-weight:600;line-height:1.35;letter-spacing:-.02em;text-wrap:balance}
+.rv-reviews{grid-area:list;display:flex;flex-direction:column;align-items:flex-start;gap:16px;min-width:0}
+.rv-reviews:not(:has(.review-card)):has([hidden]){display:none}
+.rv-list{display:grid;flex:1;gap:16px;width:100%}
+.rv-list:empty{display:none}
+.kx-pdp .pdp-reviews-section .rv-list .review-card{display:flex;flex-direction:column;padding:24px 26px;border:1px solid #E2E2E4!important;border-radius:24px}
+.rv-list .review-top{gap:16px}
+.rv-list .review-top strong{overflow-wrap:anywhere}
+.rv-list :is(.review-city,.review-date){color:#5F6166;font-size:.84rem}
+.rv-list .review-stars{flex:none}
+.rv-list h4{color:#1C1C1C;font-family:var(--pc-font);font-size:1.08rem;font-weight:600;overflow-wrap:anywhere}
+.rv-list p{color:#404247;font-size:.96rem;line-height:1.6}
+.rv-list .review-date{margin-top:auto}
+/* a single review has the height of the photo to itself, so it is set larger */
+.rv-list .review-card:only-child h4{margin:auto 0 10px;font-size:clamp(1.25rem,2.2vw,1.8rem);line-height:1.25;letter-spacing:-.02em}
+.rv-list .review-card:only-child p{margin-bottom:auto;font-size:1.1rem}
+.rv-list .review-card:only-child .review-date{margin-top:16px}
+@media(hover:hover) and (pointer:fine){
+ .rv-stars:hover label:is(:hover,:has(~ label:hover)) span{color:#F4DB18;-webkit-text-stroke-color:#1C1C1C}
+ .rv-stars:hover label:hover~label span{color:#FFFFFF;-webkit-text-stroke-color:#6A6C71}
+ .rv-stars:hover em{opacity:0!important}
+ .rv-stars label:hover em{opacity:1!important}
+}
+@media(min-width:981px){
+ /* .rv-side keeps the photo inside its own row, off the form */
+ .has-reviews .rv-stage{position:sticky;top:150px;align-self:start;min-height:420px}
+ .has-reviews .rv-form{grid-template:"name city body" auto "rating rating body" auto "title title body" auto "send send send" auto/minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);column-gap:20px}
+}
+@media(max-width:980px){
+ .rv{display:flex;flex-direction:column;gap:16px}
+ .rv-reviews{order:1}.rv-write{order:2}
+ .rv-stage{min-height:340px}
+}
+@media(max-width:640px){
+ .rv-stage{min-height:300px;border-radius:22px}
+ .rv-stage-text{padding:112px 22px 22px}
+ .rv-write{padding:22px}
+ .rv-stars em{top:-26px;right:0;left:auto}
+ .rv-write{border-radius:22px}
+ .rv-form{gap:16px 12px}
+ .rv-send .btn-saffron-sm{width:100%}
+ .kx-pdp .pdp-reviews-section .rv-list .review-card{padding:20px;border-radius:20px}
+}
+@media(max-width:400px){.rv-form{grid-template:"name" auto "city" auto "rating" auto "title" auto "body" auto "send" auto/minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.rv-stars span,.rv-form :is(input[type=text],textarea){transition:none}}

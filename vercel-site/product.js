@@ -597,35 +597,42 @@ function renderPdpReviews() {
       <h2 class="section-title">Devotee Reviews</h2>
     </div>
 
-    <div class="reviews-layout">
-      <div class="reviews-summary-card">
-        <div id="reviewSummary" data-kx-ui><p>Loading reviews…</p></div>
-        <hr class="divider-gold" />
-        <h4>Share Your Experience / Feedback</h4>
+    <div class="rv" id="reviewsLayout">
+      <div class="rv-side"><div class="rv-stage">
+        <img src="${product.image}" alt="" loading="lazy" />
+        <div class="rv-stage-text">
+          <span>${product.name}</span>
+          <div id="reviewSummary" data-kx-ui><p>Loading reviews…</p></div>
+        </div>
+      </div></div>
+
+      <div class="rv-write">
+        <h3>Share Your Experience / Feedback</h3>
         <p id="revVerified" hidden>✓ Your review will be marked as <strong>Verified buyer</strong>.</p>
-        <form id="reviewForm" class="modal-form">
-          <input type="text" name="author" placeholder="Your Name" aria-label="Your name" maxlength="60" required />
-          <input type="text" name="city" placeholder="City (optional)" aria-label="City" maxlength="60" />
-          <select name="rating" aria-label="Rating">
-            <option value="5">★★★★★ (5/5 - Divine Experience)</option>
-            <option value="4">★★★★☆ (4/5 - Very Good)</option>
-            <option value="3">★★★☆☆ (3/5 - Good)</option>
-            <option value="2">★★☆☆☆ (2/5 - Fair)</option>
-            <option value="1">★☆☆☆☆ (1/5 - Poor)</option>
-          </select>
-          <input type="text" name="title" placeholder="Review Headline" aria-label="Review headline" maxlength="120" required />
-          <textarea name="body" rows="3" placeholder="Tell others about quality, packaging & spiritual experience..." aria-label="Your review" maxlength="2000" required></textarea>
+        <form id="reviewForm" class="rv-form">
+          <label class="rv-name">Your Name <input type="text" name="author" autocomplete="name" maxlength="60" required /></label>
+          <label class="rv-city">City (optional) <input type="text" name="city" autocomplete="address-level2" maxlength="60" /></label>
+          <fieldset class="rv-rating">
+            <legend>Rating</legend>
+            <div class="rv-stars">${['Poor', 'Fair', 'Good', 'Very Good', 'Divine Experience']
+              .map((word, i) => `<label><input type="radio" name="rating" value="${i + 1}" aria-label="${i + 1} out of 5, ${word}" required /><span aria-hidden="true">★</span><em aria-hidden="true">${word}</em></label>`)
+              .join('')}</div>
+          </fieldset>
+          <label class="rv-title">Review Headline <input type="text" name="title" maxlength="120" required /></label>
+          <label class="rv-body">Your Review <textarea name="body" rows="4" placeholder="Tell others about quality, packaging & spiritual experience..." maxlength="2000" required></textarea></label>
           <div aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;">
             <label>Website <input type="text" name="website" autocomplete="off" tabindex="-1" /></label>
           </div>
-          <p id="revError" role="alert" style="color:#B3261E;"></p>
-          <button type="submit" class="btn-saffron-sm">Submit Review</button>
+          <div class="rv-send">
+            <button type="submit" class="btn-saffron-sm">Submit Review</button>
+            <p id="revError" role="alert"></p>
+          </div>
         </form>
       </div>
 
-      <div>
-        <div class="reviews-list" id="reviewList" data-kx-ui></div>
-        <button type="button" class="btn-outline-maroon" id="reviewMore" style="margin-top:16px;" hidden></button>
+      <div class="rv-reviews">
+        <div class="rv-list" id="reviewList" data-kx-ui></div>
+        <button type="button" class="btn-outline-maroon" id="reviewMore" hidden></button>
       </div>
     </div>
   `;
@@ -651,6 +658,7 @@ function reviewCard(r) {
 
 function renderReviewSummary() {
   const box = document.getElementById('reviewSummary');
+  document.getElementById('reviewsLayout').classList.toggle('has-reviews', reviews.count > 0);
   if (!reviews.count) {
     box.replaceChildren(node('p', '', 'No reviews yet. Be the first to write one.'));
     return setRatingPill('No reviews yet');
@@ -706,7 +714,7 @@ async function submitReview(e) {
     });
     const data = await r.json().catch(() => ({}));
     if (!r.ok || !data.ok) throw new Error(data.error || '');
-    const thanks = node('p', '', 'धन्यवाद! Thank you. Your review will appear here after approval.');
+    const thanks = node('p', 'rv-thanks', 'धन्यवाद! Thank you. Your review will appear here after approval.');
     thanks.setAttribute('role', 'status');
     document.getElementById('revVerified').hidden = true;
     form.replaceWith(thanks);
