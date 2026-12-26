@@ -51,15 +51,14 @@
     const info = el('div', 'kxs-info');
     const price = el('div', 'kxs-price');
     price.append(el('b', '', money(p.price)));
-    if (off(p)) price.append(el('s', '', money(p.mrp)), el('em', '', `आप बचाते हैं ${money(p.mrp - p.price)}`));
+    if (off(p)) price.append(el('s', '', money(p.mrp)), el('span', 'kxs-off', `${off(p)}% OFF`), el('em', '', `आप बचाते हैं ${money(p.mrp - p.price)}`));
     const buy = el('a', 'kxs-buy', 'अभी खरीदें');
     buy.href = `product.html?id=${encodeURIComponent(p.id)}`;
     info.append(el('span', 'kxs-tag', p.badge || p.origin || ''), el('h2', '', p.name), price, buy);
     const art = el('a', 'kxs-art');
     art.href = buy.href; art.setAttribute('aria-label', p.name);
     const img = el('img'); img.src = p.image; img.alt = p.name;
-    art.append(el('i', 'kxs-ring'), img);
-    if (off(p)) { const seal = el('span', 'kxs-off'); seal.append(el('b', '', `${off(p)}%`), el('small', '', 'OFF')); art.append(seal); }
+    art.append(img);
     const mini = el('button', 'kxr-open');
     mini.type = 'button'; mini.setAttribute('aria-label', `${p.name} की reel बड़ी देखें`);
     mini.append(reelBox(p), el('span', 'kxr-label', '▶ Reel देखें'));
@@ -72,7 +71,7 @@
     const root = el('div', 'kxs');
     root.setAttribute('aria-roledescription', 'carousel');
     const slides = list.map(slide), nav = el('div', 'kxs-nav');
-    const dots = list.map((p, i) => { const d = el('button', 'kxs-dot'); d.type = 'button'; d.setAttribute('aria-label', p.name); d.append(el('i')); d.onclick = () => go(i); return d; });
+    const dots = list.map((p, i) => { const d = el('button', 'kxs-dot'); d.type = 'button'; const t = el('img'); t.src = p.image; t.alt = ''; d.append(t, el('span', '', p.name), el('i')); d.setAttribute('aria-label', p.name); d.onclick = () => go(i); return d; });
     const arrow = (t, label, step) => { const a = el('button', 'kxs-arrow', t); a.type = 'button'; a.setAttribute('aria-label', label); a.onclick = () => go(now + step); return a; };
     nav.append(arrow('‹', 'Previous', -1), ...dots, arrow('›', 'Next', 1));
     root.append(...slides, nav);
@@ -85,9 +84,9 @@
         const v = s.querySelector('video');
         if (v) { if (k === now && !still) v.play().catch(() => {}); else v.pause(); }
       });
-      dots.forEach((d, k) => d.classList.toggle('on', k === now));
+      dots.forEach((d, k) => { d.classList.toggle('on', k === now); d.setAttribute('aria-current', k === now); });
     }
-    // the progress bar in the active dot is the timer
+    // the progress bar under the active product is the timer
     nav.addEventListener('animationend', () => go(now + 1));
     let x = null;
     root.addEventListener('touchstart', (e) => { x = e.touches[0].clientX; }, { passive: true });
