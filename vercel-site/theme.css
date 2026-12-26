@@ -460,3 +460,47 @@ body{background:var(--iv)}
 .kx-arrow{position:absolute;top:36%;z-index:5;width:44px;height:44px;border-radius:50%;border:2px solid #FAE45A;background:#FFFFFF;color:#1C1C1C;font:900 22px/1 Roboto,sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(0, 0, 0,.4)}
 .kx-arrow.prev{left:-10px}.kx-arrow.next{right:-10px}
 .kx-arrow:disabled{opacity:0;pointer-events:none}
+
+/* ---------- home: Signature Picks ----------
+   One photo is the stage for the whole section; the products are glass panels on it. */
+.spotlight-section .kx-chakra{display:none}
+.spotlight-section .section-header{margin-bottom:32px}
+.spotlight-section .section-kicker{letter-spacing:.02em!important;text-transform:none}
+.spotlight-section .section-title{font-size:clamp(2.1rem,4vw,3.4rem)!important;letter-spacing:-.03em!important;text-wrap:balance}
+.spotlight-grid{--glass:rgba(24, 19, 13,.46);--glass-edge:rgba(255, 255, 255,.24);position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:0;min-height:580px;border-radius:28px;overflow:hidden;background:#17130E;box-shadow:0 40px 80px -36px rgba(28, 22, 10,.6)}
+.spotlight-hero-card{grid-area:1/1/2/3;min-height:0;border:0;border-radius:0;box-shadow:none!important;transform:none!important;padding:20px}
+/* the peak of the yantra stays in view: no scroll drift and no zoom from the middle */
+.spotlight-hero-card>img{object-position:50% 0;transform-origin:50% 0;translate:none!important;scale:1!important}
+.spotlight-hero-card video{position:absolute;inset:0}
+.spotlight-hero-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0, 0, 0,.08) 40%,rgba(0, 0, 0,.42)),linear-gradient(270deg,rgba(0, 0, 0,.4),rgba(0, 0, 0,0) 46%);pointer-events:none}
+.spotlight-hero-overlay,.spotlight-mini{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 rgba(255, 255, 255,.22),0 20px 40px -20px rgba(0, 0, 0,.6)!important}
+.spotlight-hero-overlay{width:min(440px,100%);padding:26px 28px 28px;border-radius:20px}
+.spotlight-hero-overlay h3{color:#FFFFFF;font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.12;letter-spacing:-.02em;margin:12px 0 10px;text-wrap:balance}
+.spotlight-hero-overlay p{color:#ECE8E0!important;font-size:.98rem!important;line-height:1.55;margin-bottom:20px!important}
+.spotlight-section .btn-saffron-sm{display:inline-block;padding:13px 26px;border-radius:999px;background:linear-gradient(180deg,#F9E54A,#EFD411)!important;box-shadow:inset 0 1px 0 rgba(255, 255, 255,.55),0 10px 24px -10px rgba(244, 219, 24,.55)!important;transition:transform .16s cubic-bezier(.23,1,.32,1),filter .2s ease!important}
+.spotlight-section .btn-saffron-sm::before,.spotlight-section .btn-saffron-sm::after{display:none!important}
+.spotlight-hero-card:active .btn-saffron-sm{transform:scale(.97)}
+.spotlight-side-list{grid-area:1/2;position:relative;z-index:2;gap:12px;padding:20px 20px 20px 0;pointer-events:none}
+.spotlight-mini{pointer-events:auto;gap:18px;padding:14px;border-radius:20px}
+.spotlight-mini img{flex:none;width:112px;height:112px;border-radius:12px;box-shadow:0 0 0 1px rgba(255, 255, 255,.16)}
+.spotlight-mini>div{min-width:0}
+.spotlight-mini .product-origin{display:block;color:#DDD6C9!important;font-size:.8rem;font-weight:500;letter-spacing:0!important;text-transform:none!important}
+.spotlight-mini h4{color:#FFFFFF!important;font-size:1.1rem!important;line-height:1.3;margin:4px 0 8px;overflow-wrap:break-word}
+.spotlight-mini strong{color:#F4DB18!important;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.spotlight-grid a:focus-visible{outline:2px solid #FFFFFF!important;outline-offset:-5px}
+@media(hover:hover) and (pointer:fine){
+ .spotlight-mini:hover{--glass:rgba(58, 48, 32,.5);border-color:rgba(244, 219, 24,.7);transform:translateX(-6px)!important}
+ .spotlight-hero-card:hover .btn-saffron-sm{filter:brightness(1.05)}
+}
+/* without blur the panels need a darker fill to stay readable */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.spotlight-grid{--glass:rgba(24, 19, 13,.86)}}
+@media(prefers-reduced-transparency:reduce){.spotlight-grid{--glass:rgba(24, 19, 13,.94)}}
+@media(max-width:900px){
+ .spotlight-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(470px,auto) auto;min-height:0;border-radius:22px}
+ .spotlight-hero-card{grid-area:1/1/3/2;display:grid;grid-template-rows:subgrid;padding:0 12px}
+ .spotlight-hero-card>img,.spotlight-hero-card>video{height:560px!important;-webkit-mask:linear-gradient(#000000 72%,transparent);mask:linear-gradient(#000000 72%,transparent)}
+ .spotlight-hero-overlay{grid-row:1;align-self:end;width:100%;padding:20px}
+ .spotlight-side-list{grid-area:2/1;padding:10px 12px 12px;gap:10px}
+ .spotlight-mini{padding:10px;gap:14px}.spotlight-mini img{width:84px;height:84px}
+ .spotlight-mini h4{font-size:1rem!important;margin:2px 0 4px}
+}
