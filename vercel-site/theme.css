@@ -19,8 +19,6 @@ body{background:var(--iv)}
 
 /* hero */
 .hero{background:radial-gradient(circle at 78% 40%,rgba(244, 219, 24,.18) 0,rgba(244, 219, 24,0) 42%),linear-gradient(180deg,#F6F6F7,#FFFFFF)!important;color:#1C1C1C!important}
-.hero::before{display:none!important}
-.hero .havan-embers-canvas{opacity:.55}
 .hero-eyebrow{background:#FFFFFF!important;color:var(--m)!important;border:1px solid #FFF6B8!important}
 .hero-title,.hero-title .text-gold-gradient{font-weight:900!important;letter-spacing:-.025em!important}
 .hero-title{color:var(--m)!important}
@@ -29,7 +27,6 @@ body{background:var(--iv)}
 .hero .btn-outline-gold{color:var(--m)!important;border:1.5px solid var(--m)!important;background:transparent!important;border-radius:999px!important}
 .hero-trust-row{border-color:#FAE45A!important}
 .hero .trust-pill strong{color:var(--m)!important}.hero .trust-pill span{color:#626262!important}
-.hero-bg-mandala{opacity:.6!important}
 .hero-visual{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s}
 
 .page-banner{background:linear-gradient(180deg,#F6F6F7,#FFFFFF)!important}
@@ -288,9 +285,21 @@ body{background:var(--iv)}
 }
 
 /* ---------- home hero: dark and dynamic ---------- */
-.hero{background:radial-gradient(46% 62% at 76% 42%,rgba(244, 219, 24,.13) 0,rgba(244, 219, 24,0) 100%),radial-gradient(70% 90% at 50% 120%,rgba(0, 0, 0,.55) 0,rgba(0, 0, 0,0) 100%),linear-gradient(120deg,#131312,#22211D 55%,#141413)!important;color:#1C1C1C!important;overflow:hidden}
-.hero .havan-embers-canvas{opacity:.35}
-.hero-bg-mandala{opacity:.12!important}
+.hero{background:#0F0D0B!important;color:#1C1C1C!important;overflow:hidden}
+/* The photo's fire is at its exact middle, which is the gap between the text and the product.
+   Every layer uses the same box, so the fire and the diya's light stay on the same stones at any size. */
+.hero-temple{position:absolute;inset:-16px 0 0;overflow:hidden;container-type:size;pointer-events:none}
+.hero-photo{position:absolute;left:50%;top:38%;width:max(100cqw,177.8cqh);aspect-ratio:16/9;transform:translate(-50%,-38%);background:url(assets/temple-havan.jpg) 0 0/100% 100%}
+.hero-temple>.hero-photo:first-child{opacity:.62}
+.hero-fire{-webkit-mask:radial-gradient(13% 30% at 50% 66%,#000000 25%,transparent);mask:radial-gradient(13% 30% at 50% 66%,#000000 25%,transparent);filter:brightness(1.2);animation:hero-fire 4.6s ease-in-out infinite}
+@keyframes hero-fire{0%,100%{opacity:.95}18%{opacity:.7}31%{opacity:.9}47%{opacity:.62}64%{opacity:1}79%{opacity:.76}}
+/* the diya's round window moves one way and the photo inside it the other way, so the stones stand still */
+.hero-diya{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
+.hero-diya.lit{opacity:1}
+.hero-diya>div{position:absolute;left:-320px;top:-320px;width:640px;height:640px;overflow:hidden;-webkit-mask:radial-gradient(closest-side,#000000,rgba(0, 0, 0,.55) 45%,transparent);mask:radial-gradient(closest-side,#000000,rgba(0, 0, 0,.55) 45%,transparent);transform:translate(var(--mx,0px),var(--my,0px));transition:transform .45s cubic-bezier(.23,1,.32,1)}
+.hero-diya .hero-photo{left:calc(320px + 50cqw);top:calc(320px + 38cqh);transform:translate(-50%,-38%) translate(calc(-1*var(--mx,0px)),calc(-1*var(--my,0px)));transition:transform .45s cubic-bezier(.23,1,.32,1);filter:brightness(1.55) saturate(1.1)}
+/* shade: the text side stays dark enough to read, the edges fall away */
+.hero-temple::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15, 13, 11,.86),rgba(15, 13, 11,.8) 34%,rgba(15, 13, 11,.5) 45%,rgba(15, 13, 11,0) 54%),linear-gradient(0deg,rgba(15, 13, 11,.8),rgba(15, 13, 11,0) 34%)}
 .hero-eyebrow{background:rgba(255, 255, 255,.05)!important;color:#F4DB18!important;border:1px solid rgba(250, 228, 90,.28)!important}
 .hero-title{color:#FFFFFF!important}
 .hero-title .text-gold-gradient{display:inline-block}
@@ -336,6 +345,14 @@ body{background:var(--iv)}
 .kxh-thumbs button.on i{animation:kxh-time 6s linear forwards}
 @keyframes kxh-time{to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.hero-image-frame .kxh-shot,.hero-image-frame .kxh-shot.on{transform:none;transition:opacity .2s ease}.kxh-thumbs button.on i{animation:none;transform:none}.hero-visual{transform:none}}
+/* the words reach over the fire here, so the shade does too */
+@media(max-width:1340px){.hero-temple::after{background:linear-gradient(90deg,rgba(15, 13, 11,.86),rgba(15, 13, 11,.8) 52%,rgba(15, 13, 11,0) 68%),linear-gradient(0deg,rgba(15, 13, 11,.8),rgba(15, 13, 11,0) 34%)}}
+@media(max-width:820px){
+ /* one column: the temple stands behind the words and fades out above the product */
+ .hero-temple{bottom:auto;height:680px;-webkit-mask:linear-gradient(#000000 62%,transparent);mask:linear-gradient(#000000 62%,transparent)}
+ .hero-temple::after{background:rgba(15, 13, 11,.74)}
+}
+@media(prefers-reduced-motion:reduce){.hero-fire{animation:none}}
 @media(max-width:760px){
  .hero-image-frame{--case:22px;--mount:7px}
  .kxh-thumbs{gap:8px}.kxh-thumbs button{width:48px;height:48px}

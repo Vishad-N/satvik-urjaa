@@ -48,7 +48,7 @@
   add(document.querySelector('.consult-text'), 0.08);
 
   const hero = document.querySelector('.hero');
-  const heroLayers = hero ? [['.hero-bg-mandala', 0.45], ['.temple-bells-row', 0.3], ['.hero-visual', 0.14], ['.hero-floating-card', -0.16], ['.hero-content', -0.07]]
+  const heroLayers = hero ? [['.hero-temple', 0.3], ['.hero-visual', 0.14], ['.hero-floating-card', -0.16], ['.hero-content', -0.07]]
     .map(([q, k]) => ({ el: hero.querySelector(q), k, now: 0 })).filter((l) => l.el) : [];
 
   let running = false;
@@ -94,7 +94,13 @@
 
   const visual = hero && hero.querySelector('.hero-visual');
   if (visual && matchMedia('(pointer: fine)').matches) {
+    const diya = hero.querySelector('.hero-diya');
+    hero.addEventListener('pointerleave', () => diya.classList.remove('lit'));
     hero.addEventListener('pointermove', (e) => {
+      const room = diya.getBoundingClientRect();
+      diya.style.setProperty('--mx', `${e.clientX - room.left}px`);
+      diya.style.setProperty('--my', `${e.clientY - room.top}px`);
+      diya.classList.add('lit');
       visual.style.setProperty('--ry', `${(e.clientX / innerWidth - 0.5) * 4}deg`);
       visual.style.setProperty('--rx', `${(0.5 - e.clientY / innerHeight) * 3}deg`);
     });

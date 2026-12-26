@@ -361,22 +361,6 @@ img {
   border-bottom: 3px solid var(--gold);
 }
 
-.hero-bg-mandala {
-  position: absolute;
-  right: -120px;
-  top: -80px;
-  width: 680px;
-  height: 680px;
-  opacity: 0.25;
-  pointer-events: none;
-  animation: slowSpin 90s linear infinite;
-}
-
-@keyframes slowSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
 .hero-grid {
   position: relative;
   z-index: 2;
@@ -2816,50 +2800,9 @@ img {
   z-index: 2;
 }
 
-/* Ken Burns Temple Havan Atmospheric Backdrop in Hero */
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('assets/temple-havan.jpg') center/cover no-repeat;
-  opacity: 0.24;
-  z-index: 0;
-  animation: templeKenBurns 26s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-
 @keyframes templeKenBurns {
   0% { transform: scale(1) translateY(0); }
   100% { transform: scale(1.09) translateY(-10px); }
-}
-
-/* Swaying Brass Temple Bells in Hero */
-.temple-bells-row {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: space-between;
-  padding: 0 6%;
-  pointer-events: none;
-  z-index: 3;
-}
-
-.hanging-bell {
-  width: 44px;
-  transform-origin: top center;
-  animation: bellSway 4.8s ease-in-out infinite;
-  filter: drop-shadow(0 8px 16px rgba(244, 219, 24, 0.4));
-}
-
-.hanging-bell.delay {
-  animation-delay: -2.2s;
-}
-
-@keyframes bellSway {
-  0%, 100% { transform: rotate(-4deg); }
-  50% { transform: rotate(4deg); }
 }
 
 /* Sacred Mantra Gliding Marquee */
@@ -5573,12 +5516,6 @@ html, body {
   .hero {
     padding: 40px 0 46px;
   }
-  .temple-bells-row {
-    padding: 0 3%;
-  }
-  .hanging-bell {
-    width: 28px;
-  }
   .hero-floating-card {
     position: static;
     max-width: 100%;
@@ -6017,12 +5954,10 @@ h1, h2, h3, h4 {
 
 /* Remove distracting AI-like visual clutter (floating embers, swaying bells, giant Om watermarks) */
 .havan-embers-canvas,
-.temple-bells-row,
 .page-banner::after {
   display: none !important;
 }
 
-.hero::before,
 .page-banner::before {
   opacity: 0.14 !important;
   animation: none !important;
@@ -6323,11 +6258,6 @@ h1, h2, h3, h4 {
   }
 }
 
-.hero::before {
-  animation: subtleKenBurns 28s ease-in-out infinite !important;
-  will-change: transform;
-}
-
 .hero-eyebrow {
   animation: editorialFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
 }
@@ -6459,7 +6389,6 @@ h1, h2, h3, h4 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero::before,
   .hero-eyebrow,
   .hero-title,
   .hero-subtitle,

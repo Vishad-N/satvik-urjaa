@@ -12,6 +12,7 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Roboto:wght@300;400;500;700;900&display=swap"
     rel="stylesheet"
   />
+  <link rel="preload" as="image" href="assets/temple-havan.jpg" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="theme.css" />
   <link rel="stylesheet" href="palette.css" />
@@ -109,38 +110,11 @@
 
   <!-- Hero Section -->
   <section class="hero">
-    <!-- Swaying Brass Temple Bells -->
-    <div class="temple-bells-row" aria-hidden="true">
-      <svg class="hanging-bell" viewBox="0 0 64 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <line x1="32" y1="0" x2="32" y2="38" stroke="#F4DB18" stroke-width="2" />
-        <circle cx="32" cy="40" r="5" fill="#F4DB18" />
-        <path d="M16 74 C16 52, 48 52, 48 74 L54 84 L10 84 Z" fill="url(#bellGold)" stroke="#FAE45A" stroke-width="1.5" />
-        <circle cx="32" cy="89" r="5" fill="#F4DB18" />
-        <defs><linearGradient id="bellGold" x1="10" y1="45" x2="54" y2="84"><stop stop-color="#FAE45A"/><stop offset="1" stop-color="#D9BE00"/></linearGradient></defs>
-      </svg>
-      <svg class="hanging-bell delay" viewBox="0 0 64 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <line x1="32" y1="0" x2="32" y2="38" stroke="#F4DB18" stroke-width="2" />
-        <circle cx="32" cy="40" r="5" fill="#F4DB18" />
-        <path d="M16 74 C16 52, 48 52, 48 74 L54 84 L10 84 Z" fill="url(#bellGold2)" stroke="#FAE45A" stroke-width="1.5" />
-        <circle cx="32" cy="89" r="5" fill="#F4DB18" />
-        <defs><linearGradient id="bellGold2" x1="10" y1="45" x2="54" y2="84"><stop stop-color="#FAE45A"/><stop offset="1" stop-color="#D9BE00"/></linearGradient></defs>
-      </svg>
-    </div>
-    <div class="hero-bg-mandala" aria-hidden="true">
-      <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="200" cy="200" r="190" stroke="url(#goldGrad)" stroke-width="0.8" stroke-dasharray="4 6" />
-        <circle cx="200" cy="200" r="150" stroke="url(#goldGrad)" stroke-width="0.6" />
-        <polygon points="200,25 352,288 48,288" stroke="url(#goldGrad)" stroke-width="0.7" fill="none" />
-        <polygon points="200,375 352,112 48,112" stroke="url(#goldGrad)" stroke-width="0.7" fill="none" />
-        <circle cx="200" cy="200" r="85" stroke="url(#goldGrad)" stroke-width="0.7" />
-        <defs>
-          <linearGradient id="goldGrad" x1="0" y1="0" x2="400" y2="400">
-            <stop offset="0%" stop-color="#F4DB18" stop-opacity="0.55" />
-            <stop offset="50%" stop-color="#F4DB18" stop-opacity="0.7" />
-            <stop offset="100%" stop-color="#F4DB18" stop-opacity="0.4" />
-          </linearGradient>
-        </defs>
-      </svg>
+    <!-- The temple: the photo, its fire, and the light of a diya that follows the mouse (motion.js) -->
+    <div class="hero-temple" aria-hidden="true">
+      <div class="hero-photo"></div>
+      <div class="hero-photo hero-fire"></div>
+      <div class="hero-diya"><div><div class="hero-photo"></div></div></div>
     </div>
 
     <div class="container hero-grid">
