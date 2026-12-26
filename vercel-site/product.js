@@ -732,7 +732,10 @@ window.addEventListener('hashchange', showReviewToken);
 
 // Related Products
 function renderRelated() {
-  const related = PRODUCTS.filter((p) => p.id !== product.id).slice(0, 4);
+  // the same category first, then the rest, each in catalogue order
+  const others = PRODUCTS.filter((p) => p.id !== product.id);
+  const same = (p) => p.category === product.category;
+  const related = [...others.filter(same), ...others.filter((p) => !same(p))].slice(0, 4);
   document.getElementById('pdpRelated').innerHTML = `
     <div class="section-header">
       <span class="section-kicker">संबंधित रत्न एवं रुद्राक्ष &bull; YOU MAY ALSO LIKE</span>
