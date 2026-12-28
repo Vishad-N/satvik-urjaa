@@ -1277,3 +1277,17 @@ body{background:var(--iv)}
 @media(max-width:1180px){.mega-menu-grid{grid-template-columns:260px minmax(0,1fr);gap:24px}.mega-prods{gap:14px}.mega-group{font-size:.92rem}}
 @media(max-width:960px){.mega-menu-panel,.mega-shade{display:none}}
 @media(prefers-reduced-motion:reduce){.mega-menu-panel{transform:none;transition:none}.mega-photo img,.mega-all svg{transition:none}}
+
+/* ---------- the writing om (assets/om.svg) in the empty space of dark cards; phones stay as they were ---------- */
+.pcard-om,.pdp-wide-banner .pdp-banner-om{display:none}
+@media(min-width:861px){
+ .product-card.pcard.wide{min-height:460px}
+ .pcard.wide .pcard-body{padding-top:14px}
+ .pcard.wide .pcard-om{display:grid;flex:1 1 0;min-height:0;place-items:center;container-type:size;margin-bottom:14px;pointer-events:none}
+ .pcard-om img{display:none;width:min(100cqw - 24px,100cqh,230px);aspect-ratio:1}
+ @container (min-height:120px){.pcard-om img{display:block}}
+}
+@media(min-width:1001px){
+ .pdp-wide-banner{padding-right:290px}
+ .pdp-wide-banner .pdp-banner-om{display:block;position:absolute;right:48px;top:50%;width:204px;height:204px;margin-top:-102px}
+}

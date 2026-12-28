@@ -31,7 +31,7 @@
 
   // pictures that drift inside their own frame
   function pictures() {
-    document.querySelectorAll('.product-media img, .spotlight-hero-card img, .consult-visual img, .video-card img, .pdp-wide-banner img, .pdp-mini-banner img, .astro-arch-img-wrap img')
+    document.querySelectorAll('.product-media img, .spotlight-hero-card img, .consult-visual img, .video-card img, .pdp-wide-banner img:not(.pdp-banner-om), .pdp-mini-banner img, .astro-arch-img-wrap img')
       .forEach((img) => {
         if (seen.has(img)) return;
         img.dataset.kx = '1';

@@ -5895,18 +5895,6 @@ h1, h2, h3, h4 {
 /* =========================================================
    REFINED EDITORIAL MOTION & MICRO-INTERACTIONS
    ========================================================= */
-.satvik-scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 0%;
-  height: 2.5px;
-  background: linear-gradient(90deg, #D9BE00 0%, #F4DB18 60%, #494949 100%);
-  z-index: 99999;
-  pointer-events: none;
-  transition: width 0.08s linear;
-}
-
 /* Smooth Header Elevation on Scroll */
 .site-header {
   transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;

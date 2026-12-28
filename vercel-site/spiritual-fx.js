@@ -59,24 +59,11 @@
     tick();
   });
 
-  // 1b. Sleek Editorial Top Scroll Progress Bar & Header Elevation
-  const progressBar = document.createElement('div');
-  progressBar.id = 'satvikScrollProgress';
-  progressBar.className = 'satvik-scroll-progress';
-  document.body.appendChild(progressBar);
-
+  // 1b. The header lifts off the page once it is scrolled
   const siteHeader = document.querySelector('.site-header');
-  function updateScrollProgress() {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-    progressBar.style.width = `${pct}%`;
-    if (siteHeader) {
-      siteHeader.classList.toggle('scrolled', scrollTop > 18);
-    }
-  }
-  window.addEventListener('scroll', updateScrollProgress, { passive: true });
-  updateScrollProgress();
+  const liftHeader = () => siteHeader?.classList.toggle('scrolled', window.scrollY > 18);
+  window.addEventListener('scroll', liftHeader, { passive: true });
+  liftHeader();
 
   // 2. Scroll-Reveal Motion for Cards & Sections
   const revealEls = document.querySelectorAll(

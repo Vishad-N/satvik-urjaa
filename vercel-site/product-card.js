@@ -11,6 +11,7 @@ function buildProductCardHtml(p) {
         <a href="product.html?id=${p.id}" class="pcard-photo" tabindex="-1" aria-hidden="true"><img src="${cardPhoto(p)}" alt="" loading="lazy" /></a>
         <button class="wishlist-btn ${isSaved ? 'saved' : ''}" data-wish="${p.id}" onclick="toggleWishlist('${p.id}', this)" title="Save to Wishlist" aria-label="Save ${p.name} to wishlist">${isSaved ? '♥' : '♡'}</button>
         <div class="pcard-body">
+          <span class="pcard-om" aria-hidden="true"><img src="assets/om.svg" alt="" loading="lazy" /></span>
           <span class="pcard-type">${CARD_LABELS[p.category] ?? ''}</span>
           <h3 class="pcard-name"><a href="product.html?id=${p.id}" title="${p.name}">${p.name}</a></h3>
           <div class="pcard-price">
