@@ -308,71 +308,15 @@
 
   <section class="kx-parade" data-img="yantra-gems.jpg"><div class="kx-words"><h2>श्री यंत्र और वैदिक रत्न</h2><a href="category.html?cat=yantra">Explore yantras</a></div></section>
 
-  <!-- Shop By What Matters (Luxury Photo Intention Grid) -->
-  <section class="matters-section">
+  <!-- Choose by intention, stone or planet: shop-by.js fills this in -->
+  <section class="seek-section" id="seek">
     <div class="container">
-      <div class="matters-box">
-        <div class="section-header center" style="margin-bottom: 10px;">
-          <span class="section-kicker">जीवन के उद्देश्य &bull; SHOP BY WHAT MATTERS</span>
-          <h2 class="section-title">Choose Your Spiritual Intention</h2>
-          <p class="section-desc">Select what matters most in your life right now to discover Kashi-energized Vedic remedies.</p>
-        </div>
-        <div class="matters-grid matters-grid-luxury">
-          <a href="finder.html" class="matter-card-lux">
-            <img src="assets/pyrite-bracelet.jpg" alt="Wealth and Business" class="matter-thumb" />
-            <div class="matter-info">
-              <span class="matter-tag">धन-योग • WEALTH</span>
-              <strong>Wealth &amp; Business Growth</strong>
-              <span>Golden Pyrite, 7-Mukhi &amp; Shri Yantra</span>
-            </div>
-            <span class="matter-cta">Explore &rarr;</span>
-          </a>
-          <a href="finder.html" class="matter-card-lux">
-            <img src="assets/hero-rudraksha.jpg" alt="Education and Career" class="matter-thumb" />
-            <div class="matter-info">
-              <span class="matter-tag">करियर व पढ़ाई • FOCUS</span>
-              <strong>Education &amp; Career</strong>
-              <span>4-Mukhi Saraswati, 1-Mukhi &amp; Pukhraj</span>
-            </div>
-            <span class="matter-cta">Explore &rarr;</span>
-          </a>
-          <a href="finder.html" class="matter-card-lux">
-            <img src="assets/sphatik-crystal.jpg" alt="Peace and Health" class="matter-thumb" />
-            <div class="matter-info">
-              <span class="matter-tag">मानसिक शांति • CALM</span>
-              <strong>Peace &amp; Mental Health</strong>
-              <span>Himalayan Sphatik &amp; 5-Mukhi Mala</span>
-            </div>
-            <span class="matter-cta">Explore &rarr;</span>
-          </a>
-          <a href="finder.html" class="matter-card-lux">
-            <img src="assets/karungali-mala.jpg" alt="Protection and Shani Shanti" class="matter-thumb" />
-            <div class="matter-info">
-              <span class="matter-tag">रक्षा व शनि शांति • SHIELD</span>
-              <strong>Protection &amp; Shani Shanti</strong>
-              <span>Tamil Nadu Karungali &amp; Blue Sapphire</span>
-            </div>
-            <span class="matter-cta">Explore &rarr;</span>
-          </a>
-          <a href="finder.html" class="matter-card-lux">
-            <img src="assets/pukhraj-neelam.jpg" alt="Marriage and Harmony" class="matter-thumb" />
-            <div class="matter-info">
-              <span class="matter-tag">सुख-शांति • HARMONY</span>
-              <strong>Marriage &amp; Family Bliss</strong>
-              <span>Gauri Shankar &amp; Royal Navratna</span>
-            </div>
-            <span class="matter-cta">Explore &rarr;</span>
-          </a>
-          <a href="finder.html" class="matter-card-lux">
-            <img src="assets/yantra-gems.jpg" alt="Vastu and Home Temple" class="matter-thumb" />
-            <div class="matter-info">
-              <span class="matter-tag">वास्तु शुद्धि • VASTU</span>
-              <strong>Vastu &amp; Home Temple</strong>
-              <span>3D Meru Shri Yantra &amp; Kashi Puja Set</span>
-            </div>
-            <span class="matter-cta">Explore &rarr;</span>
-          </a>
-        </div>
+      <h2 class="section-title">Choose Your Spiritual Intention</h2>
+      <p class="section-desc">Pick a bead to see the pieces that suit it.</p>
+      <div class="seek-ways" role="group" aria-label="Choose by"></div>
+      <div class="seek-body">
+        <div class="seek-mala" role="tablist"><span class="seek-guru is-still" aria-hidden="true"></span></div>
+        <div class="seek-stage" id="seekStage" role="tabpanel"></div>
       </div>
     </div>
   </section>
@@ -868,6 +812,7 @@
   <script src="panchang-calendar.js"></script>
   <script src="product-card.js"></script>
   <script src="app.js"></script>
+  <script src="shop-by.js"></script>
   <script src="testimonials.js"></script>
   <script src="motion.js"></script><script src="fx.js"></script>
   <script src="checkout.js"></script>

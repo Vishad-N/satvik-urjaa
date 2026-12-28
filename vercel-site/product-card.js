@@ -17,13 +17,14 @@ const CARD_CROPS = {
   'kashi-puja-box': 'assets/hero-rudraksha.jpg',
 };
 
+const cardPhoto = (p) => CARD_CROPS[p.id] === p.image ? `assets/cards/${p.id}.jpg` : p.image;
+
 function buildProductCardHtml(p) {
-  const photo = CARD_CROPS[p.id] === p.image ? `assets/cards/${p.id}.jpg` : p.image;
   const isSaved = Boolean(window.getWishlist?.().includes(p.id));
   const off = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
   return `
       <article class="product-card pcard">
-        <a href="product.html?id=${p.id}" class="pcard-photo" tabindex="-1" aria-hidden="true"><img src="${photo}" alt="" loading="lazy" /></a>
+        <a href="product.html?id=${p.id}" class="pcard-photo" tabindex="-1" aria-hidden="true"><img src="${cardPhoto(p)}" alt="" loading="lazy" /></a>
         <button class="wishlist-btn ${isSaved ? 'saved' : ''}" data-wish="${p.id}" onclick="toggleWishlist('${p.id}', this)" title="Save to Wishlist" aria-label="Save ${p.name} to wishlist">${isSaved ? '♥' : '♡'}</button>
         <div class="pcard-body">
           <span class="pcard-type">${CARD_LABELS[p.category] ?? ''}</span>

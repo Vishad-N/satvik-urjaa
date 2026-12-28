@@ -227,10 +227,13 @@
   <script src="products-data.js"></script>
   <script src="mega-menu.js"></script>
   <script src="spiritual-fx.js"></script>
+  <script src="shop-by.js"></script>
   <script>
     const PRODUCTS = window.PRODUCTS || [];
     const params = new URLSearchParams(window.location.search);
     let currentCat = params.get('cat') || 'all';
+    // a collection opened from "Choose Your Spiritual Intention"; picking a category leaves it
+    let currentFor = shopByChoice(params.get('for'));
     let sortMode = 'featured';
     let maxPrice = 35000;
     let cart = JSON.parse(localStorage.getItem('satvikurja_cart') || '[]');
@@ -254,14 +257,14 @@
     }
 
     function renderCategoryPage() {
-      const meta = CAT_META[currentCat] || CAT_META.all;
+      const meta = currentFor ? { title: currentFor.en, sub: `${currentFor.hi}: every piece we suggest for it.` } : CAT_META[currentCat] || CAT_META.all;
       document.getElementById('catTitle').textContent = meta.title;
       document.getElementById('catSubtitle').textContent = meta.sub;
       document.querySelectorAll('#catFilterTabs .filter-tab, #sidebarCats .sidebar-cat-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.filter === currentCat);
+        btn.classList.toggle('active', !currentFor && btn.dataset.filter === currentCat);
       });
 
-      let list = PRODUCTS.filter(p => (currentCat === 'all' || p.category === currentCat) && p.price <= maxPrice);
+      let list = (currentFor ? shopByProducts(currentFor) : PRODUCTS).filter(p => (currentFor || currentCat === 'all' || p.category === currentCat) && p.price <= maxPrice);
       if (sortMode === 'price-low') list.sort((a, b) => a.price - b.price);
       if (sortMode === 'price-high') list.sort((a, b) => b.price - a.price);
 
@@ -329,12 +332,14 @@
       const btn = e.target.closest('.filter-tab');
       if (!btn) return;
       currentCat = btn.dataset.filter;
+      currentFor = undefined;
       renderCategoryPage();
     });
     document.getElementById('sidebarCats').addEventListener('click', e => {
       const btn = e.target.closest('.sidebar-cat-btn');
       if (!btn) return;
       currentCat = btn.dataset.filter;
+      currentFor = undefined;
       renderCategoryPage();
     });
     document.getElementById('priceRangeInput').addEventListener('input', e => {

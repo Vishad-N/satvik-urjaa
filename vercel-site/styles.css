@@ -3491,77 +3491,6 @@ img {
 }
 
 
-/* ==========================================================
-   SHOP BY WHAT MATTERS & NEWLY LAUNCHED SPOTLIGHT
-   ========================================================== */
-
-.matters-section {
-  padding: 56px 0;
-}
-
-.matters-box {
-  background: var(--bg-parchment);
-  border: 1px solid rgba(244, 219, 24, 0.38);
-  border-radius: var(--radius-lg);
-  padding: 40px 36px;
-}
-
-.matters-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-top: 26px;
-}
-
-.matter-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: #FFFFFF;
-  padding: 14px 18px;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(244, 219, 24, 0.3);
-  transition: all var(--transition);
-}
-
-.matter-card:hover {
-  border-color: var(--saffron);
-  transform: translateX(4px);
-  box-shadow: 0 8px 22px rgba(244, 219, 24, 0.12);
-}
-
-.matter-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  background: #F6F6F7;
-  display: grid;
-  place-items: center;
-  font-size: 1.35rem;
-  border: 1px solid rgba(244, 219, 24, 0.25);
-}
-
-.matter-info {
-  flex: 1;
-}
-
-.matter-info strong {
-  display: block;
-  font-size: 0.96rem;
-  color: var(--bg-maroon);
-}
-
-.matter-info span {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
-.matter-arrow {
-  color: var(--saffron-deep);
-  font-size: 1.2rem;
-  font-weight: 700;
-}
-
 /* Newly Launched Spotlight (1 Large + 3 Cards) */
 .spotlight-section {
   padding: 64px 0 36px;
@@ -3639,7 +3568,6 @@ img {
 }
 
 @media (max-width: 860px) {
-  .matters-grid,
   .spotlight-grid {
     grid-template-columns: 1fr;
   }
@@ -4349,93 +4277,6 @@ img {
   font-size: 0.75rem;
   border-radius: 6px;
   text-align: center;
-}
-
-
-/* ==========================================================
-   LUXURY PHOTO INTENTION CARDS (SHOP BY WHAT MATTERS UPGRADE)
-   ========================================================== */
-
-.matters-box {
-  background: linear-gradient(160deg, #FFFFFF 0%, #F6F6F7 100%) !important;
-  border: 1.5px solid rgba(244, 219, 24, 0.28) !important;
-  box-shadow: 0 18px 44px rgba(217, 190, 0, 0.08);
-}
-
-.matters-grid-luxury {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 26px;
-}
-
-.matter-card-lux {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: #FFFFFF;
-  padding: 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(244, 219, 24, 0.4);
-  box-shadow: 0 8px 22px rgba(24, 24, 24, 0.06);
-  transition: all 0.26s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.matter-card-lux:hover {
-  transform: translateY(-4px);
-  border-color: var(--saffron);
-  box-shadow: 0 16px 34px rgba(244, 219, 24, 0.16);
-}
-
-.matter-thumb {
-  width: 68px;
-  height: 68px;
-  border-radius: 12px;
-  object-fit: cover;
-  border: 1.5px solid var(--gold);
-  flex-shrink: 0;
-}
-
-.matter-tag {
-  display: inline-block;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--saffron-deep);
-  background: #F6F6F7;
-  padding: 2px 8px;
-  border-radius: 999px;
-  margin-bottom: 4px;
-}
-
-.matter-card-lux .matter-info strong {
-  font-size: 0.92rem;
-  margin-bottom: 2px;
-}
-
-.matter-card-lux .matter-info span {
-  font-size: 0.74rem;
-}
-
-.matter-cta {
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--saffron-deep);
-  white-space: nowrap;
-}
-
-@media (max-width: 1020px) {
-  .matters-grid-luxury {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .matters-grid-luxury {
-    grid-template-columns: 1fr;
-  }
 }
 
 
@@ -6124,8 +5965,7 @@ h1, h2, h3, h4 {
 .panchang-modern-card,
 .astro-talk-card,
 .horoscope-box,
-#rashi-finder .rashi-box,
-.matters-box {
+#rashi-finder .rashi-box {
   background: #FFFFFF !important;
   border: 1px solid #D5D5D5 !important;
   box-shadow: none !important;
@@ -6269,7 +6109,6 @@ h1, h2, h3, h4 {
 .product-media,
 .spotlight-hero-card,
 .spotlight-mini,
-.matter-card-lux,
 .hub-rec-card,
 .royal-cat-circle {
   overflow: hidden;
@@ -6278,7 +6117,6 @@ h1, h2, h3, h4 {
 .product-media img,
 .spotlight-hero-card img,
 .spotlight-mini img,
-.matter-card-lux .matter-thumb,
 .hub-rec-card img,
 .royal-cat-circle img {
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) !important;
@@ -6287,7 +6125,6 @@ h1, h2, h3, h4 {
 .product-card:hover .product-media img,
 .spotlight-hero-card:hover img,
 .spotlight-mini:hover img,
-.matter-card-lux:hover .matter-thumb,
 .hub-rec-card:hover img,
 .royal-cat:hover .royal-cat-circle img {
   transform: scale(1.06) !important;
@@ -6295,7 +6132,6 @@ h1, h2, h3, h4 {
 
 /* Subtle Card Elevation on Hover */
 .product-card,
-.matter-card-lux,
 .spotlight-hero-card,
 .spotlight-mini,
 .hub-rec-card,
@@ -6307,7 +6143,6 @@ h1, h2, h3, h4 {
 }
 
 .product-card:hover,
-.matter-card-lux:hover,
 .hub-rec-card:hover,
 .testi-card:hover {
   transform: translateY(-4px) !important;
@@ -6344,12 +6179,10 @@ h1, h2, h3, h4 {
   box-shadow: 0 10px 24px rgba(217, 190, 0, 0.26) !important;
 }
 
-.matter-cta,
 .view-all-link {
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease !important;
 }
 
-.matter-card-lux:hover .matter-cta,
 .view-all-link:hover {
   transform: translateX(4px);
 }
@@ -6442,7 +6275,6 @@ h1, h2, h3,
 }
 
 .catalog-section,
-.matters-section,
 .faq-section {
   background: #FFFFFF !important;
 }
