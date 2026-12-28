@@ -18,28 +18,28 @@ const SHOP_BY = [
   {
     key: 'stone', hi: 'रत्न', en: 'Bead & Stone',
     choices: [
-      { key: 'rudraksha', hi: 'रुद्राक्ष', en: 'Rudraksha', name: /rudraksha/i, bead: '#8A4B2A' },
-      { key: 'karungali', hi: 'करुंगली', en: 'Karungali', name: /karungali/i, bead: '#3A2F2B' },
-      { key: 'pyrite', hi: 'पाइराइट', en: 'Pyrite', name: /pyrite/i, bead: '#C9A53A' },
-      { key: 'tiger-eye', hi: 'टाइगर आई', en: 'Tiger Eye', name: /tiger eye/i, bead: '#A8641B' },
-      { key: 'sphatik', hi: 'स्फटिक', en: 'Sphatik', name: /sphatik/i, bead: '#C5D3DE' },
-      { key: 'pukhraj', hi: 'पुखराज', en: 'Yellow Sapphire', name: /pukhraj/i, bead: '#E8B818' },
-      { key: 'neelam', hi: 'नीलम', en: 'Blue Sapphire', name: /neelam/i, bead: '#2A49A8' },
-      { key: 'navratna', hi: 'नवरत्न', en: 'Navratna', name: /navratna/i, bead: '#A3283F' },
+      { key: 'rudraksha', hi: 'रुद्राक्ष', en: 'Rudraksha', name: /rudraksha/i },
+      { key: 'karungali', hi: 'करुंगली', en: 'Karungali', name: /karungali/i },
+      { key: 'pyrite', hi: 'पाइराइट', en: 'Pyrite', name: /pyrite/i },
+      { key: 'tiger-eye', hi: 'टाइगर आई', en: 'Tiger Eye', name: /tiger eye/i },
+      { key: 'sphatik', hi: 'स्फटिक', en: 'Sphatik', name: /sphatik/i },
+      { key: 'pukhraj', hi: 'पुखराज', en: 'Yellow Sapphire', name: /pukhraj/i },
+      { key: 'neelam', hi: 'नीलम', en: 'Blue Sapphire', name: /neelam/i },
+      { key: 'navratna', hi: 'नवरत्न', en: 'Navratna', name: /navratna/i },
     ],
   },
   {
     key: 'planet', hi: 'ग्रह', en: 'Planet',
     choices: [
-      { key: 'sun', hi: 'सूर्य', en: 'Surya (Sun)', planet: 'Surya', bead: '#E0701B' },
-      { key: 'moon', hi: 'चंद्र', en: 'Chandra (Moon)', planet: 'Chandra', bead: '#CDD2D8' },
-      { key: 'mars', hi: 'मंगल', en: 'Mangal (Mars)', planet: 'Mangal', bead: '#B5342A' },
-      { key: 'mercury', hi: 'बुध', en: 'Budh (Mercury)', planet: 'Budh', bead: '#2F8A57' },
-      { key: 'jupiter', hi: 'गुरु', en: 'Guru (Jupiter)', planet: 'Guru', bead: '#E2AE1C' },
-      { key: 'venus', hi: 'शुक्र', en: 'Shukra (Venus)', planet: 'Shukra', bead: '#DDB7BE' },
-      { key: 'saturn', hi: 'शनि', en: 'Shani (Saturn)', planet: 'Shani', bead: '#31437F' },
-      { key: 'rahu', hi: 'राहु', en: 'Rahu', planet: 'Rahu', bead: '#5C5F66' },
-      { key: 'ketu', hi: 'केतु', en: 'Ketu', planet: 'Ketu', bead: '#8C7A5E' },
+      { key: 'sun', hi: 'सूर्य', en: 'Surya (Sun)', planet: 'Surya' },
+      { key: 'moon', hi: 'चंद्र', en: 'Chandra (Moon)', planet: 'Chandra' },
+      { key: 'mars', hi: 'मंगल', en: 'Mangal (Mars)', planet: 'Mangal' },
+      { key: 'mercury', hi: 'बुध', en: 'Budh (Mercury)', planet: 'Budh' },
+      { key: 'jupiter', hi: 'गुरु', en: 'Guru (Jupiter)', planet: 'Guru' },
+      { key: 'venus', hi: 'शुक्र', en: 'Shukra (Venus)', planet: 'Shukra' },
+      { key: 'saturn', hi: 'शनि', en: 'Shani (Saturn)', planet: 'Shani' },
+      { key: 'rahu', hi: 'राहु', en: 'Rahu', planet: 'Rahu' },
+      { key: 'ketu', hi: 'केतु', en: 'Ketu', planet: 'Ketu' },
     ],
   },
 ];
@@ -68,10 +68,10 @@ const shopByChoice = (key) => SHOP_BY.flatMap((way) => way.choices).find((c) => 
   const place = () => {
     const bead = mala.querySelector('[aria-selected="true"] .seek-bead');
     if (!bead) return;
-    const a = bead.getBoundingClientRect();
-    const b = mala.getBoundingClientRect();
-    const x = a.left - b.left + mala.scrollLeft + a.width / 2;
-    const y = a.top - b.top + mala.scrollTop + a.height / 2;
+    // offsets, not getBoundingClientRect: the beads may still be dropping in
+    const tab = bead.offsetParent;
+    const x = tab.offsetLeft + bead.offsetLeft + bead.offsetWidth / 2;
+    const y = tab.offsetTop + bead.offsetTop + bead.offsetHeight / 2;
     guru.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
   };
 
@@ -129,8 +129,8 @@ const shopByChoice = (key) => SHOP_BY.flatMap((way) => way.choices).find((c) => 
     ways.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.way === way.key));
     mala.querySelectorAll('[role="tab"]').forEach((t) => t.remove());
     guru.insertAdjacentHTML('beforebegin', way.choices.map((c, i) => `
-      <button type="button" role="tab" id="seek-${c.key}" data-key="${c.key}" aria-controls="seekStage" style="--i:${i}${c.bead ? `;--bead:${c.bead}` : ''}">
-        <span class="seek-bead" aria-hidden="true"></span><span class="seek-name"><b>${c.en}</b><i>${c.hi}</i></span>
+      <button type="button" role="tab" id="seek-${c.key}" data-key="${c.key}" aria-controls="seekStage" style="--i:${i}">
+        <img class="seek-bead" src="assets/seek/${c.key}.svg" alt="" width="42" height="42" /><span class="seek-name"><b>${c.en}</b><i>${c.hi}</i></span>
       </button>`).join(''));
     mala.setAttribute('aria-label', `Choose by ${way.en.toLowerCase()}`);
     mala.classList.remove('is-strung');
