@@ -9,6 +9,15 @@ umask 077
 dir=/run/satvik-api
 install -d -m 700 -o root -g root "$dir"
 
+# Encrypts the keys saved in the admin panel. Made once, and kept out of the
+# backups, so a copy of the database alone gives nothing away.
+key_file=/etc/satvik/settings.key
+if [ ! -s "$key_file" ]; then
+  rm -f "$key_file.new"
+  head -c 32 /dev/urandom | base64 > "$key_file.new"
+  mv "$key_file.new" "$key_file"
+fi
+
 if ! json=$(aws ssm get-parameters-by-path --path /satvik-urja --with-decryption \
     --output json --cli-connect-timeout 10 --cli-read-timeout 20); then
   # A file from this boot is better than a shop that stays down.
@@ -38,4 +47,6 @@ for (const { Name, Value } of Parameters) {
   console.log(`${name}="${value.replace(/[\\"$`]/g, "\\$&")}"`);
 }
 ' > "$dir/api.env.new"
+key=$(cat "$key_file")
+printf 'SETTINGS_KEY="%s"\n' "$key" >> "$dir/api.env.new"
 mv "$dir/api.env.new" "$dir/api.env"

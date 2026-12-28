@@ -124,6 +124,8 @@ export function orderRoutes(app, { pool, config, razorpay }) {
     const items = lines.map(itemLine);
     const order = await saveOrder(pool, { receipt, amount, customer, lines });
 
+    // Taken before the call, so checkout gets the key the order was made with.
+    const keyId = config.razorpayKeyId;
     let created;
     try {
       created = await razorpay.createOrder({ amount, currency: 'INR', receipt, notes: razorpayNotes(customer, items) });
@@ -135,7 +137,7 @@ export function orderRoutes(app, { pool, config, razorpay }) {
     }
     await pool.query('UPDATE orders SET razorpay_order_id = $2, updated_at = now() WHERE id = $1', [order.id, created.id]);
 
-    return { order_id: created.id, amount: created.amount, currency: created.currency, key_id: config.razorpayKeyId, receipt, items };
+    return { order_id: created.id, amount: created.amount, currency: created.currency, key_id: keyId, receipt, items };
   });
 
   app.post('/api/v1/orders/verify', { config: { rateLimit: { max: 30, timeWindow: '10 minutes' } } }, async (request, reply) => {

@@ -28,17 +28,18 @@ export function orderEmail(order, items) {
   };
 }
 
-export function createResendSender({ resendApiKey, notifyFrom }) {
+// `config` is read at each send: an owner can change these while the shop runs.
+export function createResendSender(config) {
   return async ({ id, to, replyTo, subject, body }) => {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
-        authorization: `Bearer ${resendApiKey}`,
+        authorization: `Bearer ${config.resendApiKey}`,
         'content-type': 'application/json',
         'idempotency-key': `email-${id}`,
       },
       body: JSON.stringify({
-        from: notifyFrom,
+        from: config.notifyFrom,
         to: [to],
         subject,
         text: body,
@@ -46,6 +47,6 @@ export function createResendSender({ resendApiKey, notifyFrom }) {
       }),
       signal: AbortSignal.timeout(10_000),
     });
-    if (!res.ok) throw new Error(`Resend replied ${res.status}`);
+    if (!res.ok) throw Object.assign(new Error(`Resend replied ${res.status}`), { status: res.status });
   };
 }

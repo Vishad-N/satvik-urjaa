@@ -5,7 +5,7 @@ import { after, test } from 'node:test';
 import { migrate } from '../src/migrate.js';
 import { freshDatabase } from './helpers.js';
 
-const ALL = ['001_catalog.sql', '002_orders.sql', '003_admin.sql', '004_photo_leads.sql', '005_reviews_tracking.sql'];
+const ALL = ['001_catalog.sql', '002_orders.sql', '003_admin.sql', '004_photo_leads.sql', '005_reviews_tracking.sql', '006_settings.sql'];
 const pools = [await freshDatabase(), await freshDatabase(), await freshDatabase(), await freshDatabase()];
 after(() => Promise.all(pools.map((pool) => pool.end())));
 

@@ -19,6 +19,16 @@ function readSiteUrl(value) {
   return url.origin;
 }
 
+// Encrypts the keys saved in the admin panel. Without it they cannot be saved there.
+function readSettingsKey(value) {
+  if (!value) return null;
+  const key = Buffer.from(value, 'base64');
+  if (!/^[A-Za-z0-9+/]{43}=?$/.test(value) || key.length !== 32) {
+    throw new Error('SETTINGS_KEY must be 32 random bytes in base64');
+  }
+  return key;
+}
+
 export function loadConfig(env = process.env) {
   if (!env.DATABASE_URL) {
     throw new Error('DATABASE_URL is not set. Copy .env.example to .env and fill it in.');
@@ -33,6 +43,9 @@ export function loadConfig(env = process.env) {
     host: env.HOST || '127.0.0.1',
     ...services,
     notifyFrom: env.NOTIFY_FROM || 'Satvik Urja <onboarding@resend.dev>',
+    notifyFromSet: Boolean(env.NOTIFY_FROM),
+    siteUrl,
+    settingsKey: readSettingsKey(env.SETTINGS_KEY),
     // Empty means no emails to buyers: the default sender cannot write to them.
     buyerSiteUrl: env.NOTIFY_FROM ? siteUrl : '',
     // The admin cookie is sent over HTTPS only, unless this is switched off.

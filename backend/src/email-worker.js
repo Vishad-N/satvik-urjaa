@@ -20,7 +20,8 @@ RETURNING q.id, q.recipient, q.reply_to, q.subject, q.body, q.attempts`;
 const backoffSeconds = (attempts) => Math.min(60 * 2 ** (attempts - 1), 6 * 60 * 60);
 
 export function createEmailWorker({ pool, config, log, send = createResendSender(config), intervalMs = 15_000 }) {
-  const configured = Boolean(config.resendApiKey && config.notifyEmail);
+  // Asked at each run: the keys can be saved or removed while the shop runs.
+  const configured = () => Boolean(config.resendApiKey && config.notifyEmail);
   let timer;
   let running;
   let stopping = false;
@@ -48,7 +49,7 @@ export function createEmailWorker({ pool, config, log, send = createResendSender
   }
 
   async function drain() {
-    for (let i = 0; i < PER_RUN && !stopping; i++) {
+    for (let i = 0; i < PER_RUN && !stopping && configured(); i++) {
       const { rows: [mail] } = await pool.query(CLAIM);
       if (!mail) return;
       await sendOne(mail);
@@ -57,7 +58,7 @@ export function createEmailWorker({ pool, config, log, send = createResendSender
 
   // One run at a time: a tick during a run joins it.
   function runOnce() {
-    if (!configured) return Promise.resolve();
+    if (!configured()) return Promise.resolve();
     running ??= drain()
       .catch((err) => log.error({ failure: safeError(err) }, 'email queue could not be processed'))
       .finally(() => { running = undefined; });
@@ -67,10 +68,7 @@ export function createEmailWorker({ pool, config, log, send = createResendSender
   return {
     runOnce,
     start() {
-      if (!configured) {
-        log.warn('RESEND_API_KEY or NOTIFY_EMAIL is not set: emails stay queued');
-        return;
-      }
+      if (!configured()) log.warn('RESEND_API_KEY or NOTIFY_EMAIL is not set: emails stay queued');
       timer = setInterval(runOnce, intervalMs);
       timer.unref();
     },

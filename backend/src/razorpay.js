@@ -1,9 +1,11 @@
 import crypto from 'node:crypto';
 
-export function createRazorpay({ razorpayKeyId, razorpayKeySecret }) {
-  const authorization = `Basic ${Buffer.from(`${razorpayKeyId}:${razorpayKeySecret}`).toString('base64')}`;
+export function createRazorpay(config) {
+  // Read at each call: an owner can change the keys while the shop runs.
+  const saved = () => ({ keyId: config.razorpayKeyId, keySecret: config.razorpayKeySecret });
 
-  async function call(path, body) {
+  async function call(path, body, { keyId, keySecret } = saved()) {
+    const authorization = `Basic ${Buffer.from(`${keyId}:${keySecret}`).toString('base64')}`;
     const res = await fetch(`https://api.razorpay.com/v1${path}`, {
       method: body ? 'POST' : 'GET',
       headers: { authorization, ...(body && { 'content-type': 'application/json' }) },
@@ -23,6 +25,8 @@ export function createRazorpay({ razorpayKeyId, razorpayKeySecret }) {
     createOrder: (order) => call('/orders', order),
     fetchPayment: (id) => call(`/payments/${encodeURIComponent(id)}`),
     refundPayment: (id, amount) => call(`/payments/${encodeURIComponent(id)}/refund`, { amount }),
+    // Any request that needs a login shows whether new keys are accepted.
+    checkKeys: (keys) => call('/payments?count=1', undefined, keys),
   };
 }
 

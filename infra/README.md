@@ -63,7 +63,7 @@ Every command below takes `--profile <name>`; the default is `satvik-urja`. Run 
 
        node infra/aws.mjs setup
 
-4. **Put in the keys** (next section). Do this before real buyers arrive: without the Razorpay keys the shop cannot take payment.
+4. **Put in the keys** (next section): in Parameter Store now, or in the admin panel after step 6. Do this before real buyers arrive: without the Razorpay keys the shop cannot take payment.
 
 5. **Publish the shop.** Commit first; it refuses otherwise.
 
@@ -82,11 +82,17 @@ Every command below takes `--profile <name>`; the default is `satvik-urja`. Run 
        node infra/aws.mjs status
        node infra/aws.mjs restore-test
 
-## Keys and settings (Parameter Store)
+## Keys and settings
 
-The project owner does this in the AWS console. **Never put these in chat, email or git.**
+**Never put these in chat, email or git.**
 
-Systems Manager > Parameter Store > Create parameter. Name as below, Tier "Standard", Type **SecureString**, KMS key left at the default `alias/aws/ssm`.
+**The easy way** is the admin panel: log in as an owner and open **Keys & Emails**. A change takes effect at once, without a restart.
+
+Parameter Store is optional. It is used for whatever the panel has not set, and it is the only place for `SITE_URL`.
+
+What the panel saves is encrypted with a key the server makes for itself in `/etc/satvik/settings.key`. That key is deliberately not in the backups: after restoring to a **new** server, the keys must be typed into the panel again.
+
+For Parameter Store, the project owner does this in the AWS console: Systems Manager > Parameter Store > Create parameter. Name as below, Tier "Standard", Type **SecureString**, KMS key left at the default `alias/aws/ssm`.
 
 | Name | Value |
 |---|---|
@@ -139,7 +145,7 @@ Backups run every 6 hours, so at most 6 hours of changes can be lost. Paid order
 
 It restores into a new database, keeps the old one under another name, swaps them and starts the API. Orders placed after that backup are only in the old one.
 
-**The server is lost.** The buckets survive. Delete the stack (see below, but keep the buckets), run `stack`, `setup` and `deploy` again, copy `database/` and `media/` from the old data bucket to the new one in the S3 console, then run the `--live` command. Without your own domain the website address changes.
+**The server is lost.** The buckets survive. Delete the stack (see below, but keep the buckets), run `stack`, `setup` and `deploy` again, copy `database/` and `media/` from the old data bucket to the new one in the S3 console, then run the `--live` command. Without your own domain the website address changes. Keys saved in the admin panel cannot be read on the new server: type them in again.
 
 ## If a spend limit pauses the project
 

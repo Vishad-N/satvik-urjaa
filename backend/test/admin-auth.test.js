@@ -26,7 +26,7 @@ const me = async (as) => (await shop.call('GET', '/me', { as })).statusCode;
 const newStaff = async (email) => createUser(shop.pool, { email, name: 'New Person', role: 'staff' }, { cost: COST });
 
 test('every admin route needs a session, and owner routes refuse staff', async () => {
-  assert.equal(routes().filter((r) => r.method !== 'HEAD').length, 33);
+  assert.equal(routes().filter((r) => r.method !== 'HEAD').length, 36);
   for (const route of routes()) {
     const name = `${route.method} ${route.path}`;
     if (name !== 'POST /login') {

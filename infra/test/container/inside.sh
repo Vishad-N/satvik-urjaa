@@ -91,6 +91,18 @@ node-22 /tmp/compare.js "$pid" || fail 'settings changed on the way'
 ! runuser -u satvik -- test -w /opt/satvik/current/backend/src || fail 'the app can change its code'
 pass 'settings arrive unchanged, only the allowed names, nothing logged'
 
+key_file=/etc/satvik/settings.key
+[ "$(stat -c '%U %a' $key_file)" = 'root 600' ] || fail 'settings key permissions'
+grep -qx "SETTINGS_KEY=\"$(cat $key_file)\"" /run/satvik-api/api.env || fail 'SETTINGS_KEY not in the env file'
+grep -qz '^SETTINGS_KEY=.' "/proc/$pid/environ" || fail 'SETTINGS_KEY not in the process'
+before=$(sha256sum $key_file)
+systemctl restart satvik-api
+wait_for_health() { for _ in $(seq 30); do health >/dev/null 2>&1 && return; sleep 1; done; return 1; }
+wait_for_health || fail 'not healthy after a restart'
+[ "$(sha256sum $key_file)" = "$before" ] || fail 'the settings key changed'
+! grep -qF "$(cat $key_file)" <<< "$(journalctl -u satvik-api --no-pager)" || fail 'the settings key is in the log'
+pass 'settings key made once, root only, not logged'
+
 echo "##### second release"
 make_release $r2
 out=$(/opt/satvik/bin/release.sh releases/$r2.tar.gz 2>&1) || { echo "$out"; fail 'second release'; }

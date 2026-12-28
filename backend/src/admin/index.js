@@ -11,6 +11,7 @@ import { productRoutes } from './products.js';
 import { refundRoute } from './refund.js';
 import { reviewAdminRoutes } from './reviews.js';
 import { findSession } from './session.js';
+import { settingsRoutes } from './settings.js';
 import { summaryRoutes } from './summary.js';
 import { uploadRoutes } from './uploads.js';
 import { userRoutes } from './users.js';
@@ -21,7 +22,7 @@ const SAFE_METHODS = ['GET', 'HEAD', 'OPTIONS'];
 //   staff        staff may use it too
 //   anyPassword  usable before the temporary password has been changed
 //   open         no session needed (login only)
-export async function adminRoutes(scope, { pool, config, razorpay, mediaStore, scryptCost = DEFAULT_COST }) {
+export async function adminRoutes(scope, { pool, config, razorpay, mediaStore, sendEmail, scryptCost = DEFAULT_COST }) {
   scope.decorateRequest('admin', null);
 
   scope.addHook('onRequest', async (request, reply) => {
@@ -47,9 +48,10 @@ export async function adminRoutes(scope, { pool, config, razorpay, mediaStore, s
   });
   scope.setNotFoundHandler((request, reply) => reply.code(404).send({ error: 'Not found.' }));
 
-  const options = { pool, config, razorpay, mediaStore, scryptCost };
+  const options = { pool, config, razorpay, mediaStore, sendEmail, scryptCost };
   authRoutes(scope, options);
   userRoutes(scope, options);
+  settingsRoutes(scope, options);
   summaryRoutes(scope, options);
   orderAdminRoutes(scope, options);
   refundRoute(scope, options);

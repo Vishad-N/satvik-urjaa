@@ -2,6 +2,7 @@ import { buildApp } from './app.js';
 import { loadConfig, missingSettings } from './config.js';
 import { createPool } from './db.js';
 import { createEmailWorker } from './email-worker.js';
+import { startSettings } from './settings.js';
 
 let config;
 try {
@@ -13,6 +14,8 @@ try {
 
 const pool = createPool(config.databaseUrl);
 const app = await buildApp({ pool, config });
+// What an owner saved in the admin panel, before anything reads the settings.
+await startSettings({ pool, config, log: app.log });
 const emailWorker = createEmailWorker({ pool, config, log: app.log });
 const missing = missingSettings(config);
 if (missing.length) app.log.warn(`not set: ${missing.join(', ')}`);

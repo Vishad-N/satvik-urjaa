@@ -56,8 +56,15 @@ Read from the environment or from `backend/.env` (see `.env.example`). `npm run 
 | `RESEND_API_KEY`, `NOTIFY_EMAIL` | none | Without them, emails stay queued |
 | `NOTIFY_FROM` | Resend's test sender | Needs a domain verified in Resend |
 | `SITE_URL` | none | The website's `https://` address, with nothing after the domain. Used in the links emailed to buyers |
+| `SETTINGS_KEY` | none | 32 random bytes in base64. Encrypts the keys saved in the admin. Without it they cannot be saved there. `npm run dev` and the AWS server make their own |
 
 The server starts without the payment and email settings and logs which are missing.
+
+## Keys set in the admin
+
+An owner can set the Razorpay keys, the webhook secret, the Resend API key, the address for order emails and the sender under **Keys & Emails**. They take effect at once, without a restart. A value saved there wins over the environment variable; removing it goes back to the variable. `SITE_URL` comes from the environment only.
+
+They are stored in the `app_settings` table, encrypted with `SETTINGS_KEY`. Keep that key apart from the database and its backups. With a different key the saved values show as "Cannot be read" and the environment's values are used until they are entered again.
 
 ## Emails to buyers
 
@@ -97,6 +104,9 @@ Paths are under `/api/v1/admin`. Every request except `GET` needs the header `x-
 | `GET /users`, `POST /users` | `{email, name, role}` | `{users}`, `{user, temporaryPassword}` |
 | `PATCH /users/:id` | `{name?, role?, active?}` | `{user}` |
 | `POST /users/:id/reset-password` | | `{temporaryPassword}` |
+| `GET /settings` | | `{available, settings: [{name, state, hint, updated_at}], razorpayMode, siteUrlSet, buyerEmails}`; secrets are never returned |
+| `PUT /settings` | `{password, values: {NAME: value or null}}` | as `GET /settings` |
+| `POST /settings/test-email` | | `{ok}` |
 | `GET /summary` (S) | | `{orders: {status: n}, paid_orders_30d, revenue_30d, new_leads, pending_reviews, products, reels, videos, unsent_emails, failed_emails}` |
 | `GET /orders?status=&q=&before=` (S) | | `{orders, next}`; pass `next` as `before` for the next page |
 | `GET /orders/:id` (S) | | `{order}` with `items`, `payments`, `events`, `track_token` |

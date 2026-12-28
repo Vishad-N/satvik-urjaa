@@ -1,4 +1,5 @@
 node_modules/
 .env
 .pgdata/
+.settings-key
 _backup_before_*/

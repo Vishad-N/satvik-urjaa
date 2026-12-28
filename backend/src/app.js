@@ -4,6 +4,7 @@ import rateLimit from '@fastify/rate-limit';
 import Fastify from 'fastify';
 import { adminRoutes } from './admin/index.js';
 import { catalogScript } from './catalog.js';
+import { createResendSender } from './email.js';
 import { errorHandler } from './errors.js';
 import { leadRoutes } from './leads.js';
 import { createDiskStore, publicMediaRoute } from './media-store.js';
@@ -45,7 +46,7 @@ const logRequest = (request) => ({
 
 export async function buildApp({
   pool, staticDir, logger = true, config = {}, razorpay = createRazorpay(config),
-  mediaStore = createDiskStore(config.mediaDir), scryptCost,
+  mediaStore = createDiskStore(config.mediaDir), sendEmail = createResendSender(config), scryptCost,
 }) {
   const app = Fastify({
     logger: logger && { ...(logger === true ? {} : logger), serializers: { req: logRequest } },
@@ -98,7 +99,7 @@ export async function buildApp({
   trackingRoutes(app, { pool });
   reviewRoutes(app, { pool });
   publicMediaRoute(app, { mediaStore });
-  await app.register(adminRoutes, { prefix: '/api/v1/admin', pool, config, razorpay, mediaStore, scryptCost });
+  await app.register(adminRoutes, { prefix: '/api/v1/admin', pool, config, razorpay, mediaStore, sendEmail, scryptCost });
 
   if (staticDir) {
     // Imported here because it is only a development dependency.

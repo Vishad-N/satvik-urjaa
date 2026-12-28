@@ -6,7 +6,7 @@ import { checkNewPassword, hashPassword, MAX_LENGTH, verifyPassword } from './pa
 import { createSession, sessionCookie } from './session.js';
 
 const MAX_FAILURES = 10;
-const limit = { rateLimit: { max: 10, timeWindow: '15 minutes' } };
+export const limit = { rateLimit: { max: 10, timeWindow: '15 minutes' } };
 
 // Counted before the password is checked, so parallel guesses cannot get past
 // the limit. A successful login sets the count back to nothing.

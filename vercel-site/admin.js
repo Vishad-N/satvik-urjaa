@@ -621,6 +621,83 @@ actions['user-reset'] = async (el) => {
   await loaders.users();
 };
 
+/* ---------- payment and email keys (owner) ---------- */
+const KEY_STATES = { panel: 'Saved here', server: 'From the server settings', unreadable: 'Cannot be read: enter it again', none: 'Not set' };
+const RAZORPAY_PAIR = ['RAZORPAY_KEY_ID', 'RAZORPAY_KEY_SECRET'];
+
+// Secrets never come back from the server: only a hint, shown as the placeholder.
+function showKeys(data) {
+  const tab = $('tab-keys');
+  for (const { name, state, hint } of data.settings) {
+    tab.querySelector(`[name="${name}"]`).placeholder = hint;
+    tab.querySelector(`[data-state="${name}"]`).textContent = KEY_STATES[state];
+    tab.querySelector(`[data-act="keys-remove"][data-name="${name}"]`).hidden = state !== 'panel' && state !== 'unreadable';
+  }
+  tab.querySelectorAll('[name=username]').forEach((el) => { el.value = session.email; });
+  tab.querySelectorAll('[data-form] input, [data-form] button').forEach((el) => { el.disabled = !data.available; });
+  $('keysUnavailable').hidden = data.available;
+
+  const mode = $('razorpayMode');
+  mode.hidden = !data.razorpayMode;
+  mode.textContent = data.razorpayMode === 'live' ? 'Live mode' : 'Test mode';
+  mode.className = `pill ${data.razorpayMode === 'live' ? 'pill-ok' : 'pill-warn'}`;
+  $('webhookUrl').textContent = `${location.origin}/api/v1/webhooks/razorpay`;
+
+  const why = [
+    !data.siteUrlSet && 'the website address (SITE_URL) is not set on the server',
+    data.settings.some((s) => s.name === 'NOTIFY_FROM' && s.state === 'none') && 'the sender is not set',
+  ].filter(Boolean);
+  $('buyerNote').hidden = data.buyerEmails;
+  $('buyerNote').textContent = `Buyers get no emails yet: ${why.join(' and ') || 'the API key or the address for order emails is missing'}.`;
+}
+
+loaders.keys = async () => showKeys(await api('GET', '/settings'));
+
+// Passwords and secrets are cleared after every save, whether it worked or not.
+async function saveKeys(form, values, password) {
+  try {
+    showKeys(await api('PUT', '/settings', { password, values }));
+  } finally {
+    form.querySelectorAll('[type=password]').forEach((i) => { i.value = ''; });
+  }
+}
+
+forms.keys = async (form) => {
+  const { username, password, ...fields } = formValues(form);
+  const values = Object.fromEntries(Object.entries(fields).map(([name, v]) => [name, v.trim()]).filter(([, v]) => v));
+  if (!Object.keys(values).length) return say('Nothing was changed.');
+  if (values.RAZORPAY_KEY_ID?.startsWith('rzp_live_')
+    && !confirm('These are live keys: real money will be taken from buyers. Save them?')) return;
+  await saveKeys(form, values, password);
+  form.reset();
+  form.elements.username.value = session.email;
+  say('✓ Saved.');
+};
+
+actions['keys-remove'] = async (el) => {
+  const form = el.closest('form');
+  const { password } = form.elements;
+  if (!password.value) {
+    password.focus();
+    return say('Enter your admin password, then press Remove again.', true);
+  }
+  const pair = RAZORPAY_PAIR.includes(el.dataset.name);
+  if (!confirm(`Remove ${pair ? 'the Razorpay key ID and key secret' : 'this setting'} saved here? The server setting is used instead, if there is one.`)) return;
+  const names = pair ? RAZORPAY_PAIR : [el.dataset.name];
+  await saveKeys(form, Object.fromEntries(names.map((name) => [name, null])), password.value);
+  say('✓ Removed.');
+};
+
+actions['keys-test'] = async () => {
+  await api('POST', '/settings/test-email');
+  say('✓ Test email sent. Check the inbox for order emails.');
+};
+
+actions['copy-webhook'] = async () => {
+  await navigator.clipboard.writeText($('webhookUrl').textContent).catch(() => { throw new Error('Could not copy. Please select the address and copy it.'); });
+  say('✓ Copied.');
+};
+
 /* ---------- start ---------- */
 document.addEventListener('DOMContentLoaded', async () => {
   try {

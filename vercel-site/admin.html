@@ -289,6 +289,7 @@
         <button type="button" class="admin-tab-btn" data-owner data-act="tab" data-tab="siteedit" data-title="Poori Website Edit">✏️ Poori Website Edit</button>
         <button type="button" class="admin-tab-btn" data-owner data-act="tab" data-tab="publish" data-title="Badlav sabko dikhayein">🚀 Sabko dikhayein</button>
         <button type="button" class="admin-tab-btn" data-owner data-act="tab" data-tab="users" data-title="Users">👥 Users</button>
+        <button type="button" class="admin-tab-btn" data-owner data-act="tab" data-tab="keys" data-title="Payment &amp; Email Keys">🔐 Keys &amp; Emails</button>
         <button type="button" class="admin-tab-btn" data-act="tab" data-tab="account" data-title="My Account">🔑 My account</button>
       </nav>
 
@@ -574,6 +575,46 @@
         <div class="panel-card">
           <div class="panel-head"><h3>Users</h3></div>
           <div class="table-wrap"><table class="admin-table" id="userTable"></table></div>
+        </div>
+      </section>
+
+      <section class="admin-section" id="tab-keys" data-owner>
+        <p class="ed-help" id="keysUnavailable" hidden>Keys cannot be saved here yet: SETTINGS_KEY is not set on the server.</p>
+        <div class="panel-card">
+          <div class="panel-head"><h3>Razorpay payments</h3><span class="pill" id="razorpayMode" hidden></span></div>
+          <form data-form="keys" autocomplete="off">
+            <input type="email" name="username" autocomplete="username" readonly hidden />
+            <div class="form-grid-2">
+            <div class="field-group"><label for="kzId">Key ID</label><input type="text" id="kzId" name="RAZORPAY_KEY_ID" autocomplete="off" maxlength="200" spellcheck="false" />
+              <div class="row"><span class="muted" data-state="RAZORPAY_KEY_ID"></span><button type="button" class="btn-sm-danger" data-act="keys-remove" data-name="RAZORPAY_KEY_ID" aria-label="Remove Key ID" hidden>Remove</button></div></div>
+            <div class="field-group"><label for="kzSecret">Key secret</label><input type="password" id="kzSecret" name="RAZORPAY_KEY_SECRET" autocomplete="new-password" maxlength="200" spellcheck="false" />
+              <div class="row"><span class="muted" data-state="RAZORPAY_KEY_SECRET"></span><button type="button" class="btn-sm-danger" data-act="keys-remove" data-name="RAZORPAY_KEY_SECRET" aria-label="Remove Key secret" hidden>Remove</button></div></div>
+            <div class="field-group"><label for="kzHook">Webhook secret (at least 8 characters)</label><input type="password" id="kzHook" name="RAZORPAY_WEBHOOK_SECRET" autocomplete="new-password" maxlength="200" spellcheck="false" />
+              <div class="row"><span class="muted" data-state="RAZORPAY_WEBHOOK_SECRET"></span><button type="button" class="btn-sm-danger" data-act="keys-remove" data-name="RAZORPAY_WEBHOOK_SECRET" aria-label="Remove webhook secret" hidden>Remove</button></div></div>
+            <div class="field-group"><label for="kzPassword">Your admin password</label><input type="password" id="kzPassword" name="password" autocomplete="current-password" maxlength="200" required /></div>
+            </div>
+            <button class="btn-saffron">Save Razorpay keys</button>
+          </form>
+          <p class="ed-help" style="margin-top:14px;">In Razorpay, add a webhook with the events <code>order.paid</code>, <code>refund.processed</code> and <code>refund.failed</code>, the webhook secret above, and this address:</p>
+          <div class="row"><code id="webhookUrl" style="overflow-wrap:anywhere;"></code><button type="button" class="btn-sm-outline" data-act="copy-webhook">Copy</button></div>
+          <p class="muted" style="margin-top:12px;">After you switch to another Razorpay account, orders paid with the old account's keys cannot be refunded from this panel. Refund those in the old account's Razorpay dashboard.</p>
+        </div>
+        <div class="panel-card">
+          <div class="panel-head"><h3>Emails (Resend)</h3><button type="button" class="btn-sm-outline" data-act="keys-test">Send a test email</button></div>
+          <p class="pill pill-warn" id="buyerNote" style="margin-bottom:14px; border-radius:10px;" hidden></p>
+          <form data-form="keys" autocomplete="off">
+            <input type="email" name="username" autocomplete="username" readonly hidden />
+            <div class="form-grid-2">
+            <div class="field-group"><label for="rsKey">Resend API key</label><input type="password" id="rsKey" name="RESEND_API_KEY" autocomplete="new-password" maxlength="200" spellcheck="false" />
+              <div class="row"><span class="muted" data-state="RESEND_API_KEY"></span><button type="button" class="btn-sm-danger" data-act="keys-remove" data-name="RESEND_API_KEY" aria-label="Remove Resend API key" hidden>Remove</button></div></div>
+            <div class="field-group"><label for="rsTo">Where order emails go</label><input type="email" id="rsTo" name="NOTIFY_EMAIL" autocomplete="off" maxlength="200" spellcheck="false" />
+              <div class="row"><span class="muted" data-state="NOTIFY_EMAIL"></span><button type="button" class="btn-sm-danger" data-act="keys-remove" data-name="NOTIFY_EMAIL" aria-label="Remove order email address" hidden>Remove</button></div></div>
+            <div class="field-group"><label for="rsFrom">Sender, on a domain verified in Resend</label><input type="text" id="rsFrom" name="NOTIFY_FROM" autocomplete="off" maxlength="200" spellcheck="false" />
+              <div class="row"><span class="muted" data-state="NOTIFY_FROM"></span><button type="button" class="btn-sm-danger" data-act="keys-remove" data-name="NOTIFY_FROM" aria-label="Remove sender" hidden>Remove</button></div></div>
+            <div class="field-group"><label for="rsPassword">Your admin password</label><input type="password" id="rsPassword" name="password" autocomplete="current-password" maxlength="200" required /></div>
+            </div>
+            <button class="btn-saffron">Save email settings</button>
+          </form>
         </div>
       </section>
 
