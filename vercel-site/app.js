@@ -913,6 +913,21 @@ if (faqListEl) {
     9: 'साहस, ऊर्जा और भूमि-भवन से जुड़े कार्यों में विजय प्राप्त होने का प्रबल योग है।'
   };
 
+  // the same forecasts in English letters, for a device whose Indian voice cannot read Hindi script
+  const YEARLY_ROMAN = {
+    1: 'Yeh varsh nayi shuruaat, promotion, aur netritva mein badi safalta lekar aa raha hai.',
+    2: 'Yeh varsh maansik shaanti, saajhedaari, aur parivaar mein sukh samriddhi badhaane waala rahega.',
+    3: 'Guru kripa se yeh saal shiksha, sammaan, vivaah, aur aarthik vistaar ke liye atyant shubh hai.',
+    4: 'Is saal mehnat se sthirta, aur achaanak naye avsar milenge. Raahu shaanti ka dhyaan rakhen.',
+    5: 'Vyaapaar, yaatra, naye contract, aur dhan pravaah ke liye yeh varsh behad tez aur laabhkaari rahega.',
+    6: 'Sukh suvidha, vaahan aur sampatti yog, aur paarivaarik khushhaali ke liye yeh saal shaandaar rahega.',
+    7: 'Aadhyaatmik unnati, research, aur gahan nirnayon ke liye yeh varsh shubh phaldaayi rahega.',
+    8: 'Karm aur anushaasan se bade career lakshya poore honge. Shani kripa se ruka dhan vaapas milega.',
+    9: 'Saahas, oorja, aur bhoomi bhavan se jude kaaryon mein vijay praapt hone ka prabal yog hai.'
+  };
+  const RASHI_ROMAN = { mesh: 'Mesh', vrishabh: 'Vrishabh', mithun: 'Mithun', kark: 'Kark', simha: 'Simha', kanya: 'Kanya', tula: 'Tula', vrishchik: 'Vrishchik', dhanu: 'Dhanu', makar: 'Makar', kumbh: 'Kumbh', meen: 'Meen' };
+  const esc = (t) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
   tabsEl.addEventListener('click', (e) => {
     const btn = e.target.closest('.hub-tab');
     if (!btn) return;
@@ -957,9 +972,21 @@ if (faqListEl) {
     const firstProd = recs[0] || PRODUCTS[0];
     const secondProd = recs[1] || PRODUCTS[1];
 
-    const panditSpeech = `नमस्ते ${name} जी! आपकी जन्म कुंडली (${place}, ${time}) के अनुसार आपकी राशि ${naamRashi.label}, मूलांक ${mulank} और वर्षांक ${personalYear} है। ${yearForecast} इस साल शुभ फल के लिए आपको ${firstProd.name} और ${secondProd.name} पहनना सबसे ज़रूरी है।`;
+    const hindi = [
+      `नमस्ते ${name} जी!`,
+      `आपकी जन्म कुंडली (${place}, ${time}) के अनुसार आपकी राशि ${naamRashi.label}, मूलांक ${mulank} और वर्षांक ${personalYear} है।`,
+      yearForecast,
+      `इस साल शुभ फल के लिए आपको ${firstProd.name} और ${secondProd.name} पहनना सबसे ज़रूरी है।`
+    ];
+    const roman = [
+      `Namaste ${name} ji!`,
+      `Aapki janm kundli ke anusaar, aapki raashi ${RASHI_ROMAN[naamRashiKey] || ''}, moolaank ${mulank}, aur varshaank ${personalYear} hai.`,
+      YEARLY_ROMAN[personalYear] || YEARLY_ROMAN[1],
+      `Is saal shubh phal ke liye, aapko ${firstProd.name}, aur ${secondProd.name}, pehenna sabse zaroori hai.`
+    ];
+    const advice = { hindi, roman };
 
-    let headline = `कुंडली एवं वर्षफल (2026–27) — ${name} (${place})`;
+    let headline = `कुंडली एवं वर्षफल (2026–27) — ${esc(name)} (${esc(place)})`;
     if (activeMode === 'num') headline = `Numerology: मूलांक ${mulank} (${mInfo.planet}) • भाग्यांक ${bhagyank} • वर्षांक ${personalYear}`;
     if (activeMode === 'rashi') headline = `नाम राशि: ${naamRashi.label} • सूर्य राशि: ${sunRashi.label}`;
 
@@ -1003,28 +1030,21 @@ if (faqListEl) {
           <div class="ai-pandit-overlay">
             <span class="ai-pandit-badge">🕉️ AI पंडित जी Reel</span>
             <div>
-              <div class="ai-pandit-caption">"${panditSpeech}"</div>
-              <button type="button" class="ai-pandit-speak-btn" onclick="speakPanditAdvice('${panditSpeech.replace(/'/g, '')}')">🔊 Listen Pandit Ji Advice</button>
+              <div class="ai-pandit-caption">"${esc(hindi.join(' '))}"</div>
+              <button type="button" class="ai-pandit-speak-btn">🔊 Listen Pandit Ji Advice</button>
             </div>
           </div>
         </div>
       `;
+      reelSlot.querySelector('.ai-pandit-speak-btn').addEventListener('click', () => speakPanditAdvice(advice));
     }
-    return panditSpeech;
+    return advice;
   }
 
-  window.speakPanditAdvice = function (text) {
-    try {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'hi-IN';
-        u.rate = 0.95;
-        window.speechSynthesis.speak(u);
-      }
-      showToast('🔊 AI पंडित जी आपको कुंडली व वर्षफल सुना रहे हैं...');
-    } catch (_) {}
-  };
+  async function speakPanditAdvice(advice) {
+    const speaking = await speakAsPandit(advice);
+    showToast(speaking ? '🔊 AI पंडित जी आपको कुंडली व वर्षफल सुना रहे हैं...' : 'इस डिवाइस में हिंदी आवाज़ नहीं है। पंडित जी की सलाह उनकी तस्वीर पर पढ़ें।');
+  }
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();

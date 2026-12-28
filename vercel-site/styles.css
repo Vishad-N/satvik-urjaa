@@ -2374,7 +2374,7 @@ img {
   visibility: hidden;
   transform: translateY(8px);
   transition: all 0.22s ease;
-  z-index: 110;
+  z-index: 114; /* above the category bar (112), below the mega menu (115) */
 }
 
 .nav-item:hover .nav-dropdown {
