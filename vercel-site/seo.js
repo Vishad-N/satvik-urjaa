@@ -105,8 +105,8 @@
     };
     data('seoProduct', item);
 
-    // product.js calls this with approved customer reviews only. The sample
-    // reviews and ratings must never be given to search engines.
+    // product.js calls this with approved customer reviews only. Nothing
+    // else may be given to search engines as a rating.
     window.seoRating = (average, count) => {
       if (count) data('seoProduct', { ...item, aggregateRating: { '@type': 'AggregateRating', ratingValue: Number(average.toFixed(1)), reviewCount: count } });
     };

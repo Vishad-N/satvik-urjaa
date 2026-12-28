@@ -10,33 +10,6 @@ const params = new URLSearchParams(window.location.search);
 const productId = params.get('id') || (PRODUCTS[0] && PRODUCTS[0].id);
 const product = PRODUCTS.find((p) => p.id === productId) || PRODUCTS[0];
 
-const DEFAULT_REVIEWS = [
-  {
-    author: 'Rajeshwar Tiwari',
-    city: 'Varanasi, UP',
-    rating: 5,
-    date: '12 Dec 2026',
-    title: 'असली और अत्यंत प्रभावशाली (Genuine & Powerful)',
-    comment: 'Came with proper ISO lab certificate and Kashi Prana Pratishtha card. The saffron packaging and bead quality feel truly royal.'
-  },
-  {
-    author: 'Ananya Deshmukh',
-    city: 'Pune, MH',
-    rating: 5,
-    date: '04 Dec 2026',
-    title: 'Felt immediate peace & clarity',
-    comment: 'Booked the free Kundli consult before ordering. Their Acharya guided me well on the exact wearing vidhi and Beej mantra.'
-  },
-  {
-    author: 'Vikramaditya Singh',
-    city: 'Jaipur, RJ',
-    rating: 5,
-    date: '26 Nov 2026',
-    title: 'Best Indian astrology store experience',
-    comment: 'Zero synthetic polish, authentic origin, and fast insured delivery. Highly recommended for genuine Vedic remedies.'
-  }
-];
-
 let selectedVariantIndex = 0;
 let qty = 1;
 
@@ -135,7 +108,7 @@ function renderPdpHero() {
     <div class="pdp-info">
       <div class="pdp-origin-row">
         <span class="section-kicker">${product.origin}</span>
-        <span class="pdp-rating-pill">${window.CATALOG ? '★ Reviews' : '★ Sample rating (preview)'}</span>
+        <span class="pdp-rating-pill"${window.CATALOG ? '' : ' hidden'}>★ Reviews</span>
       </div>
 
       <h1 class="pdp-title">${product.name}</h1>
@@ -166,7 +139,7 @@ function renderPdpHero() {
           <div class="pdp-action-left"><span>💬</span> Talk to our Rudraksha &amp; Ratna Expert</div>
           <button type="button" class="btn-expert-purple" onclick="openExpertChat()">Chat Now 💬</button>
         </div>
-        <div class="pdp-urgency-strip">⏰ Last 63 Units Left &bull; Dispatching Today from Kashi ⏰</div>
+        <div class="pdp-urgency-strip" hidden></div>
       </div>
       ${siblingsHtml}
 
@@ -525,8 +498,7 @@ function renderPdpReels() {
   `;
 }
 
-// Reviews. With the API the list and the form are real; without it the page
-// shows the labelled samples only.
+// Reviews come from the API; without it the section is hidden.
 const reviews = { list: [], next: null, count: 0, average: null, busy: false };
 const reviewsUrl = () => `/api/v1/products/${encodeURIComponent(product.id)}/reviews`;
 const INDIA_DATE = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium' });
@@ -545,52 +517,17 @@ function reviewToken() {
   return found && product.id === productId ? found[1] : '';
 }
 
-function renderSampleReviews() {
-  document.getElementById('pdpReviews').innerHTML = `
-    <div class="section-header">
-      <span class="section-kicker">भक्तों के अनुभव &bull; DEVOTEE FEEDBACK &amp; REVIEWS</span>
-      <h2 class="section-title">Sample Reviews (preview)</h2>
-    </div>
-
-    <div class="reviews-layout">
-      <div class="reviews-summary-card">
-        ${product.rating ? `<div class="big-rating">${product.rating}<span>/5</span></div>
-        <div class="stars-row">★★★★★</div>` : ''}
-        <p>These are sample reviews for this preview. Real customer reviews will appear here after launch.</p>
-      </div>
-
-      <div class="reviews-list">
-        ${DEFAULT_REVIEWS
-          .map(
-            (r) => `
-          <article class="review-card">
-            <div class="review-top">
-              <div>
-                <strong>${r.author}</strong>
-                <span class="review-city">${r.city} &bull; Sample review</span>
-              </div>
-              <span class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
-            </div>
-            <h4>${r.title}</h4>
-            <p>${r.comment}</p>
-            <span class="review-date">${r.date}</span>
-          </article>
-        `
-          )
-          .join('')}
-      </div>
-    </div>
-  `;
-}
-
 function setRatingPill(text) {
   document.querySelectorAll('.pdp-rating-pill').forEach((pill) => { pill.textContent = text; });
 }
 
 function renderPdpReviews() {
   if (!product) return;
-  if (!window.CATALOG) return renderSampleReviews();
   const section = document.getElementById('pdpReviews');
+  if (!window.CATALOG) {
+    section.hidden = true;
+    return;
+  }
   section.innerHTML = `
     <div class="section-header">
       <span class="section-kicker">भक्तों के अनुभव &bull; DEVOTEE FEEDBACK &amp; REVIEWS</span>
