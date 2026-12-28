@@ -682,6 +682,7 @@ async function loadReviews() {
     reviews.list.push(...data.reviews);
     Object.assign(reviews, { next: data.next, count: data.count, average: data.average });
     renderReviewSummary();
+    window.seoRating?.(reviews.average, reviews.count);
     document.getElementById('reviewList').append(...data.reviews.map(reviewCard));
     more.textContent = 'Load more';
     more.hidden = !data.next;

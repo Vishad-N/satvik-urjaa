@@ -170,3 +170,7 @@ Team members are invited by email in AWS Settings.
     node --test infra/test/*.test.js
     bash infra/test/container.sh      # needs Docker; uses a fake aws command
     uvx cfn-lint infra/template.yaml
+
+## Search engines
+
+The site's address is https://www.satvikurja.com and pages end in `.html`. An older copy on Vercel used addresses without it (`/about`), which `vercel-site/vercel.json` forwards. CloudFront does not read that file, so add the same forwarding, and a redirect from the bare domain to `www`, before moving the domain to AWS. After adding or removing a product or page, update `vercel-site/sitemap.xml` (`npm test` in `backend` checks it against the built-in catalogue; products added only in the admin are not checked).

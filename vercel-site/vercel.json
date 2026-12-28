@@ -1,4 +1,8 @@
 {
+  "cleanUrls": false,
+  "redirects": [
+    { "source": "/:page(about|admin|category|contact|finder|numerology|pricing|privacy|product|rashi|refunds|rudraksha|shipping|terms|track)", "destination": "/:page.html", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/admin.html",
