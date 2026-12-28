@@ -1007,3 +1007,40 @@ body{background:var(--iv)}
  .policy-nav a{padding:10px 16px;border-radius:999px;background:#F1F2F5;font-size:.88rem}
  .policy-facts{padding:22px;border-radius:22px;gap:18px}
 }
+
+/* ---------- inner pages: the product slider as a compact banner ---------- */
+.kxs-page .kxs-head{padding:18px 20px 16px}
+.kxs-page .kxs-head h1{margin:4px 0 6px!important;font-size:clamp(1.4rem,2.5vw,2.1rem)!important;line-height:1.2!important}
+.kxs-page .kxs-head p{max-width:none!important;margin:0 auto!important;font-size:.95rem!important;line-height:1.5!important}
+.kxs-page .kxs-head :is(.container,.section-kicker-light){margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important}
+.kxs-page .kxs-slide{grid-template-columns:minmax(0,680px) 94px;min-height:0;padding:14px var(--gutter) 34px}
+.kxs-page .kxs-info{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:12px 28px;margin:0}
+.kxs-page .kxs-info>:is(.kxs-tag,h2){grid-column:1/-1;justify-self:start}
+.kxs-page .kxs-tag{padding:3px 12px;font-size:.8rem}
+.kxs-page .kxs-info h2{margin:0;font-size:clamp(1.25rem,2.2vw,1.8rem)!important;line-height:1.15!important}
+.kxs-page .kxs-price{gap:4px 12px;margin:0}
+.kxs-page .kxs-price b{font-size:1.6rem}
+.kxs-page .kxs-price s{font-size:1rem}
+.kxs-page .kxs-price em{flex-basis:auto;font-size:.92rem}
+.kxs-page a.kxs-buy{padding:11px 26px;font-size:1rem}
+.kxs-page .kxr-open{border-radius:14px;padding:3px}
+.kxs-page .kxr-open .kxr{border-radius:11px}
+.kxs-page .kxr-open :is(.kxr-cap,.kxr-bars){display:none}
+.kxs-page .kxr-label{bottom:9px;padding:4px 8px;font-size:.66rem}
+.kxs-page .kxs-nav{position:absolute;left:var(--gutter);bottom:5px;gap:4px;margin-left:-4px;padding:0;border:0;background:none}
+.kxs-page .kxs-arrow{display:none}
+.kxs-page .kxs-dot{flex:none;width:36px;height:24px;padding:0;border-radius:6px;background:none}
+.kxs-page .kxs-dot :is(img,span){display:none}
+.kxs-page .kxs-dot::before{content:"";position:absolute;left:4px;right:4px;top:11px;height:3px;border-radius:3px;background:rgba(255,255,255,.38);transition:background-color .2s ease}
+.kxs-page .kxs-dot i{left:4px;right:4px;top:11px;bottom:auto;height:3px;border-radius:3px}
+@media(hover:hover) and (pointer:fine){.kxs-page .kxs-dot:hover::before{background:rgba(255,255,255,.75)}}
+@media(max-width:760px){
+ .kxs-page .kxs-head{padding:14px 12px 12px}
+ .kxs-page .kxs-head p{font-size:.9rem!important}
+ .kxs-page .kxs-slide{grid-template-columns:minmax(0,1fr) 78px;gap:16px;padding:12px var(--gutter) 34px}
+ .kxs-page .kxs-info{grid-template-columns:minmax(0,1fr);gap:9px}
+ .kxs-page a.kxs-buy{justify-self:start;padding:11px 24px}
+ .kxs-page .kxs-art{position:absolute!important;inset:0 0 0 35%;order:0;margin:0;aspect-ratio:auto;-webkit-mask:linear-gradient(90deg,transparent,rgba(0,0,0,.35) 40%,#000000 75%);mask:linear-gradient(90deg,transparent,rgba(0,0,0,.35) 40%,#000000 75%)}
+ .kxs-page .kxr-open{position:relative;top:auto;right:auto;width:100%;border-radius:12px}
+ .kxs-page .kxr-label{bottom:7px;padding:4px 6px;font-size:.58rem}
+}
