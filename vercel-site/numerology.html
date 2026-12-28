@@ -8,53 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Roboto:wght@300;400;500;700;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Roboto:wght@300;400;500;700;900&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
-  <style>
-    .loshu-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 64px);
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .loshu-cell {
-      height: 58px;
-      border-radius: 8px;
-      border: 1px solid rgba(244, 219, 24, 0.35);
-      background: rgba(255, 255, 255, 0.05);
-      display: grid;
-      place-items: center;
-      font-family: 'Cinzel', serif;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text-light-muted);
-    }
-    .loshu-cell.present {
-      background: linear-gradient(135deg, rgba(244, 219, 24, 0.28), rgba(244, 219, 24, 0.25));
-      border-color: var(--gold-light);
-      color: var(--gold-light);
-      box-shadow: 0 4px 14px rgba(244, 219, 24, 0.25);
-    }
-    .num-report-top {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 28px;
-      align-items: start;
-      margin-bottom: 26px;
-    }
-    .num-cards-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    @media (max-width: 860px) {
-      .num-report-top, .num-cards-3 {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
   <link rel="stylesheet" href="theme.css" />
   <link rel="stylesheet" href="palette.css" />
 </head>
@@ -122,11 +79,11 @@
 
   <section class="rashi-section" style="padding-top: 22px;">
     <div class="container">
-      <div class="rashi-box">
-        <form class="dob-finder-form" id="numForm" style="grid-template-columns: 1.2fr 1fr auto;">
+      <div class="rashi-box num-stage">
+        <form class="dob-finder-form" id="numForm">
           <div class="finder-field">
             <label for="numName">आपका पूरा नाम (Full Name)</label>
-            <input type="text" id="numName" placeholder="e.g. Rohan Verma" required />
+            <input type="text" id="numName" placeholder="e.g. Rohan Verma" autocomplete="name" required />
           </div>
           <div class="finder-field">
             <label for="numDob">जन्म तिथि (Date of Birth)</label>
@@ -135,7 +92,7 @@
           <button type="submit" class="btn-saffron finder-submit-btn">Calculate Numerology</button>
         </form>
 
-        <div id="numOutput">
+        <div id="numOutput" aria-live="polite">
           <!-- Populated dynamically -->
         </div>
       </div>
@@ -241,12 +198,38 @@
       setTimeout(() => t.classList.remove('show'), 2500);
     }
 
-    function renderNumerologyReport(name, dob) {
+    const escapeHtml = (t) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+    // The nine numbers in a circle, the visitor's three joined by a line.
+    function numberWheel(mulank, bhagyank, naamank) {
+      const at = (n) => {
+        const angle = ((n - 1) * 40 - 90) * Math.PI / 180;
+        return [160 + 126 * Math.cos(angle), 160 + 126 * Math.sin(angle)].map((v) => v.toFixed(1));
+      };
+      const role = (n) => n === mulank ? 'is-mulank' : n === bhagyank ? 'is-bhagyank' : n === naamank ? 'is-naamank' : '';
+      const mine = [...new Set([mulank, bhagyank, naamank].filter(Boolean))];
+      return `
+        <svg class="num-wheel" viewBox="0 0 320 320" role="img" aria-label="Mulank ${mulank}, Bhagyank ${bhagyank}${naamank ? `, Namank ${naamank}` : ''} on the circle of nine numbers">
+          <g class="nw-petals">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<path d="M160 92C184 68 180 48 160 34C140 48 136 68 160 92Z" transform="rotate(${i * 40 + 20} 160 160)"/>`).join('')}</g>
+          <circle class="nw-ring" cx="160" cy="160" r="126"/>
+          ${mine.length > 1 ? `<polygon class="nw-link" pathLength="1" points="${mine.map((n) => at(n).join()).join(' ')}"/>` : ''}
+          <circle class="nw-core" cx="160" cy="160" r="60"/>
+          ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => {
+            const [x, y] = at(n);
+            return `<g class="nw-node ${role(n)}" style="--i:${n}"><circle cx="${x}" cy="${y}" r="${role(n) ? 22 : 16}"/><text x="${x}" y="${y}" dy=".36em">${n}</text></g>`;
+          }).join('')}
+          <text class="nw-big" x="160" y="160" dy=".22em">${mulank}</text>
+          <text class="nw-word" x="160" y="200">मूलांक</text>
+        </svg>`;
+    }
+
+    function renderNumerologyReport(name, dob, sample) {
       const [y, m, d] = dob.split('-').map(Number);
       const mulank = reduceDigit(d);
       const bhagyank = reduceDigit(dob.replace(/-/g, '').split('').reduce((s, x) => s + Number(x), 0));
       const nameSum = (name || '').toLowerCase().split('').reduce((s, ch) => s + (CHALDEAN[ch] || 0), 0);
-      const naamank = reduceDigit(nameSum);
+      // the letter table is for English letters only
+      const naamank = nameSum ? reduceDigit(nameSum) : 0;
 
       const mProf = NUM_PROFILES[mulank];
       const bProf = NUM_PROFILES[bhagyank];
@@ -258,46 +241,52 @@
         .filter(Boolean);
 
       document.getElementById('numOutput').innerHTML = `
-        <div class="rashi-result" style="display:block;">
-          <div class="num-report-top">
-            <div>
-              <span class="badge-saffron">Vedic Numerology Report &bull; ${name}</span>
-              <h3 style="color:var(--gold-light); font-size:1.35rem; margin:8px 0;">
-                मूलांक (Mulank): ${mulank} &bull; भाग्यांक (Bhagyank): ${bhagyank} &bull; नामांक: ${naamank}
-              </h3>
-              <p style="color:var(--text-light-muted); margin-bottom:14px;">${mProf.desc}</p>
-              <div class="finder-stats-row">
-                <div class="finder-stat-box"><span>Mulank ${mulank} Swami</span><strong>${mProf.planet}</strong></div>
-                <div class="finder-stat-box"><span>Bhagyank ${bhagyank} Swami</span><strong>${bProf.planet}</strong></div>
-                <div class="finder-stat-box"><span>Shubh Day &amp; Color</span><strong>${mProf.luckyDay}</strong></div>
-              </div>
+        <div class="num-report ${sample ? '' : 'is-new'}">
+          <div class="num-top">
+            ${numberWheel(mulank, bhagyank, naamank)}
+            <div class="num-main">
+              <p class="num-kind">${sample ? 'Sample report. Enter your details above to see yours.' : 'Vedic Numerology Report'}</p>
+              <h2>${escapeHtml(name)}</h2>
+              <p class="num-desc">${mProf.desc}</p>
+              <dl class="num-three">
+                <div class="is-mulank"><dt>मूलांक (Mulank)</dt><dd><b>${mulank}</b>${mProf.planet}</dd></div>
+                <div class="is-bhagyank"><dt>भाग्यांक (Bhagyank)</dt><dd><b>${bhagyank}</b>${bProf.planet}</dd></div>
+                <div class="is-naamank"><dt>नामांक (Namank)</dt><dd>${naamank ? `<b>${naamank}</b>${NUM_PROFILES[naamank].planet}` : 'Write your name in English letters to see this number.'}</dd></div>
+              </dl>
+              <dl class="num-shubh">
+                <div><dt>Shubh Day</dt><dd>${mProf.luckyDay}</dd></div>
+                <div><dt>Shubh Color</dt><dd>${mProf.color}</dd></div>
+              </dl>
             </div>
-            <div>
-              <span style="font-size:0.78rem; color:var(--gold-light); font-weight:700;">LO-SHU VEDIC NUMBER GRID</span>
-              <div class="loshu-grid">
-                ${loShuOrder.map(num => {
+            <div class="num-loshu">
+              <div>
+                <h3>Lo-Shu Vedic Number Grid</h3>
+                <p>The lit numbers are in the date of birth. The faint ones are missing.</p>
+              </div>
+              <div class="loshu">
+                ${loShuOrder.map((num, i) => {
                   const count = digitsInDob.filter(x => x === num).length;
-                  return `<div class="loshu-cell ${count ? 'present' : ''}">${count ? String(num).repeat(count) : '–'}</div>`;
+                  return `<span class="${count ? 'on' : ''}" style="--i:${i}">${Array(count || 1).fill(num).join(' ')}</span>`;
                 }).join('')}
               </div>
             </div>
           </div>
 
-          <h4 style="color:var(--gold-light); margin-bottom:12px;">आपके मूलांक (${mulank}) व भाग्यांक (${bhagyank}) के लिए शुभ आध्यात्मिक आइटम्स:</h4>
-          <div class="num-cards-3">
+          <h3 class="num-items-title">आपके मूलांक (${mulank}) व भाग्यांक (${bhagyank}) के लिए शुभ आध्यात्मिक आइटम्स</h3>
+          <div class="num-items">
             ${recProducts.map(p => `
-              <div class="finder-rec-mini">
-                <img src="${p.image}" alt="${p.name}" />
-                <div class="finder-rec-mini-info">
+              <article class="num-item">
+                <a class="num-shot" href="product.html?id=${p.id}" tabindex="-1" aria-hidden="true"><img src="${p.image}" alt="" loading="lazy" /></a>
+                <div class="num-item-text">
                   <small>${p.planet}</small>
-                  <strong>${p.name}</strong>
-                  <span style="font-size:0.82rem; font-weight:700; color:#222222;">${formatINR(p.price)}</span>
+                  <h4>${p.name}</h4>
+                  <strong>${formatINR(p.price)}</strong>
                 </div>
-                <div style="display:flex; flex-direction:column; gap:6px;">
-                  <button class="btn-saffron-sm" onclick="buyNowNum('${p.id}')">Buy Now</button>
-                  <a href="product.html?id=${p.id}" style="font-size:0.74rem; text-align:center; color:#1C1C1C; text-decoration:underline;">Details</a>
+                <div class="num-item-go">
+                  <button type="button" class="btn-saffron-sm" onclick="buyNowNum('${p.id}')" aria-label="Buy Now: ${p.name}">Buy Now</button>
+                  <a href="product.html?id=${p.id}" aria-label="Details: ${p.name}">Details</a>
                 </div>
-              </div>
+              </article>
             `).join('')}
           </div>
         </div>
@@ -338,6 +327,9 @@
       const dob = document.getElementById('numDob').value;
       if (!name || !dob) return;
       renderNumerologyReport(name, dob);
+      // on a phone the report starts below the form
+      const out = document.getElementById('numOutput');
+      if (out.getBoundingClientRect().top > innerHeight * 0.5) out.scrollIntoView({ block: 'start' });
       showToast(`Namaste ${name}! Numerology report & spiritual items ready.`);
     });
 
@@ -354,8 +346,10 @@
       document.getElementById('cartBackdrop').classList.remove('open');
     });
 
+    document.getElementById('numDob').max = new Date().toLocaleDateString('en-CA');
+
     // Default sample report on load
-    renderNumerologyReport('Aarav Sharma', '1996-08-14');
+    renderNumerologyReport('Aarav Sharma', '1996-08-14', true);
     renderCart();
   </script>
   <script src="motion.js"></script><script src="fx.js"></script>

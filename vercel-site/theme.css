@@ -1044,3 +1044,96 @@ body{background:var(--iv)}
  .kxs-page .kxr-open{position:relative;top:auto;right:auto;width:100%;border-radius:12px}
  .kxs-page .kxr-label{bottom:7px;padding:4px 6px;font-size:.58rem}
 }
+
+/* ---------- numerology page: calculator and report ---------- */
+.num-stage{--pc-font:Montserrat,'Noto Sans Devanagari',sans-serif;--glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.14);--ease:cubic-bezier(.23,1,.32,1);
+ padding:28px!important;border:0!important;border-radius:28px!important;color:#F1F1F2;overflow:hidden;
+ background:radial-gradient(60% 55% at 12% 30%,rgba(244,184,56,.2),transparent 70%),linear-gradient(100deg,#17130E 22%,rgba(23,19,14,.8) 60%,rgba(23,19,14,.62)),url(assets/yantra-gems.jpg) right center/cover,#17130E!important;
+ box-shadow:0 30px 60px -34px rgba(23,19,14,.75)!important}
+.num-stage>.dob-finder-form{display:grid;grid-template-columns:1.2fr 1fr auto;gap:18px;align-items:end;margin:0!important;padding:20px 22px 22px!important;border:0!important;border-radius:20px!important;background:var(--glass)!important;box-shadow:inset 0 0 0 1px var(--edge),inset 0 1px 0 rgba(255,255,255,.16)!important;-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.num-stage .finder-field{display:grid;gap:8px;min-width:0}
+.num-stage .finder-field label{margin:0;color:#F1F1F2!important;font-family:var(--pc-font);font-size:.92rem;font-weight:500;letter-spacing:0;text-transform:none}
+.num-stage .finder-field input{width:100%;min-width:0;height:52px;margin:0;padding:0 16px;border:1px solid transparent!important;border-radius:14px!important;background:#FFFFFF!important;color:#1C1C1C!important;font:500 1rem Roboto,'Noto Sans Devanagari',sans-serif;transition:box-shadow .2s ease}
+.num-stage .finder-field input::placeholder{color:#6A6C72;opacity:1}
+.num-stage .finder-field input:focus-visible{outline:0!important;box-shadow:0 0 0 3px #17130E,0 0 0 5px #F4DB18!important}
+.num-stage .finder-submit-btn{height:52px;padding:0 28px!important;border-radius:999px!important;font-family:var(--pc-font)!important;font-weight:600;white-space:nowrap}
+.num-stage #numOutput{scroll-margin-top:170px}
+.num-report{padding:36px 8px 4px}
+.num-top{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr) minmax(0,264px);gap:44px;align-items:center}
+.num-wheel{display:block;width:100%;height:auto;overflow:visible}
+.num-wheel text{text-anchor:middle;font-family:var(--pc-font);font-weight:600}
+.nw-petals path{fill:rgba(244,196,72,.07);stroke:rgba(244,206,96,.3);stroke-width:1}
+.nw-ring{fill:none;stroke:rgba(255,255,255,.24)}
+.nw-link{fill:rgba(244,219,24,.1);stroke:#F4DB18;stroke-width:2;stroke-linejoin:round}
+.nw-core{fill:#17130E;stroke:rgba(244,206,96,.55);stroke-width:1.5}
+.nw-node circle{fill:#2A241B;stroke:rgba(255,255,255,.26)}
+.nw-node text{fill:#C9CACD;font-size:14px}
+.nw-node:is(.is-mulank,.is-bhagyank,.is-naamank) text{font-size:19px;fill:#F4DB18}
+.nw-node.is-mulank circle{fill:#F4DB18;stroke:#F4DB18}
+.nw-node.is-mulank text{fill:#1C1C1C}
+.nw-node.is-bhagyank circle{fill:#17130E;stroke:#F4DB18;stroke-width:2.5}
+.nw-node.is-naamank circle{fill:#17130E;stroke:#FFFFFF;stroke-width:2.5}
+.nw-node.is-naamank text{fill:#FFFFFF}
+.num-wheel .nw-big{fill:#F4DB18;font-size:74px;letter-spacing:-.04em}
+.num-wheel .nw-word{fill:#F1F1F2;font-size:15px;font-weight:500}
+.num-main{min-width:0}
+.num-stage .num-kind{margin:0 0 8px;color:#D6D7DA;font-size:.95rem}
+.num-stage .num-main h2{margin:0;color:#FFFFFF!important;font-family:var(--pc-font)!important;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:600;line-height:1.12;letter-spacing:-.03em;overflow-wrap:anywhere;text-shadow:none}
+.num-stage .num-desc{max-width:44ch;margin:12px 0 24px;color:#E4E4E6;font-size:1.08rem;line-height:1.55}
+.num-stage dl,.num-stage dd{margin:0}
+.num-stage dt{color:#D6D7DA;font-size:.88rem;line-height:1.35}
+.num-three{display:grid;gap:4px}
+.num-three>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:14px;min-height:48px}
+.num-three dt{font-size:1rem!important;color:#F1F1F2!important}
+.num-three dd{display:flex;align-items:center;gap:12px;color:#FFFFFF;font-weight:500;line-height:1.35}
+.num-three b{flex:none;display:grid;place-items:center;width:40px;height:40px;border:2px solid #F4DB18;border-radius:50%;color:#F4DB18;font:600 1.15rem/1 var(--pc-font)}
+.num-three .is-mulank b{background:#F4DB18;color:#1C1C1C}
+.num-three .is-naamank b{border-color:#FFFFFF;color:#FFFFFF}
+.num-shubh{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:22px!important}
+.num-shubh dd{margin-top:3px!important;color:#F4DB18;font-family:var(--pc-font);font-size:1.02rem;font-weight:600}
+.num-loshu{display:grid;gap:18px;padding:22px;border-radius:22px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge),inset 0 1px 0 rgba(255,255,255,.18);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.num-stage .num-loshu h3,.num-stage .num-items-title{margin:0;color:#FFFFFF!important;font-family:var(--pc-font)!important;font-weight:600;letter-spacing:-.01em}
+.num-stage .num-loshu h3{font-size:1.02rem;line-height:1.35}
+.num-stage .num-loshu p{margin:6px 0 0;color:#D6D7DA;font-size:.88rem;line-height:1.5}
+.loshu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.loshu span{display:grid;place-items:center;aspect-ratio:1;border-radius:14px;background:rgba(0,0,0,.28);color:rgba(255,255,255,.5);font:500 1.1rem/1.1 var(--pc-font);text-align:center;word-spacing:-.06em}
+.loshu .on{background:linear-gradient(160deg,#F9E54A,#E3C40C);color:#1C1C1C;font-size:1.35rem;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.num-stage .num-items-title{margin:40px 0 16px;font-size:1.18rem;line-height:1.45}
+.num-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.num-item{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 16px;align-items:center;padding:12px;border-radius:22px;background:rgba(28,24,18,.66);box-shadow:inset 0 0 0 1px var(--edge),inset 0 1px 0 rgba(255,255,255,.16);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.num-shot{grid-row:1/3;align-self:stretch;position:relative;display:block;min-height:138px;border-radius:14px;overflow:hidden}
+.num-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.num-item-text{align-self:end;padding-top:4px}
+.num-item small{display:block;color:#D6D7DA;font-size:.84rem;line-height:1.35}
+.num-stage .num-item h4{margin:3px 0 5px;color:#FFFFFF!important;font-family:var(--pc-font)!important;font-size:.98rem;font-weight:600;line-height:1.32}
+.num-item strong{color:#F4DB18;font-family:var(--pc-font);font-size:1.08rem;font-weight:600;font-variant-numeric:tabular-nums}
+.num-item-go{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;align-self:start}
+.num-item-go .btn-saffron-sm{min-height:40px;padding:0 18px;border-radius:999px}
+.num-item-go a{padding:9px 2px;color:#FFFFFF;font-size:.92rem;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.5)}
+.num-stage :is(a,button):focus-visible{outline:2px solid #FFFFFF!important;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.num-item:hover .num-shot img{transform:scale(1.05)}.num-item-go a:hover{text-decoration-color:#F4DB18}}
+@media(prefers-reduced-motion:no-preference){
+ .is-new :is(.nw-node,.loshu span){transform-box:fill-box;transform-origin:center;animation:num-in .4s var(--ease) calc(var(--i)*40ms) backwards}
+ .is-new .nw-link{stroke-dasharray:1;animation:num-draw .7s cubic-bezier(.77,0,.175,1) .3s backwards}
+ .is-new .num-main>*{animation:num-in .4s var(--ease) backwards}
+}
+@keyframes num-in{from{opacity:0;transform:scale(.95)}}
+@keyframes num-draw{from{stroke-dashoffset:1;fill:transparent}to{stroke-dashoffset:0}}
+@media(prefers-reduced-transparency:reduce){.num-stage>.dob-finder-form,.num-loshu,.num-item{background:#2A241B!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(max-width:1100px){
+ .num-top{grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:36px}
+ .num-loshu{grid-column:1/-1;grid-template-columns:minmax(0,1fr) 240px;gap:32px;align-items:center}
+ .num-items{grid-template-columns:minmax(0,1fr)}
+ .num-shot{min-height:120px}
+}
+@media(max-width:700px){
+ .num-stage{padding:14px!important;border-radius:22px!important;background:radial-gradient(90% 30% at 50% 34%,rgba(244,184,56,.2),transparent 70%),linear-gradient(rgba(23,19,14,.94),rgba(23,19,14,.8)),url(assets/yantra-gems.jpg) center/cover,#17130E!important}
+ .num-stage>.dob-finder-form{grid-template-columns:minmax(0,1fr);gap:14px;padding:16px!important}
+ .num-stage .finder-submit-btn{width:100%}
+ .num-stage #numOutput{scroll-margin-top:90px}
+ .num-report{padding:28px 4px 4px}
+ .num-top{grid-template-columns:minmax(0,1fr);gap:28px}
+ .num-wheel{max-width:300px;margin:0 auto}
+ .loshu span{aspect-ratio:1.4}
+ .num-loshu{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px}
+}
