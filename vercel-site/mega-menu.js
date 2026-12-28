@@ -29,183 +29,166 @@
 (function () {
   const PRODUCTS = window.PRODUCTS || [];
   const header = document.getElementById('siteHeader');
-  if (!header) return;
+  const bar = header?.querySelector('.header-inner');
+  if (!bar) return;
 
-  const MEGA_DATA = {
-    rudraksha: [
-      {
-        label: 'Nepal Ek-Mukhi & Rare Beads',
-        thumb: 'assets/hero-rudraksha.jpg',
-        items: ['ek-mukhi-rudraksha', 'sat-mukhi-rudraksha', 'panch-mukhi-nepal-mala', 'karungali-malai']
-      },
-      {
-        label: 'Siddha Rudraksha Japa Malas',
-        thumb: 'assets/mala-bracelet.jpg',
-        items: ['panch-mukhi-nepal-mala', 'sphatik-mala', 'karungali-malai', 'ek-mukhi-rudraksha']
-      },
-      {
-        label: 'Shani & Lakshmi Rudraksha',
-        thumb: 'assets/hero-rudraksha.jpg',
-        items: ['sat-mukhi-rudraksha', 'meru-shri-yantra', 'neelam-blue-sapphire', 'panch-mukhi-nepal-mala']
-      }
-    ],
-    gemstone: [
-      {
-        label: 'Pyrite & Dhan-Yog Wearables',
-        thumb: 'assets/mala-bracelet.jpg',
-        items: ['pyrite-dhan-bracelet', 'tiger-eye-rudraksha-bracelet', 'navratna-luxury-bracelet', 'meru-shri-yantra']
-      },
-      {
-        label: 'Ceylon Pukhraj & Neelam',
-        thumb: 'assets/yantra-gems.jpg',
-        items: ['ceylon-pukhraj', 'neelam-blue-sapphire', 'navratna-luxury-bracelet', 'sat-mukhi-rudraksha']
-      },
-      {
-        label: 'Tiger Eye Power Wearables',
-        thumb: 'assets/mala-bracelet.jpg',
-        items: ['tiger-eye-rudraksha-bracelet', 'karungali-malai', 'pyrite-dhan-bracelet', 'ek-mukhi-rudraksha']
-      },
-      {
-        label: 'Sphatik & Cooling Crystals',
-        thumb: 'assets/mala-bracelet.jpg',
-        items: ['sphatik-mala', 'panch-mukhi-nepal-mala', 'navratna-luxury-bracelet', 'kashi-puja-box']
-      }
-    ],
-    bracelet: [
-      {
-        label: 'Navratna & 9-Planet Jewellery',
-        thumb: 'assets/yantra-gems.jpg',
-        items: ['navratna-luxury-bracelet', 'ceylon-pukhraj', 'neelam-blue-sapphire', 'tiger-eye-rudraksha-bracelet']
-      },
-      {
-        label: 'Daily Healing Bracelets',
-        thumb: 'assets/mala-bracelet.jpg',
-        items: ['tiger-eye-rudraksha-bracelet', 'pyrite-dhan-bracelet', 'karungali-malai', 'sphatik-mala']
-      },
-      {
-        label: 'Sacred 108-Bead Malas',
-        thumb: 'assets/mala-bracelet.jpg',
-        items: ['panch-mukhi-nepal-mala', 'sphatik-mala', 'karungali-malai', 'ek-mukhi-rudraksha']
-      }
-    ],
-    puja: [
-      {
-        label: 'Royal Temple Gift Hampers',
-        thumb: 'assets/hero-rudraksha.jpg',
-        items: ['kashi-puja-box', 'meru-shri-yantra', 'panch-mukhi-nepal-mala', 'navratna-luxury-bracelet']
-      },
-      {
-        label: 'Vaastu & Prosperity Yantras',
-        thumb: 'assets/yantra-gems.jpg',
-        items: ['meru-shri-yantra', 'pyrite-dhan-bracelet', 'sat-mukhi-rudraksha', 'kashi-puja-box']
-      }
-    ]
-  };
+  // nav: the word that finds the menu's link in the top row
+  const MENUS = [
+    {
+      nav: 'rudraksha',
+      all: 'All Rudraksha',
+      groups: [
+        { label: 'Nepal Ek-Mukhi & Rare Beads', icon: 'categories/rudraksha', items: ['ek-mukhi-rudraksha', 'gauri-shankar-rudraksha', 'char-mukhi-rudraksha', 'sat-mukhi-rudraksha'] },
+        { label: 'Siddha Rudraksha Japa Malas', icon: 'categories/karungali', items: ['panch-mukhi-nepal-mala', 'sphatik-mala', 'karungali-malai', 'ek-mukhi-rudraksha'] },
+        { label: 'Shani & Lakshmi Rudraksha', icon: 'seek/saturn', items: ['sat-mukhi-rudraksha', 'meru-shri-yantra', 'neelam-blue-sapphire', 'panch-mukhi-nepal-mala'] }
+      ]
+    },
+    {
+      nav: 'energy',
+      all: 'All Energy Stones',
+      groups: [
+        { label: 'Pyrite & Dhan-Yog Wearables', icon: 'seek/pyrite', items: ['pyrite-dhan-bracelet', 'tiger-eye-rudraksha-bracelet', 'navratna-luxury-bracelet', 'meru-shri-yantra'] },
+        { label: 'Ceylon Pukhraj & Neelam', icon: 'categories/gemstones', items: ['ceylon-pukhraj', 'neelam-blue-sapphire', 'navratna-luxury-bracelet', 'sat-mukhi-rudraksha'] },
+        { label: 'Tiger Eye Power Wearables', icon: 'seek/tiger-eye', items: ['tiger-eye-rudraksha-bracelet', 'karungali-malai', 'pyrite-dhan-bracelet', 'ek-mukhi-rudraksha'] },
+        { label: 'Sphatik & Cooling Crystals', icon: 'categories/crystals', items: ['sphatik-mala', 'panch-mukhi-nepal-mala', 'navratna-luxury-bracelet', 'kashi-puja-box'] }
+      ]
+    },
+    {
+      nav: 'jewellery',
+      all: 'All Spiritual Jewellery',
+      groups: [
+        { label: 'Navratna & 9-Planet Jewellery', icon: 'categories/jewellery', items: ['navratna-luxury-bracelet', 'ceylon-pukhraj', 'neelam-blue-sapphire', 'tiger-eye-rudraksha-bracelet'] },
+        { label: 'Daily Healing Bracelets', icon: 'categories/bracelets', items: ['tiger-eye-rudraksha-bracelet', 'pyrite-dhan-bracelet', 'karungali-malai', 'sphatik-mala'] },
+        { label: 'Sacred 108-Bead Malas', icon: 'categories/karungali', items: ['panch-mukhi-nepal-mala', 'sphatik-mala', 'karungali-malai', 'ek-mukhi-rudraksha'] }
+      ]
+    },
+    {
+      nav: 'gift',
+      all: 'All Gift Hampers',
+      groups: [
+        { label: 'Royal Temple Gift Hampers', icon: 'categories/puja', items: ['kashi-puja-box', 'meru-shri-yantra', 'panch-mukhi-nepal-mala', 'navratna-luxury-bracelet'] },
+        { label: 'Vaastu & Prosperity Yantras', icon: 'categories/yantras', items: ['meru-shri-yantra', 'pyrite-dhan-bracelet', 'sat-mukhi-rudraksha', 'kashi-puja-box'] }
+      ]
+    }
+  ];
 
-  // Inject single shared Mega-Menu panel inside header
+  const money = (n) => '₹' + n.toLocaleString('en-IN');
+  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+  // One panel for all four menus. It hangs from the white row and covers the dark bar,
+  // so the mouse never crosses that bar's own dropdowns on the way down.
   const panel = document.createElement('div');
   panel.className = 'mega-menu-panel';
   panel.id = 'megaMenuPanel';
-  panel.innerHTML = `<div class="container mega-menu-grid" id="megaMenuGrid"></div>`;
-  header.appendChild(panel);
+  panel.innerHTML = `
+    <div class="container mega-menu-grid">
+      <div class="mega-side"><div class="mega-groups"></div><a class="mega-all"></a><a class="mega-help" href="finder.html">Not sure? Find yours by rashi</a></div>
+      <div class="mega-prods"></div>
+    </div>`;
+  bar.after(panel);
+  const shade = document.createElement('div');
+  shade.className = 'mega-shade';
+  document.body.append(shade);
+  const groupsEl = panel.querySelector('.mega-groups');
+  const allEl = panel.querySelector('.mega-all');
+  const prodsEl = panel.querySelector('.mega-prods');
 
-  const gridEl = document.getElementById('megaMenuGrid');
-  let activeKey = null;
-  let closeTimer = null;
+  let current = null; // { menu, link } while open
+  let timer = null;
+  const later = (fn, ms) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
 
-  function formatINR(n) {
-    return '₹' + n.toLocaleString('en-IN');
-  }
-
-  function renderMegaMenu(key, subIdx = 0) {
-    const groups = MEGA_DATA[key];
-    if (!groups) return;
-    const currentGroup = groups[subIdx] || groups[0];
-    const cards = currentGroup.items
+  function showGroup(menu, at) {
+    const buttons = [...groupsEl.children];
+    if (buttons[at].getAttribute('aria-pressed') === 'true') return;
+    buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === at));
+    prodsEl.innerHTML = menu.groups[at].items
       .map((id) => PRODUCTS.find((p) => p.id === id))
-      .filter(Boolean);
-
-    gridEl.innerHTML = `
-      <div class="mega-left-list">
-        ${groups
-          .map(
-            (g, i) => `
-          <button class="mega-sub-btn ${i === subIdx ? 'active' : ''}" data-mega-sub="${i}">
-            <img src="${g.thumb}" alt="${g.label}" />
-            <span class="mega-sub-label">${g.label}</span>
-            <span class="mega-arrow">&rsaquo;</span>
-          </button>
-        `
-          )
-          .join('')}
-      </div>
-      <div class="mega-right-grid">
-        ${cards
-          .map(
-            (p) => `
-          <a href="product.html?id=${p.id}" class="mega-prod-card">
-            <div class="mega-prod-img-wrap">
-              <img src="${p.image}" alt="${p.name}" />
-            </div>
-            <div class="mega-prod-title">${p.name}</div>
-            <div class="mega-prod-price">${formatINR(p.price)}</div>
-          </a>
-        `
-          )
-          .join('')}
-      </div>
-    `;
-
-    gridEl.querySelectorAll('.mega-sub-btn').forEach((btn) => {
-      btn.addEventListener('mouseenter', () => {
-        renderMegaMenu(key, Number(btn.dataset.megaSub));
-      });
-    });
+      .filter(Boolean)
+      .map((p) => `
+        <a class="mega-prod" href="product.html?id=${p.id}">
+          <span class="mega-photo"><img src="${cardPhoto(p)}" alt="" /></span>
+          <strong>${p.name}</strong>
+          <span class="mega-price"><b>${money(p.price)}</b>${p.mrp > p.price ? ` <s>${money(p.mrp)}</s>` : ''}</span>
+        </a>`)
+      .join('');
   }
 
-  function mapNavToKey(text) {
-    const t = text.toLowerCase();
-    if (t.includes('rudraksha')) return 'rudraksha';
-    if (t.includes('energy')) return 'gemstone';
-    if (t.includes('jewellery')) return 'bracelet';
-    if (t.includes('gift')) return 'puja';
-    return null;
+  function open(menu, link) {
+    clearTimeout(timer);
+    if (current?.menu === menu) return;
+    current?.link.classList.remove('mega-active');
+    current?.link.setAttribute('aria-expanded', 'false');
+    current = { menu, link };
+    link.classList.add('mega-active');
+    link.setAttribute('aria-expanded', 'true');
+    groupsEl.innerHTML = menu.groups
+      .map((g) => `<button type="button" class="mega-group"><img src="assets/${g.icon}.svg" alt="" width="44" height="44" /><span>${g.label}</span></button>`)
+      .join('');
+    allEl.href = link.href;
+    allEl.innerHTML = `${menu.all} ${arrow}`;
+    showGroup(menu, 0);
+    panel.classList.add('open');
+    shade.classList.add('open');
   }
 
-  const navItems = header.querySelectorAll('.main-nav .nav-item');
-  navItems.forEach((item) => {
+  function close() {
+    clearTimeout(timer);
+    if (!current) return;
+    current.link.classList.remove('mega-active');
+    current.link.setAttribute('aria-expanded', 'false');
+    current = null;
+    panel.classList.remove('open');
+    shade.classList.remove('open');
+  }
+
+  groupsEl.addEventListener('click', (e) => {
+    const b = e.target.closest('.mega-group');
+    if (b) showGroup(current.menu, [...groupsEl.children].indexOf(b));
+  });
+  groupsEl.addEventListener('mouseover', (e) => {
+    const b = e.target.closest('.mega-group');
+    // a short rest, so a mouse on its way to the products does not change them
+    if (b) later(() => current && showGroup(current.menu, [...groupsEl.children].indexOf(b)), 70);
+  });
+
+  header.querySelectorAll('.main-nav .nav-item').forEach((item) => {
     const link = item.querySelector('.nav-link');
-    if (!link) return;
-    const key = mapNavToKey(link.textContent);
-    if (!key) return;
+    const menu = link && MENUS.find((m) => link.textContent.toLowerCase().includes(m.nav));
+    if (!menu) {
+      item.addEventListener('mouseenter', close);
+      return;
+    }
+    item.querySelector('.nav-dropdown')?.remove(); // the big menu replaces the small one
+    link.setAttribute('aria-expanded', 'false');
+    link.setAttribute('aria-controls', panel.id);
 
-    // Hide small fallback dropdown when full-width mega-menu handles it
-    const oldDrop = item.querySelector('.nav-dropdown');
-    if (oldDrop) oldDrop.style.display = 'none';
-
-    item.addEventListener('mouseenter', () => {
-      clearTimeout(closeTimer);
-      activeKey = key;
-      header.querySelectorAll('.nav-link').forEach((l) => l.classList.remove('mega-active'));
-      link.classList.add('mega-active');
-      renderMegaMenu(key, 0);
-      panel.classList.add('open');
+    item.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'touch') later(() => open(menu, link), current ? 0 : 90);
     });
-
-    item.addEventListener('mouseleave', () => {
-      closeTimer = setTimeout(() => {
-        panel.classList.remove('open');
-        link.classList.remove('mega-active');
-      }, 180);
+    item.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') later(close, 200); });
+    // a finger has no hover: the first tap opens the menu, the second follows the link
+    let touch = false;
+    link.addEventListener('pointerdown', (e) => { touch = e.pointerType === 'touch'; });
+    link.addEventListener('click', (e) => {
+      if (touch && current?.menu !== menu) { e.preventDefault(); open(menu, link); }
+    });
+    link.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      open(menu, link);
+      groupsEl.firstElementChild.focus();
     });
   });
 
-  panel.addEventListener('mouseenter', () => clearTimeout(closeTimer));
-  panel.addEventListener('mouseleave', () => {
-    closeTimer = setTimeout(() => {
-      panel.classList.remove('open');
-      header.querySelectorAll('.nav-link').forEach((l) => l.classList.remove('mega-active'));
-    }, 150);
+  panel.addEventListener('pointerenter', () => clearTimeout(timer));
+  panel.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') later(close, 200); });
+  shade.addEventListener('click', close);
+  panel.addEventListener('focusout', (e) => { if (e.relatedTarget && !panel.contains(e.relatedTarget)) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !current) return;
+    const { link } = current;
+    if (panel.contains(document.activeElement)) link.focus();
+    close();
   });
 })();
 

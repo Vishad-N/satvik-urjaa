@@ -2,6 +2,22 @@
    SATVIK URJA — Shared Sacred Catalog & Reels/Videos Data
    ========================================================== */
 
+// Several products share one photo. These have their own crop of it in assets/cards;
+// a product whose photo has since been changed shows the new photo instead.
+const CARD_CROPS = {
+  'tiger-eye-rudraksha-bracelet': 'assets/mala-bracelet.jpg',
+  'pyrite-dhan-bracelet': 'assets/pyrite-bracelet.jpg',
+  'navratna-luxury-bracelet': 'assets/pyrite-bracelet.jpg',
+  'ceylon-pukhraj': 'assets/pukhraj-neelam.jpg',
+  'neelam-blue-sapphire': 'assets/pukhraj-neelam.jpg',
+  'sat-mukhi-rudraksha': 'assets/hero-rudraksha.jpg',
+  'char-mukhi-rudraksha': 'assets/hero-rudraksha.jpg',
+  'gauri-shankar-rudraksha': 'assets/hero-rudraksha.jpg',
+  'kashi-puja-box': 'assets/hero-rudraksha.jpg',
+};
+
+const cardPhoto = (p) => CARD_CROPS[p.id] === p.image ? `assets/cards/${p.id}.jpg` : p.image;
+
 window.PRODUCTS = (window.CATALOG && window.CATALOG.products) || [
   {
     id: 'ek-mukhi-rudraksha',
